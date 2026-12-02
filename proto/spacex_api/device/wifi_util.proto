@@ -6,12 +6,15 @@ option go_package = "spacex.com/api/device";
 
 message NeighborReportBasicServiceSet {
   string bssid = 1;
-  string ssid = 2;
-  string iface_name = 3;
   uint32 bssid_information = 5;
   uint32 regulatory_class = 6;
   uint32 channel_number = 7;
   uint32 phy_type = 8;
+  string ssid = 2;
+  string iface_name = 3;
+  string mac_lan = 9;
+  .SpaceX.API.Device.IfaceType iface_type = 10;
+  string domain = 11;
   string self_neighbor_report_element = 4;
 }
 

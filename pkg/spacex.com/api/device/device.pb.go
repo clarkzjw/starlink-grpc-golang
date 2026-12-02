@@ -354,7 +354,7 @@ func (x DishGetDiagnosticsResponse_TestResult) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use DishGetDiagnosticsResponse_TestResult.Descriptor instead.
 func (DishGetDiagnosticsResponse_TestResult) EnumDescriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 0}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73, 0}
 }
 
 type DishGetDiagnosticsResponse_TestResultCode int32
@@ -457,7 +457,7 @@ func (x DishGetDiagnosticsResponse_TestResultCode) Number() protoreflect.EnumNum
 
 // Deprecated: Use DishGetDiagnosticsResponse_TestResultCode.Descriptor instead.
 func (DishGetDiagnosticsResponse_TestResultCode) EnumDescriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 1}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73, 1}
 }
 
 type DishGetDiagnosticsResponse_DisablementCode int32
@@ -545,7 +545,7 @@ func (x DishGetDiagnosticsResponse_DisablementCode) Number() protoreflect.EnumNu
 
 // Deprecated: Use DishGetDiagnosticsResponse_DisablementCode.Descriptor instead.
 func (DishGetDiagnosticsResponse_DisablementCode) EnumDescriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 2}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73, 2}
 }
 
 type UdpConnectivityTestRequest_UDPProbeDataType int32
@@ -651,7 +651,7 @@ func (x UdpConnectivityTestRequest_UDPProbeDataType) Number() protoreflect.EnumN
 
 // Deprecated: Use UdpConnectivityTestRequest_UDPProbeDataType.Descriptor instead.
 func (UdpConnectivityTestRequest_UDPProbeDataType) EnumDescriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{77, 0}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 0}
 }
 
 type ToDevice struct {
@@ -979,7 +979,6 @@ type Request struct {
 	//	*Request_Update
 	//	*Request_GetLocation
 	//	*Request_GetHeapDump
-	//	*Request_RestartControl
 	//	*Request_Fuse
 	//	*Request_GetPersistentStats
 	//	*Request_GetConnections
@@ -1019,6 +1018,7 @@ type Request struct {
 	//	*Request_ZtlmQuery
 	//	*Request_DishStartTestModeServer
 	//	*Request_UserReportedIssue
+	//	*Request_DishSetAutoOff
 	//	*Request_WifiGetClients
 	//	*Request_WifiGetPingMetrics
 	//	*Request_WifiSetConfig
@@ -1295,15 +1295,6 @@ func (x *Request) GetGetHeapDump() *GetHeapDumpRequest {
 	if x != nil {
 		if x, ok := x.Request.(*Request_GetHeapDump); ok {
 			return x.GetHeapDump
-		}
-	}
-	return nil
-}
-
-func (x *Request) GetRestartControl() *RestartControlRequest {
-	if x != nil {
-		if x, ok := x.Request.(*Request_RestartControl); ok {
-			return x.RestartControl
 		}
 	}
 	return nil
@@ -1657,6 +1648,15 @@ func (x *Request) GetUserReportedIssue() *UserReportedIssueRequest {
 	if x != nil {
 		if x, ok := x.Request.(*Request_UserReportedIssue); ok {
 			return x.UserReportedIssue
+		}
+	}
+	return nil
+}
+
+func (x *Request) GetDishSetAutoOff() *DishSetAutoOffRequest {
+	if x != nil {
+		if x, ok := x.Request.(*Request_DishSetAutoOff); ok {
+			return x.DishSetAutoOff
 		}
 	}
 	return nil
@@ -2089,10 +2089,6 @@ type Request_GetHeapDump struct {
 	GetHeapDump *GetHeapDumpRequest `protobuf:"bytes,1019,opt,name=get_heap_dump,json=getHeapDump,proto3,oneof"`
 }
 
-type Request_RestartControl struct {
-	RestartControl *RestartControlRequest `protobuf:"bytes,1020,opt,name=restart_control,json=restartControl,proto3,oneof"`
-}
-
 type Request_Fuse struct {
 	Fuse *FuseRequest `protobuf:"bytes,1021,opt,name=fuse,proto3,oneof"`
 }
@@ -2249,6 +2245,10 @@ type Request_DishStartTestModeServer struct {
 
 type Request_UserReportedIssue struct {
 	UserReportedIssue *UserReportedIssueRequest `protobuf:"bytes,2029,opt,name=user_reported_issue,json=userReportedIssue,proto3,oneof"`
+}
+
+type Request_DishSetAutoOff struct {
+	DishSetAutoOff *DishSetAutoOffRequest `protobuf:"bytes,2030,opt,name=dish_set_auto_off,json=dishSetAutoOff,proto3,oneof"`
 }
 
 type Request_WifiGetClients struct {
@@ -2444,8 +2444,6 @@ func (*Request_GetLocation) isRequest_Request() {}
 
 func (*Request_GetHeapDump) isRequest_Request() {}
 
-func (*Request_RestartControl) isRequest_Request() {}
-
 func (*Request_Fuse) isRequest_Request() {}
 
 func (*Request_GetPersistentStats) isRequest_Request() {}
@@ -2523,6 +2521,8 @@ func (*Request_ZtlmQuery) isRequest_Request() {}
 func (*Request_DishStartTestModeServer) isRequest_Request() {}
 
 func (*Request_UserReportedIssue) isRequest_Request() {}
+
+func (*Request_DishSetAutoOff) isRequest_Request() {}
 
 func (*Request_WifiGetClients) isRequest_Request() {}
 
@@ -2622,7 +2622,6 @@ type Response struct {
 	//	*Response_Update
 	//	*Response_GetLocation
 	//	*Response_GetHeapDump
-	//	*Response_RestartControl
 	//	*Response_Fuse
 	//	*Response_GetConnections
 	//	*Response_StartSpeedtest
@@ -2659,6 +2658,7 @@ type Response struct {
 	//	*Response_ZtlmQuery
 	//	*Response_DishStartTestModeServer
 	//	*Response_UserReportedIssue
+	//	*Response_DishSetAutoOff
 	//	*Response_WifiAuthenticate
 	//	*Response_WifiGetClients
 	//	*Response_WifiGetHistory
@@ -2887,15 +2887,6 @@ func (x *Response) GetGetHeapDump() *GetHeapDumpResponse {
 	if x != nil {
 		if x, ok := x.Response.(*Response_GetHeapDump); ok {
 			return x.GetHeapDump
-		}
-	}
-	return nil
-}
-
-func (x *Response) GetRestartControl() *RestartControlResponse {
-	if x != nil {
-		if x, ok := x.Response.(*Response_RestartControl); ok {
-			return x.RestartControl
 		}
 	}
 	return nil
@@ -3222,6 +3213,15 @@ func (x *Response) GetUserReportedIssue() *UserReportedIssueResponse {
 	if x != nil {
 		if x, ok := x.Response.(*Response_UserReportedIssue); ok {
 			return x.UserReportedIssue
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetDishSetAutoOff() *DishSetAutoOffResponse {
+	if x != nil {
+		if x, ok := x.Response.(*Response_DishSetAutoOff); ok {
+			return x.DishSetAutoOff
 		}
 	}
 	return nil
@@ -3607,10 +3607,6 @@ type Response_GetHeapDump struct {
 	GetHeapDump *GetHeapDumpResponse `protobuf:"bytes,1019,opt,name=get_heap_dump,json=getHeapDump,proto3,oneof"`
 }
 
-type Response_RestartControl struct {
-	RestartControl *RestartControlResponse `protobuf:"bytes,1020,opt,name=restart_control,json=restartControl,proto3,oneof"`
-}
-
 type Response_Fuse struct {
 	Fuse *FuseResponse `protobuf:"bytes,1021,opt,name=fuse,proto3,oneof"`
 }
@@ -3755,6 +3751,10 @@ type Response_DishStartTestModeServer struct {
 
 type Response_UserReportedIssue struct {
 	UserReportedIssue *UserReportedIssueResponse `protobuf:"bytes,2029,opt,name=user_reported_issue,json=userReportedIssue,proto3,oneof"`
+}
+
+type Response_DishSetAutoOff struct {
+	DishSetAutoOff *DishSetAutoOffResponse `protobuf:"bytes,2030,opt,name=dish_set_auto_off,json=dishSetAutoOff,proto3,oneof"`
 }
 
 type Response_WifiAuthenticate struct {
@@ -3928,8 +3928,6 @@ func (*Response_GetLocation) isResponse_Response() {}
 
 func (*Response_GetHeapDump) isResponse_Response() {}
 
-func (*Response_RestartControl) isResponse_Response() {}
-
 func (*Response_Fuse) isResponse_Response() {}
 
 func (*Response_GetConnections) isResponse_Response() {}
@@ -4001,6 +3999,8 @@ func (*Response_ZtlmQuery) isResponse_Response() {}
 func (*Response_DishStartTestModeServer) isResponse_Response() {}
 
 func (*Response_UserReportedIssue) isResponse_Response() {}
+
+func (*Response_DishSetAutoOff) isResponse_Response() {}
 
 func (*Response_WifiAuthenticate) isResponse_Response() {}
 
@@ -6172,78 +6172,6 @@ func (*UpdateResponse) Descriptor() ([]byte, []int) {
 	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{45}
 }
 
-type RestartControlRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestartControlRequest) Reset() {
-	*x = RestartControlRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[46]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestartControlRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestartControlRequest) ProtoMessage() {}
-
-func (x *RestartControlRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[46]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestartControlRequest.ProtoReflect.Descriptor instead.
-func (*RestartControlRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{46}
-}
-
-type RestartControlResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestartControlResponse) Reset() {
-	*x = RestartControlResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[47]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestartControlResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestartControlResponse) ProtoMessage() {}
-
-func (x *RestartControlResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[47]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestartControlResponse.ProtoReflect.Descriptor instead.
-func (*RestartControlResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{47}
-}
-
 type GetNetworkInterfacesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -6252,7 +6180,7 @@ type GetNetworkInterfacesRequest struct {
 
 func (x *GetNetworkInterfacesRequest) Reset() {
 	*x = GetNetworkInterfacesRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[48]
+	mi := &file_spacex_api_device_device_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6264,7 +6192,7 @@ func (x *GetNetworkInterfacesRequest) String() string {
 func (*GetNetworkInterfacesRequest) ProtoMessage() {}
 
 func (x *GetNetworkInterfacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[48]
+	mi := &file_spacex_api_device_device_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6277,7 +6205,7 @@ func (x *GetNetworkInterfacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkInterfacesRequest.ProtoReflect.Descriptor instead.
 func (*GetNetworkInterfacesRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{48}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{46}
 }
 
 type GetNetworkInterfacesResponse struct {
@@ -6289,7 +6217,7 @@ type GetNetworkInterfacesResponse struct {
 
 func (x *GetNetworkInterfacesResponse) Reset() {
 	*x = GetNetworkInterfacesResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[49]
+	mi := &file_spacex_api_device_device_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6301,7 +6229,7 @@ func (x *GetNetworkInterfacesResponse) String() string {
 func (*GetNetworkInterfacesResponse) ProtoMessage() {}
 
 func (x *GetNetworkInterfacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[49]
+	mi := &file_spacex_api_device_device_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6314,7 +6242,7 @@ func (x *GetNetworkInterfacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkInterfacesResponse.ProtoReflect.Descriptor instead.
 func (*GetNetworkInterfacesResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{49}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetNetworkInterfacesResponse) GetNetworkInterfaces() []*NetworkInterface {
@@ -6332,7 +6260,7 @@ type GetRadioStatsRequest struct {
 
 func (x *GetRadioStatsRequest) Reset() {
 	*x = GetRadioStatsRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[50]
+	mi := &file_spacex_api_device_device_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6344,7 +6272,7 @@ func (x *GetRadioStatsRequest) String() string {
 func (*GetRadioStatsRequest) ProtoMessage() {}
 
 func (x *GetRadioStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[50]
+	mi := &file_spacex_api_device_device_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6357,7 +6285,7 @@ func (x *GetRadioStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRadioStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetRadioStatsRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{50}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{48}
 }
 
 type GetRadioStatsResponse struct {
@@ -6369,7 +6297,7 @@ type GetRadioStatsResponse struct {
 
 func (x *GetRadioStatsResponse) Reset() {
 	*x = GetRadioStatsResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[51]
+	mi := &file_spacex_api_device_device_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6381,7 +6309,7 @@ func (x *GetRadioStatsResponse) String() string {
 func (*GetRadioStatsResponse) ProtoMessage() {}
 
 func (x *GetRadioStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[51]
+	mi := &file_spacex_api_device_device_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6394,7 +6322,7 @@ func (x *GetRadioStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRadioStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetRadioStatsResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{51}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetRadioStatsResponse) GetRadioStats() []*RadioStats {
@@ -6412,7 +6340,7 @@ type GetHeapDumpRequest struct {
 
 func (x *GetHeapDumpRequest) Reset() {
 	*x = GetHeapDumpRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[52]
+	mi := &file_spacex_api_device_device_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6424,7 +6352,7 @@ func (x *GetHeapDumpRequest) String() string {
 func (*GetHeapDumpRequest) ProtoMessage() {}
 
 func (x *GetHeapDumpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[52]
+	mi := &file_spacex_api_device_device_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6437,7 +6365,7 @@ func (x *GetHeapDumpRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHeapDumpRequest.ProtoReflect.Descriptor instead.
 func (*GetHeapDumpRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{52}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{50}
 }
 
 type GetHeapDumpResponse struct {
@@ -6449,7 +6377,7 @@ type GetHeapDumpResponse struct {
 
 func (x *GetHeapDumpResponse) Reset() {
 	*x = GetHeapDumpResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[53]
+	mi := &file_spacex_api_device_device_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6461,7 +6389,7 @@ func (x *GetHeapDumpResponse) String() string {
 func (*GetHeapDumpResponse) ProtoMessage() {}
 
 func (x *GetHeapDumpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[53]
+	mi := &file_spacex_api_device_device_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6474,7 +6402,7 @@ func (x *GetHeapDumpResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHeapDumpResponse.ProtoReflect.Descriptor instead.
 func (*GetHeapDumpResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{53}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetHeapDumpResponse) GetHeapDump() string {
@@ -6493,7 +6421,7 @@ type GetLocationRequest struct {
 
 func (x *GetLocationRequest) Reset() {
 	*x = GetLocationRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[54]
+	mi := &file_spacex_api_device_device_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6505,7 +6433,7 @@ func (x *GetLocationRequest) String() string {
 func (*GetLocationRequest) ProtoMessage() {}
 
 func (x *GetLocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[54]
+	mi := &file_spacex_api_device_device_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6518,7 +6446,7 @@ func (x *GetLocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLocationRequest.ProtoReflect.Descriptor instead.
 func (*GetLocationRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{54}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetLocationRequest) GetSource() PositionSource {
@@ -6541,7 +6469,7 @@ type GetLocationResponse struct {
 
 func (x *GetLocationResponse) Reset() {
 	*x = GetLocationResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[55]
+	mi := &file_spacex_api_device_device_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6553,7 +6481,7 @@ func (x *GetLocationResponse) String() string {
 func (*GetLocationResponse) ProtoMessage() {}
 
 func (x *GetLocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[55]
+	mi := &file_spacex_api_device_device_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6566,7 +6494,7 @@ func (x *GetLocationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLocationResponse.ProtoReflect.Descriptor instead.
 func (*GetLocationResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{55}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetLocationResponse) GetLla() *LLAPosition {
@@ -6637,7 +6565,7 @@ type DishSetEmcRequest struct {
 
 func (x *DishSetEmcRequest) Reset() {
 	*x = DishSetEmcRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[56]
+	mi := &file_spacex_api_device_device_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6649,7 +6577,7 @@ func (x *DishSetEmcRequest) String() string {
 func (*DishSetEmcRequest) ProtoMessage() {}
 
 func (x *DishSetEmcRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[56]
+	mi := &file_spacex_api_device_device_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6662,7 +6590,7 @@ func (x *DishSetEmcRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishSetEmcRequest.ProtoReflect.Descriptor instead.
 func (*DishSetEmcRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{56}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *DishSetEmcRequest) GetTheta() float64 {
@@ -6848,7 +6776,7 @@ type DishSetEmcResponse struct {
 
 func (x *DishSetEmcResponse) Reset() {
 	*x = DishSetEmcResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[57]
+	mi := &file_spacex_api_device_device_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6860,7 +6788,7 @@ func (x *DishSetEmcResponse) String() string {
 func (*DishSetEmcResponse) ProtoMessage() {}
 
 func (x *DishSetEmcResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[57]
+	mi := &file_spacex_api_device_device_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6873,7 +6801,7 @@ func (x *DishSetEmcResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishSetEmcResponse.ProtoReflect.Descriptor instead.
 func (*DishSetEmcResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{57}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{55}
 }
 
 type DishSetMaxPowerTestModeRequest struct {
@@ -6885,7 +6813,7 @@ type DishSetMaxPowerTestModeRequest struct {
 
 func (x *DishSetMaxPowerTestModeRequest) Reset() {
 	*x = DishSetMaxPowerTestModeRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[58]
+	mi := &file_spacex_api_device_device_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6897,7 +6825,7 @@ func (x *DishSetMaxPowerTestModeRequest) String() string {
 func (*DishSetMaxPowerTestModeRequest) ProtoMessage() {}
 
 func (x *DishSetMaxPowerTestModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[58]
+	mi := &file_spacex_api_device_device_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6910,7 +6838,7 @@ func (x *DishSetMaxPowerTestModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishSetMaxPowerTestModeRequest.ProtoReflect.Descriptor instead.
 func (*DishSetMaxPowerTestModeRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{58}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *DishSetMaxPowerTestModeRequest) GetEnabled() bool {
@@ -6929,7 +6857,7 @@ type DishSetMaxPowerTestModeResponse struct {
 
 func (x *DishSetMaxPowerTestModeResponse) Reset() {
 	*x = DishSetMaxPowerTestModeResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[59]
+	mi := &file_spacex_api_device_device_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6941,7 +6869,7 @@ func (x *DishSetMaxPowerTestModeResponse) String() string {
 func (*DishSetMaxPowerTestModeResponse) ProtoMessage() {}
 
 func (x *DishSetMaxPowerTestModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[59]
+	mi := &file_spacex_api_device_device_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6954,7 +6882,7 @@ func (x *DishSetMaxPowerTestModeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishSetMaxPowerTestModeResponse.ProtoReflect.Descriptor instead.
 func (*DishSetMaxPowerTestModeResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{59}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *DishSetMaxPowerTestModeResponse) GetEnabled() bool {
@@ -6972,7 +6900,7 @@ type DishGetEmcRequest struct {
 
 func (x *DishGetEmcRequest) Reset() {
 	*x = DishGetEmcRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[60]
+	mi := &file_spacex_api_device_device_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6984,7 +6912,7 @@ func (x *DishGetEmcRequest) String() string {
 func (*DishGetEmcRequest) ProtoMessage() {}
 
 func (x *DishGetEmcRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[60]
+	mi := &file_spacex_api_device_device_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6997,7 +6925,7 @@ func (x *DishGetEmcRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishGetEmcRequest.ProtoReflect.Descriptor instead.
 func (*DishGetEmcRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{60}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{58}
 }
 
 type DishGetEmcResponse struct {
@@ -7059,7 +6987,7 @@ type DishGetEmcResponse struct {
 
 func (x *DishGetEmcResponse) Reset() {
 	*x = DishGetEmcResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[61]
+	mi := &file_spacex_api_device_device_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7071,7 +6999,7 @@ func (x *DishGetEmcResponse) String() string {
 func (*DishGetEmcResponse) ProtoMessage() {}
 
 func (x *DishGetEmcResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[61]
+	mi := &file_spacex_api_device_device_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7084,7 +7012,7 @@ func (x *DishGetEmcResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishGetEmcResponse.ProtoReflect.Descriptor instead.
 func (*DishGetEmcResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{61}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *DishGetEmcResponse) GetUuid() string {
@@ -7452,7 +7380,7 @@ type GetPersistentStatsRequest struct {
 
 func (x *GetPersistentStatsRequest) Reset() {
 	*x = GetPersistentStatsRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[62]
+	mi := &file_spacex_api_device_device_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7464,7 +7392,7 @@ func (x *GetPersistentStatsRequest) String() string {
 func (*GetPersistentStatsRequest) ProtoMessage() {}
 
 func (x *GetPersistentStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[62]
+	mi := &file_spacex_api_device_device_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7477,7 +7405,7 @@ func (x *GetPersistentStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPersistentStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetPersistentStatsRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{62}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{60}
 }
 
 type StartSpeedtestRequest struct {
@@ -7490,7 +7418,7 @@ type StartSpeedtestRequest struct {
 
 func (x *StartSpeedtestRequest) Reset() {
 	*x = StartSpeedtestRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[63]
+	mi := &file_spacex_api_device_device_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7502,7 +7430,7 @@ func (x *StartSpeedtestRequest) String() string {
 func (*StartSpeedtestRequest) ProtoMessage() {}
 
 func (x *StartSpeedtestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[63]
+	mi := &file_spacex_api_device_device_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7515,7 +7443,7 @@ func (x *StartSpeedtestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartSpeedtestRequest.ProtoReflect.Descriptor instead.
 func (*StartSpeedtestRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{63}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *StartSpeedtestRequest) GetDurationS() int32 {
@@ -7540,7 +7468,7 @@ type StartSpeedtestResponse struct {
 
 func (x *StartSpeedtestResponse) Reset() {
 	*x = StartSpeedtestResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[64]
+	mi := &file_spacex_api_device_device_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7552,7 +7480,7 @@ func (x *StartSpeedtestResponse) String() string {
 func (*StartSpeedtestResponse) ProtoMessage() {}
 
 func (x *StartSpeedtestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[64]
+	mi := &file_spacex_api_device_device_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7565,7 +7493,7 @@ func (x *StartSpeedtestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartSpeedtestResponse.ProtoReflect.Descriptor instead.
 func (*StartSpeedtestResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{64}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{62}
 }
 
 type SpeedtestStatus struct {
@@ -7580,7 +7508,7 @@ type SpeedtestStatus struct {
 
 func (x *SpeedtestStatus) Reset() {
 	*x = SpeedtestStatus{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[65]
+	mi := &file_spacex_api_device_device_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7592,7 +7520,7 @@ func (x *SpeedtestStatus) String() string {
 func (*SpeedtestStatus) ProtoMessage() {}
 
 func (x *SpeedtestStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[65]
+	mi := &file_spacex_api_device_device_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7605,7 +7533,7 @@ func (x *SpeedtestStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpeedtestStatus.ProtoReflect.Descriptor instead.
 func (*SpeedtestStatus) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{65}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *SpeedtestStatus) GetRunning() bool {
@@ -7644,7 +7572,7 @@ type GetSpeedtestStatusRequest struct {
 
 func (x *GetSpeedtestStatusRequest) Reset() {
 	*x = GetSpeedtestStatusRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[66]
+	mi := &file_spacex_api_device_device_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7656,7 +7584,7 @@ func (x *GetSpeedtestStatusRequest) String() string {
 func (*GetSpeedtestStatusRequest) ProtoMessage() {}
 
 func (x *GetSpeedtestStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[66]
+	mi := &file_spacex_api_device_device_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7669,7 +7597,7 @@ func (x *GetSpeedtestStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSpeedtestStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetSpeedtestStatusRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{66}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{64}
 }
 
 type GetSpeedtestStatusResponse struct {
@@ -7681,7 +7609,7 @@ type GetSpeedtestStatusResponse struct {
 
 func (x *GetSpeedtestStatusResponse) Reset() {
 	*x = GetSpeedtestStatusResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[67]
+	mi := &file_spacex_api_device_device_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7693,7 +7621,7 @@ func (x *GetSpeedtestStatusResponse) String() string {
 func (*GetSpeedtestStatusResponse) ProtoMessage() {}
 
 func (x *GetSpeedtestStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[67]
+	mi := &file_spacex_api_device_device_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7706,7 +7634,7 @@ func (x *GetSpeedtestStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSpeedtestStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetSpeedtestStatusResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{67}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetSpeedtestStatusResponse) GetStatus() *SpeedtestStatus {
@@ -7731,7 +7659,7 @@ type ReportClientSpeedtestRequest struct {
 
 func (x *ReportClientSpeedtestRequest) Reset() {
 	*x = ReportClientSpeedtestRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[68]
+	mi := &file_spacex_api_device_device_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7743,7 +7671,7 @@ func (x *ReportClientSpeedtestRequest) String() string {
 func (*ReportClientSpeedtestRequest) ProtoMessage() {}
 
 func (x *ReportClientSpeedtestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[68]
+	mi := &file_spacex_api_device_device_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7756,7 +7684,7 @@ func (x *ReportClientSpeedtestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportClientSpeedtestRequest.ProtoReflect.Descriptor instead.
 func (*ReportClientSpeedtestRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{68}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ReportClientSpeedtestRequest) GetId() uint32 {
@@ -7816,7 +7744,7 @@ type ReportClientSpeedtestResponse struct {
 
 func (x *ReportClientSpeedtestResponse) Reset() {
 	*x = ReportClientSpeedtestResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[69]
+	mi := &file_spacex_api_device_device_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7828,7 +7756,7 @@ func (x *ReportClientSpeedtestResponse) String() string {
 func (*ReportClientSpeedtestResponse) ProtoMessage() {}
 
 func (x *ReportClientSpeedtestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[69]
+	mi := &file_spacex_api_device_device_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7841,7 +7769,7 @@ func (x *ReportClientSpeedtestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportClientSpeedtestResponse.ProtoReflect.Descriptor instead.
 func (*ReportClientSpeedtestResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{69}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{67}
 }
 
 type SetPerVehicleConfigResponse struct {
@@ -7852,7 +7780,7 @@ type SetPerVehicleConfigResponse struct {
 
 func (x *SetPerVehicleConfigResponse) Reset() {
 	*x = SetPerVehicleConfigResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[70]
+	mi := &file_spacex_api_device_device_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7864,7 +7792,7 @@ func (x *SetPerVehicleConfigResponse) String() string {
 func (*SetPerVehicleConfigResponse) ProtoMessage() {}
 
 func (x *SetPerVehicleConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[70]
+	mi := &file_spacex_api_device_device_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7877,7 +7805,7 @@ func (x *SetPerVehicleConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPerVehicleConfigResponse.ProtoReflect.Descriptor instead.
 func (*SetPerVehicleConfigResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{70}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{68}
 }
 
 type DishPowerSaveRequest struct {
@@ -7891,7 +7819,7 @@ type DishPowerSaveRequest struct {
 
 func (x *DishPowerSaveRequest) Reset() {
 	*x = DishPowerSaveRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[71]
+	mi := &file_spacex_api_device_device_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7903,7 +7831,7 @@ func (x *DishPowerSaveRequest) String() string {
 func (*DishPowerSaveRequest) ProtoMessage() {}
 
 func (x *DishPowerSaveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[71]
+	mi := &file_spacex_api_device_device_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7916,7 +7844,7 @@ func (x *DishPowerSaveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishPowerSaveRequest.ProtoReflect.Descriptor instead.
 func (*DishPowerSaveRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{71}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DishPowerSaveRequest) GetPowerSaveStartMinutes() uint32 {
@@ -7948,7 +7876,7 @@ type IQCaptureRequest struct {
 
 func (x *IQCaptureRequest) Reset() {
 	*x = IQCaptureRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[72]
+	mi := &file_spacex_api_device_device_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7960,7 +7888,7 @@ func (x *IQCaptureRequest) String() string {
 func (*IQCaptureRequest) ProtoMessage() {}
 
 func (x *IQCaptureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[72]
+	mi := &file_spacex_api_device_device_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7973,7 +7901,7 @@ func (x *IQCaptureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IQCaptureRequest.ProtoReflect.Descriptor instead.
 func (*IQCaptureRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{72}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{70}
 }
 
 type GetDiagnosticsRequest struct {
@@ -7984,7 +7912,7 @@ type GetDiagnosticsRequest struct {
 
 func (x *GetDiagnosticsRequest) Reset() {
 	*x = GetDiagnosticsRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[73]
+	mi := &file_spacex_api_device_device_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7996,7 +7924,7 @@ func (x *GetDiagnosticsRequest) String() string {
 func (*GetDiagnosticsRequest) ProtoMessage() {}
 
 func (x *GetDiagnosticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[73]
+	mi := &file_spacex_api_device_device_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8009,7 +7937,7 @@ func (x *GetDiagnosticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDiagnosticsRequest.ProtoReflect.Descriptor instead.
 func (*GetDiagnosticsRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{71}
 }
 
 type WifiGetDiagnosticsResponse struct {
@@ -8024,7 +7952,7 @@ type WifiGetDiagnosticsResponse struct {
 
 func (x *WifiGetDiagnosticsResponse) Reset() {
 	*x = WifiGetDiagnosticsResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[74]
+	mi := &file_spacex_api_device_device_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8036,7 +7964,7 @@ func (x *WifiGetDiagnosticsResponse) String() string {
 func (*WifiGetDiagnosticsResponse) ProtoMessage() {}
 
 func (x *WifiGetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[74]
+	mi := &file_spacex_api_device_device_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8049,7 +7977,7 @@ func (x *WifiGetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WifiGetDiagnosticsResponse.ProtoReflect.Descriptor instead.
 func (*WifiGetDiagnosticsResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{74}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *WifiGetDiagnosticsResponse) GetId() string {
@@ -8100,7 +8028,7 @@ type DishGetDiagnosticsResponse struct {
 
 func (x *DishGetDiagnosticsResponse) Reset() {
 	*x = DishGetDiagnosticsResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[75]
+	mi := &file_spacex_api_device_device_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8112,7 +8040,7 @@ func (x *DishGetDiagnosticsResponse) String() string {
 func (*DishGetDiagnosticsResponse) ProtoMessage() {}
 
 func (x *DishGetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[75]
+	mi := &file_spacex_api_device_device_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8125,7 +8053,7 @@ func (x *DishGetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishGetDiagnosticsResponse.ProtoReflect.Descriptor instead.
 func (*DishGetDiagnosticsResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *DishGetDiagnosticsResponse) GetId() string {
@@ -8222,7 +8150,7 @@ type TcpConnectivityTestRequest struct {
 
 func (x *TcpConnectivityTestRequest) Reset() {
 	*x = TcpConnectivityTestRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[76]
+	mi := &file_spacex_api_device_device_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8234,7 +8162,7 @@ func (x *TcpConnectivityTestRequest) String() string {
 func (*TcpConnectivityTestRequest) ProtoMessage() {}
 
 func (x *TcpConnectivityTestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[76]
+	mi := &file_spacex_api_device_device_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8247,7 +8175,7 @@ func (x *TcpConnectivityTestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TcpConnectivityTestRequest.ProtoReflect.Descriptor instead.
 func (*TcpConnectivityTestRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{76}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *TcpConnectivityTestRequest) GetTarget() string {
@@ -8275,7 +8203,7 @@ type UdpConnectivityTestRequest struct {
 
 func (x *UdpConnectivityTestRequest) Reset() {
 	*x = UdpConnectivityTestRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[77]
+	mi := &file_spacex_api_device_device_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8287,7 +8215,7 @@ func (x *UdpConnectivityTestRequest) String() string {
 func (*UdpConnectivityTestRequest) ProtoMessage() {}
 
 func (x *UdpConnectivityTestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[77]
+	mi := &file_spacex_api_device_device_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8300,7 +8228,7 @@ func (x *UdpConnectivityTestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UdpConnectivityTestRequest.ProtoReflect.Descriptor instead.
 func (*UdpConnectivityTestRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{77}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *UdpConnectivityTestRequest) GetTarget() string {
@@ -8332,7 +8260,7 @@ type GetGoroutineStackTracesRequest struct {
 
 func (x *GetGoroutineStackTracesRequest) Reset() {
 	*x = GetGoroutineStackTracesRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[78]
+	mi := &file_spacex_api_device_device_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8344,7 +8272,7 @@ func (x *GetGoroutineStackTracesRequest) String() string {
 func (*GetGoroutineStackTracesRequest) ProtoMessage() {}
 
 func (x *GetGoroutineStackTracesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[78]
+	mi := &file_spacex_api_device_device_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8357,7 +8285,7 @@ func (x *GetGoroutineStackTracesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGoroutineStackTracesRequest.ProtoReflect.Descriptor instead.
 func (*GetGoroutineStackTracesRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{78}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{76}
 }
 
 type GetGoroutineStackTracesResponse struct {
@@ -8369,7 +8297,7 @@ type GetGoroutineStackTracesResponse struct {
 
 func (x *GetGoroutineStackTracesResponse) Reset() {
 	*x = GetGoroutineStackTracesResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[79]
+	mi := &file_spacex_api_device_device_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8381,7 +8309,7 @@ func (x *GetGoroutineStackTracesResponse) String() string {
 func (*GetGoroutineStackTracesResponse) ProtoMessage() {}
 
 func (x *GetGoroutineStackTracesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[79]
+	mi := &file_spacex_api_device_device_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8394,7 +8322,7 @@ func (x *GetGoroutineStackTracesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGoroutineStackTracesResponse.ProtoReflect.Descriptor instead.
 func (*GetGoroutineStackTracesResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{79}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetGoroutineStackTracesResponse) GetStackTraces() string {
@@ -8412,7 +8340,7 @@ type GetGnssMeasurementRequest struct {
 
 func (x *GetGnssMeasurementRequest) Reset() {
 	*x = GetGnssMeasurementRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[80]
+	mi := &file_spacex_api_device_device_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8424,7 +8352,7 @@ func (x *GetGnssMeasurementRequest) String() string {
 func (*GetGnssMeasurementRequest) ProtoMessage() {}
 
 func (x *GetGnssMeasurementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[80]
+	mi := &file_spacex_api_device_device_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8437,7 +8365,7 @@ func (x *GetGnssMeasurementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGnssMeasurementRequest.ProtoReflect.Descriptor instead.
 func (*GetGnssMeasurementRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{80}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{78}
 }
 
 type GetGnssMeasurementResponse struct {
@@ -8450,7 +8378,7 @@ type GetGnssMeasurementResponse struct {
 
 func (x *GetGnssMeasurementResponse) Reset() {
 	*x = GetGnssMeasurementResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[81]
+	mi := &file_spacex_api_device_device_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8462,7 +8390,7 @@ func (x *GetGnssMeasurementResponse) String() string {
 func (*GetGnssMeasurementResponse) ProtoMessage() {}
 
 func (x *GetGnssMeasurementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[81]
+	mi := &file_spacex_api_device_device_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8475,7 +8403,7 @@ func (x *GetGnssMeasurementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGnssMeasurementResponse.ProtoReflect.Descriptor instead.
 func (*GetGnssMeasurementResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{81}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GetGnssMeasurementResponse) GetDeviceId() string {
@@ -8501,7 +8429,7 @@ type ToggleModeRequest struct {
 
 func (x *ToggleModeRequest) Reset() {
 	*x = ToggleModeRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[82]
+	mi := &file_spacex_api_device_device_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8513,7 +8441,7 @@ func (x *ToggleModeRequest) String() string {
 func (*ToggleModeRequest) ProtoMessage() {}
 
 func (x *ToggleModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[82]
+	mi := &file_spacex_api_device_device_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8526,7 +8454,7 @@ func (x *ToggleModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToggleModeRequest.ProtoReflect.Descriptor instead.
 func (*ToggleModeRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{82}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ToggleModeRequest) GetModeId() uint32 {
@@ -8545,7 +8473,7 @@ type ToggleModeResponse struct {
 
 func (x *ToggleModeResponse) Reset() {
 	*x = ToggleModeResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[83]
+	mi := &file_spacex_api_device_device_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8557,7 +8485,7 @@ func (x *ToggleModeResponse) String() string {
 func (*ToggleModeResponse) ProtoMessage() {}
 
 func (x *ToggleModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[83]
+	mi := &file_spacex_api_device_device_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8570,7 +8498,7 @@ func (x *ToggleModeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToggleModeResponse.ProtoReflect.Descriptor instead.
 func (*ToggleModeResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{83}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ToggleModeResponse) GetDisplayMsg() string {
@@ -8588,7 +8516,7 @@ type GetToggleModeRequest struct {
 
 func (x *GetToggleModeRequest) Reset() {
 	*x = GetToggleModeRequest{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[84]
+	mi := &file_spacex_api_device_device_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8600,7 +8528,7 @@ func (x *GetToggleModeRequest) String() string {
 func (*GetToggleModeRequest) ProtoMessage() {}
 
 func (x *GetToggleModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[84]
+	mi := &file_spacex_api_device_device_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8613,7 +8541,7 @@ func (x *GetToggleModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetToggleModeRequest.ProtoReflect.Descriptor instead.
 func (*GetToggleModeRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{84}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{82}
 }
 
 type GetToggleModeResponse struct {
@@ -8626,7 +8554,7 @@ type GetToggleModeResponse struct {
 
 func (x *GetToggleModeResponse) Reset() {
 	*x = GetToggleModeResponse{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[85]
+	mi := &file_spacex_api_device_device_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8638,7 +8566,7 @@ func (x *GetToggleModeResponse) String() string {
 func (*GetToggleModeResponse) ProtoMessage() {}
 
 func (x *GetToggleModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[85]
+	mi := &file_spacex_api_device_device_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8651,7 +8579,7 @@ func (x *GetToggleModeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetToggleModeResponse.ProtoReflect.Descriptor instead.
 func (*GetToggleModeResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{85}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GetToggleModeResponse) GetCurrentNetwork() uint32 {
@@ -8684,7 +8612,7 @@ type GetLogResponse_Logs struct {
 
 func (x *GetLogResponse_Logs) Reset() {
 	*x = GetLogResponse_Logs{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[86]
+	mi := &file_spacex_api_device_device_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8696,7 +8624,7 @@ func (x *GetLogResponse_Logs) String() string {
 func (*GetLogResponse_Logs) ProtoMessage() {}
 
 func (x *GetLogResponse_Logs) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[86]
+	mi := &file_spacex_api_device_device_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8766,7 +8694,7 @@ type GetConnectionsResponse_ServiceConnection struct {
 
 func (x *GetConnectionsResponse_ServiceConnection) Reset() {
 	*x = GetConnectionsResponse_ServiceConnection{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[88]
+	mi := &file_spacex_api_device_device_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8778,7 +8706,7 @@ func (x *GetConnectionsResponse_ServiceConnection) String() string {
 func (*GetConnectionsResponse_ServiceConnection) ProtoMessage() {}
 
 func (x *GetConnectionsResponse_ServiceConnection) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[88]
+	mi := &file_spacex_api_device_device_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8818,7 +8746,7 @@ type SpeedtestStatus_Direction struct {
 
 func (x *SpeedtestStatus_Direction) Reset() {
 	*x = SpeedtestStatus_Direction{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[90]
+	mi := &file_spacex_api_device_device_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8830,7 +8758,7 @@ func (x *SpeedtestStatus_Direction) String() string {
 func (*SpeedtestStatus_Direction) ProtoMessage() {}
 
 func (x *SpeedtestStatus_Direction) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[90]
+	mi := &file_spacex_api_device_device_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8843,7 +8771,7 @@ func (x *SpeedtestStatus_Direction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpeedtestStatus_Direction.ProtoReflect.Descriptor instead.
 func (*SpeedtestStatus_Direction) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{65, 0}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{63, 0}
 }
 
 func (x *SpeedtestStatus_Direction) GetThroughputsMbps() []float32 {
@@ -8874,7 +8802,7 @@ type WifiGetDiagnosticsResponse_Network struct {
 
 func (x *WifiGetDiagnosticsResponse_Network) Reset() {
 	*x = WifiGetDiagnosticsResponse_Network{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[91]
+	mi := &file_spacex_api_device_device_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8886,7 +8814,7 @@ func (x *WifiGetDiagnosticsResponse_Network) String() string {
 func (*WifiGetDiagnosticsResponse_Network) ProtoMessage() {}
 
 func (x *WifiGetDiagnosticsResponse_Network) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[91]
+	mi := &file_spacex_api_device_device_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8899,7 +8827,7 @@ func (x *WifiGetDiagnosticsResponse_Network) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use WifiGetDiagnosticsResponse_Network.ProtoReflect.Descriptor instead.
 func (*WifiGetDiagnosticsResponse_Network) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{74, 0}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{72, 0}
 }
 
 func (x *WifiGetDiagnosticsResponse_Network) GetDomain() string {
@@ -8961,7 +8889,7 @@ type DishGetDiagnosticsResponse_Alerts struct {
 
 func (x *DishGetDiagnosticsResponse_Alerts) Reset() {
 	*x = DishGetDiagnosticsResponse_Alerts{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[92]
+	mi := &file_spacex_api_device_device_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8973,7 +8901,7 @@ func (x *DishGetDiagnosticsResponse_Alerts) String() string {
 func (*DishGetDiagnosticsResponse_Alerts) ProtoMessage() {}
 
 func (x *DishGetDiagnosticsResponse_Alerts) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[92]
+	mi := &file_spacex_api_device_device_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8986,7 +8914,7 @@ func (x *DishGetDiagnosticsResponse_Alerts) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DishGetDiagnosticsResponse_Alerts.ProtoReflect.Descriptor instead.
 func (*DishGetDiagnosticsResponse_Alerts) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 0}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73, 0}
 }
 
 func (x *DishGetDiagnosticsResponse_Alerts) GetDishIsHeating() bool {
@@ -9067,7 +8995,7 @@ type DishGetDiagnosticsResponse_Location struct {
 
 func (x *DishGetDiagnosticsResponse_Location) Reset() {
 	*x = DishGetDiagnosticsResponse_Location{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[93]
+	mi := &file_spacex_api_device_device_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9079,7 +9007,7 @@ func (x *DishGetDiagnosticsResponse_Location) String() string {
 func (*DishGetDiagnosticsResponse_Location) ProtoMessage() {}
 
 func (x *DishGetDiagnosticsResponse_Location) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[93]
+	mi := &file_spacex_api_device_device_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9092,7 +9020,7 @@ func (x *DishGetDiagnosticsResponse_Location) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DishGetDiagnosticsResponse_Location.ProtoReflect.Descriptor instead.
 func (*DishGetDiagnosticsResponse_Location) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 1}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73, 1}
 }
 
 func (x *DishGetDiagnosticsResponse_Location) GetEnabled() bool {
@@ -9156,7 +9084,7 @@ type DishGetDiagnosticsResponse_AlignmentStats struct {
 
 func (x *DishGetDiagnosticsResponse_AlignmentStats) Reset() {
 	*x = DishGetDiagnosticsResponse_AlignmentStats{}
-	mi := &file_spacex_api_device_device_proto_msgTypes[94]
+	mi := &file_spacex_api_device_device_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9168,7 +9096,7 @@ func (x *DishGetDiagnosticsResponse_AlignmentStats) String() string {
 func (*DishGetDiagnosticsResponse_AlignmentStats) ProtoMessage() {}
 
 func (x *DishGetDiagnosticsResponse_AlignmentStats) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_device_proto_msgTypes[94]
+	mi := &file_spacex_api_device_device_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9181,7 +9109,7 @@ func (x *DishGetDiagnosticsResponse_AlignmentStats) ProtoReflect() protoreflect.
 
 // Deprecated: Use DishGetDiagnosticsResponse_AlignmentStats.ProtoReflect.Descriptor instead.
 func (*DishGetDiagnosticsResponse_AlignmentStats) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{75, 2}
+	return file_spacex_api_device_device_proto_rawDescGZIP(), []int{73, 2}
 }
 
 func (x *DishGetDiagnosticsResponse_AlignmentStats) GetBoresightAzimuthDeg() float32 {
@@ -9232,7 +9160,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\ttarget_id\x18\x02 \x01(\tR\btargetId\x12J\n" +
 	"\fget_location\x18\x03 \x01(\v2%.SpaceX.API.Device.GetLocationRequestH\x00R\vgetLocationB\t\n" +
 	"\arequest\"\r\n" +
-	"\vHealthCheck\"\xabF\n" +
+	"\vHealthCheck\"\xc6F\n" +
 	"\aRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x19\n" +
 	"\bepoch_id\x18\x0e \x01(\x04R\aepochId\x12\x1b\n" +
@@ -9259,8 +9187,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"speed_test\x18\xeb\a \x01(\v2#.SpaceX.API.Device.SpeedTestRequestH\x00R\tspeedTest\x12;\n" +
 	"\x06update\x18\xf6\a \x01(\v2 .SpaceX.API.Device.UpdateRequestH\x00R\x06update\x12K\n" +
 	"\fget_location\x18\xf9\a \x01(\v2%.SpaceX.API.Device.GetLocationRequestH\x00R\vgetLocation\x12L\n" +
-	"\rget_heap_dump\x18\xfb\a \x01(\v2%.SpaceX.API.Device.GetHeapDumpRequestH\x00R\vgetHeapDump\x12T\n" +
-	"\x0frestart_control\x18\xfc\a \x01(\v2(.SpaceX.API.Device.RestartControlRequestH\x00R\x0erestartControl\x125\n" +
+	"\rget_heap_dump\x18\xfb\a \x01(\v2%.SpaceX.API.Device.GetHeapDumpRequestH\x00R\vgetHeapDump\x125\n" +
 	"\x04fuse\x18\xfd\a \x01(\v2\x1e.SpaceX.API.Device.FuseRequestH\x00R\x04fuse\x12a\n" +
 	"\x14get_persistent_stats\x18\xfe\a \x01(\v2,.SpaceX.API.Device.GetPersistentStatsRequestH\x00R\x12getPersistentStats\x12X\n" +
 	"\x0fget_connections\x18\xff\a \x01(\v2(.SpaceX.API.Device.GetConnectionsRequestB\x02\x18\x01H\x00R\x0egetConnections\x12T\n" +
@@ -9303,7 +9230,8 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\n" +
 	"ztlm_query\x18\xeb\x0f \x01(\v2#.SpaceX.API.Device.ZtlmQueryRequestH\x00R\tztlmQuery\x12r\n" +
 	"\x1bdish_start_test_mode_server\x18\xec\x0f \x01(\v21.SpaceX.API.Device.DishStartTestModeServerRequestH\x00R\x17dishStartTestModeServer\x12^\n" +
-	"\x13user_reported_issue\x18\xed\x0f \x01(\v2+.SpaceX.API.Device.UserReportedIssueRequestH\x00R\x11userReportedIssue\x12U\n" +
+	"\x13user_reported_issue\x18\xed\x0f \x01(\v2+.SpaceX.API.Device.UserReportedIssueRequestH\x00R\x11userReportedIssue\x12V\n" +
+	"\x11dish_set_auto_off\x18\xee\x0f \x01(\v2(.SpaceX.API.Device.DishSetAutoOffRequestH\x00R\x0edishSetAutoOff\x12U\n" +
 	"\x10wifi_get_clients\x18\xba\x17 \x01(\v2(.SpaceX.API.Device.WifiGetClientsRequestH\x00R\x0ewifiGetClients\x12b\n" +
 	"\x15wifi_get_ping_metrics\x18\xbf\x17 \x01(\v2,.SpaceX.API.Device.WifiGetPingMetricsRequestH\x00R\x12wifiGetPingMetrics\x12R\n" +
 	"\x0fwifi_set_config\x18\xb9\x17 \x01(\v2'.SpaceX.API.Device.WifiSetConfigRequestH\x00R\rwifiSetConfig\x12R\n" +
@@ -9345,7 +9273,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\vtoggle_mode\x18\xd96 \x01(\v2$.SpaceX.API.Device.ToggleModeRequestH\x00R\n" +
 	"toggleMode\x12X\n" +
 	"\x12toggle_mode_status\x18\xda6 \x01(\v2'.SpaceX.API.Device.GetToggleModeRequestH\x00R\x10toggleModeStatusB\t\n" +
-	"\arequestJ\x06\b\xfa\a\x10\xfb\aJ\x06\b\x81\b\x10\x82\bJ\x06\b\x82\b\x10\x83\bJ\x06\b\xdc\x0f\x10\xdd\x0fJ\x06\b\xe0\x0f\x10\xe1\x0fJ\x06\b\xc3\x17\x10\xc4\x17J\x06\b\xc6\x17\x10\xc7\x17J\x06\b\x82\x19\x10\x83\x19R\x14start_dish_self_test\"\xff>\n" +
+	"\arequestJ\x06\b\xfa\a\x10\xfb\aJ\x06\b\xfc\a\x10\xfd\aJ\x06\b\x81\b\x10\x82\bJ\x06\b\x82\b\x10\x83\bJ\x06\b\xdc\x0f\x10\xdd\x0fJ\x06\b\xe0\x0f\x10\xe1\x0fJ\x06\b\xc3\x17\x10\xc4\x17J\x06\b\xc6\x17\x10\xc7\x17J\x06\b\x82\x19\x10\x83\x19R\x14start_dish_self_testR\x0frestart_control\"\x9a?\n" +
 	"\bResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x121\n" +
 	"\x06status\x18\x02 \x01(\v2\x19.SpaceX.API.Status.StatusR\x06status\x12\x1f\n" +
@@ -9366,8 +9294,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\x10set_trusted_keys\x18\xf2\a \x01(\v2).SpaceX.API.Device.SetTrustedKeysResponseH\x00R\x0esetTrustedKeys\x12<\n" +
 	"\x06update\x18\xf6\a \x01(\v2!.SpaceX.API.Device.UpdateResponseH\x00R\x06update\x12L\n" +
 	"\fget_location\x18\xf9\a \x01(\v2&.SpaceX.API.Device.GetLocationResponseH\x00R\vgetLocation\x12M\n" +
-	"\rget_heap_dump\x18\xfb\a \x01(\v2&.SpaceX.API.Device.GetHeapDumpResponseH\x00R\vgetHeapDump\x12U\n" +
-	"\x0frestart_control\x18\xfc\a \x01(\v2).SpaceX.API.Device.RestartControlResponseH\x00R\x0erestartControl\x126\n" +
+	"\rget_heap_dump\x18\xfb\a \x01(\v2&.SpaceX.API.Device.GetHeapDumpResponseH\x00R\vgetHeapDump\x126\n" +
 	"\x04fuse\x18\xfd\a \x01(\v2\x1f.SpaceX.API.Device.FuseResponseH\x00R\x04fuse\x12Y\n" +
 	"\x0fget_connections\x18\xff\a \x01(\v2).SpaceX.API.Device.GetConnectionsResponseB\x02\x18\x01H\x00R\x0egetConnections\x12U\n" +
 	"\x0fstart_speedtest\x18\x83\b \x01(\v2).SpaceX.API.Device.StartSpeedtestResponseH\x00R\x0estartSpeedtest\x12b\n" +
@@ -9406,7 +9333,8 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\n" +
 	"ztlm_query\x18\xeb\x0f \x01(\v2$.SpaceX.API.Device.ZtlmQueryResponseH\x00R\tztlmQuery\x12s\n" +
 	"\x1bdish_start_test_mode_server\x18\xec\x0f \x01(\v22.SpaceX.API.Device.DishStartTestModeServerResponseH\x00R\x17dishStartTestModeServer\x12_\n" +
-	"\x13user_reported_issue\x18\xed\x0f \x01(\v2,.SpaceX.API.Device.UserReportedIssueResponseH\x00R\x11userReportedIssue\x12[\n" +
+	"\x13user_reported_issue\x18\xed\x0f \x01(\v2,.SpaceX.API.Device.UserReportedIssueResponseH\x00R\x11userReportedIssue\x12W\n" +
+	"\x11dish_set_auto_off\x18\xee\x0f \x01(\v2).SpaceX.API.Device.DishSetAutoOffResponseH\x00R\x0edishSetAutoOff\x12[\n" +
 	"\x11wifi_authenticate\x18\xbd\x17 \x01(\v2+.SpaceX.API.Device.WifiAuthenticateResponseH\x00R\x10wifiAuthenticate\x12V\n" +
 	"\x10wifi_get_clients\x18\xba\x17 \x01(\v2).SpaceX.API.Device.WifiGetClientsResponseH\x00R\x0ewifiGetClients\x12V\n" +
 	"\x10wifi_get_history\x18\xbe\x17 \x01(\v2).SpaceX.API.Device.WifiGetHistoryResponseH\x00R\x0ewifiGetHistory\x12c\n" +
@@ -9447,7 +9375,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"toggleMode\x12Y\n" +
 	"\x12toggle_mode_status\x18\xda6 \x01(\v2(.SpaceX.API.Device.GetToggleModeResponseH\x00R\x10toggleModeStatusB\n" +
 	"\n" +
-	"\bresponseJ\x06\b\xfa\a\x10\xfb\aJ\x06\b\x82\b\x10\x83\bJ\x06\b\xde\x0f\x10\xdf\x0fJ\x06\b\xdc\x0f\x10\xdd\x0fJ\x06\b\xe9\x0f\x10\xea\x0fJ\x06\b\xc0\x17\x10\xc1\x17J\x06\b\xc3\x17\x10\xc4\x17J\x06\b\xc6\x17\x10\xc7\x17J\x06\b\x83\x19\x10\x84\x19R\x14start_dish_self_test\"\xe3\x03\n" +
+	"\bresponseJ\x06\b\xfa\a\x10\xfb\aJ\x06\b\xfc\a\x10\xfd\aJ\x06\b\x82\b\x10\x83\bJ\x06\b\xde\x0f\x10\xdf\x0fJ\x06\b\xdc\x0f\x10\xdd\x0fJ\x06\b\xe9\x0f\x10\xea\x0fJ\x06\b\xc0\x17\x10\xc1\x17J\x06\b\xc3\x17\x10\xc4\x17J\x06\b\xc6\x17\x10\xc7\x17J\x06\b\x83\x19\x10\x84\x19R\x14start_dish_self_testR\x0frestart_control\"\xe3\x03\n" +
 	"\x05Event\x12l\n" +
 	"\x19wifi_new_client_connected\x18\xb9\x17 \x01(\v2..SpaceX.API.Device.WifiNewClientConnectedEventH\x00R\x16wifiNewClientConnected\x12_\n" +
 	"\x14wifi_account_bonding\x18\xba\x17 \x01(\v2*.SpaceX.API.Device.WifiAccountBondingEventH\x00R\x12wifiAccountBonding\x12J\n" +
@@ -9606,9 +9534,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\rUpdateRequest\x12,\n" +
 	"\x0fschedule_reboot\x18\x01 \x01(\bH\x00R\x0escheduleReboot\x88\x01\x01B\x12\n" +
 	"\x10_schedule_reboot\"\x10\n" +
-	"\x0eUpdateResponse\"\x17\n" +
-	"\x15RestartControlRequest\"\x18\n" +
-	"\x16RestartControlResponse\"\x1d\n" +
+	"\x0eUpdateResponse\"\x1d\n" +
 	"\x1bGetNetworkInterfacesRequest\"s\n" +
 	"\x1cGetNetworkInterfacesResponse\x12S\n" +
 	"\x12network_interfaces\x18\xee\a \x03(\v2#.SpaceX.API.Device.NetworkInterfaceR\x11networkInterfaces\"\x16\n" +
@@ -9956,7 +9882,7 @@ func file_spacex_api_device_device_proto_rawDescGZIP() []byte {
 }
 
 var file_spacex_api_device_device_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_spacex_api_device_device_proto_msgTypes = make([]protoimpl.MessageInfo, 95)
+var file_spacex_api_device_device_proto_msgTypes = make([]protoimpl.MessageInfo, 93)
 var file_spacex_api_device_device_proto_goTypes = []any{
 	(WifiClientSandboxAlert)(0),                      // 0: SpaceX.API.Device.WifiClientSandboxAlert
 	(PositionSource)(0),                              // 1: SpaceX.API.Device.PositionSource
@@ -10013,137 +9939,137 @@ var file_spacex_api_device_device_proto_goTypes = []any{
 	(*SetSkuResponse)(nil),                           // 52: SpaceX.API.Device.SetSkuResponse
 	(*UpdateRequest)(nil),                            // 53: SpaceX.API.Device.UpdateRequest
 	(*UpdateResponse)(nil),                           // 54: SpaceX.API.Device.UpdateResponse
-	(*RestartControlRequest)(nil),                    // 55: SpaceX.API.Device.RestartControlRequest
-	(*RestartControlResponse)(nil),                   // 56: SpaceX.API.Device.RestartControlResponse
-	(*GetNetworkInterfacesRequest)(nil),              // 57: SpaceX.API.Device.GetNetworkInterfacesRequest
-	(*GetNetworkInterfacesResponse)(nil),             // 58: SpaceX.API.Device.GetNetworkInterfacesResponse
-	(*GetRadioStatsRequest)(nil),                     // 59: SpaceX.API.Device.GetRadioStatsRequest
-	(*GetRadioStatsResponse)(nil),                    // 60: SpaceX.API.Device.GetRadioStatsResponse
-	(*GetHeapDumpRequest)(nil),                       // 61: SpaceX.API.Device.GetHeapDumpRequest
-	(*GetHeapDumpResponse)(nil),                      // 62: SpaceX.API.Device.GetHeapDumpResponse
-	(*GetLocationRequest)(nil),                       // 63: SpaceX.API.Device.GetLocationRequest
-	(*GetLocationResponse)(nil),                      // 64: SpaceX.API.Device.GetLocationResponse
-	(*DishSetEmcRequest)(nil),                        // 65: SpaceX.API.Device.DishSetEmcRequest
-	(*DishSetEmcResponse)(nil),                       // 66: SpaceX.API.Device.DishSetEmcResponse
-	(*DishSetMaxPowerTestModeRequest)(nil),           // 67: SpaceX.API.Device.DishSetMaxPowerTestModeRequest
-	(*DishSetMaxPowerTestModeResponse)(nil),          // 68: SpaceX.API.Device.DishSetMaxPowerTestModeResponse
-	(*DishGetEmcRequest)(nil),                        // 69: SpaceX.API.Device.DishGetEmcRequest
-	(*DishGetEmcResponse)(nil),                       // 70: SpaceX.API.Device.DishGetEmcResponse
-	(*GetPersistentStatsRequest)(nil),                // 71: SpaceX.API.Device.GetPersistentStatsRequest
-	(*StartSpeedtestRequest)(nil),                    // 72: SpaceX.API.Device.StartSpeedtestRequest
-	(*StartSpeedtestResponse)(nil),                   // 73: SpaceX.API.Device.StartSpeedtestResponse
-	(*SpeedtestStatus)(nil),                          // 74: SpaceX.API.Device.SpeedtestStatus
-	(*GetSpeedtestStatusRequest)(nil),                // 75: SpaceX.API.Device.GetSpeedtestStatusRequest
-	(*GetSpeedtestStatusResponse)(nil),               // 76: SpaceX.API.Device.GetSpeedtestStatusResponse
-	(*ReportClientSpeedtestRequest)(nil),             // 77: SpaceX.API.Device.ReportClientSpeedtestRequest
-	(*ReportClientSpeedtestResponse)(nil),            // 78: SpaceX.API.Device.ReportClientSpeedtestResponse
-	(*SetPerVehicleConfigResponse)(nil),              // 79: SpaceX.API.Device.SetPerVehicleConfigResponse
-	(*DishPowerSaveRequest)(nil),                     // 80: SpaceX.API.Device.DishPowerSaveRequest
-	(*IQCaptureRequest)(nil),                         // 81: SpaceX.API.Device.IQCaptureRequest
-	(*GetDiagnosticsRequest)(nil),                    // 82: SpaceX.API.Device.GetDiagnosticsRequest
-	(*WifiGetDiagnosticsResponse)(nil),               // 83: SpaceX.API.Device.WifiGetDiagnosticsResponse
-	(*DishGetDiagnosticsResponse)(nil),               // 84: SpaceX.API.Device.DishGetDiagnosticsResponse
-	(*TcpConnectivityTestRequest)(nil),               // 85: SpaceX.API.Device.TcpConnectivityTestRequest
-	(*UdpConnectivityTestRequest)(nil),               // 86: SpaceX.API.Device.UdpConnectivityTestRequest
-	(*GetGoroutineStackTracesRequest)(nil),           // 87: SpaceX.API.Device.GetGoroutineStackTracesRequest
-	(*GetGoroutineStackTracesResponse)(nil),          // 88: SpaceX.API.Device.GetGoroutineStackTracesResponse
-	(*GetGnssMeasurementRequest)(nil),                // 89: SpaceX.API.Device.GetGnssMeasurementRequest
-	(*GetGnssMeasurementResponse)(nil),               // 90: SpaceX.API.Device.GetGnssMeasurementResponse
-	(*ToggleModeRequest)(nil),                        // 91: SpaceX.API.Device.ToggleModeRequest
-	(*ToggleModeResponse)(nil),                       // 92: SpaceX.API.Device.ToggleModeResponse
-	(*GetToggleModeRequest)(nil),                     // 93: SpaceX.API.Device.GetToggleModeRequest
-	(*GetToggleModeResponse)(nil),                    // 94: SpaceX.API.Device.GetToggleModeResponse
-	(*GetLogResponse_Logs)(nil),                      // 95: SpaceX.API.Device.GetLogResponse.Logs
-	nil,                                              // 96: SpaceX.API.Device.GetPingResponse.ResultsEntry
-	(*GetConnectionsResponse_ServiceConnection)(nil), // 97: SpaceX.API.Device.GetConnectionsResponse.ServiceConnection
-	nil,                               // 98: SpaceX.API.Device.GetConnectionsResponse.ServicesEntry
-	(*SpeedtestStatus_Direction)(nil), // 99: SpaceX.API.Device.SpeedtestStatus.Direction
-	(*WifiGetDiagnosticsResponse_Network)(nil),        // 100: SpaceX.API.Device.WifiGetDiagnosticsResponse.Network
-	(*DishGetDiagnosticsResponse_Alerts)(nil),         // 101: SpaceX.API.Device.DishGetDiagnosticsResponse.Alerts
-	(*DishGetDiagnosticsResponse_Location)(nil),       // 102: SpaceX.API.Device.DishGetDiagnosticsResponse.Location
-	(*DishGetDiagnosticsResponse_AlignmentStats)(nil), // 103: SpaceX.API.Device.DishGetDiagnosticsResponse.AlignmentStats
-	(*timestamppb.Timestamp)(nil),                     // 104: google.protobuf.Timestamp
-	(*SignedData)(nil),                                // 105: SpaceX.API.Device.SignedData
-	(*GetNextIdRequest)(nil),                          // 106: SpaceX.API.Device.GetNextIdRequest
-	(*AuthenticateRequest)(nil),                       // 107: SpaceX.API.Device.AuthenticateRequest
-	(*InitiateRemoteSshRequest)(nil),                  // 108: SpaceX.API.Device.InitiateRemoteSshRequest
-	(*SelfTestRequest)(nil),                           // 109: SpaceX.API.Device.SelfTestRequest
-	(*SetTestModeRequest)(nil),                        // 110: SpaceX.API.Device.SetTestModeRequest
-	(*SoftwareUpdateRequest)(nil),                     // 111: SpaceX.API.Device.SoftwareUpdateRequest
-	(*DishStowRequest)(nil),                           // 112: SpaceX.API.Device.DishStowRequest
-	(*DishGetContextRequest)(nil),                     // 113: SpaceX.API.Device.DishGetContextRequest
-	(*DishGetObstructionMapRequest)(nil),              // 114: SpaceX.API.Device.DishGetObstructionMapRequest
-	(*DishSetConfigRequest)(nil),                      // 115: SpaceX.API.Device.DishSetConfigRequest
-	(*DishGetConfigRequest)(nil),                      // 116: SpaceX.API.Device.DishGetConfigRequest
-	(*DishInhibitGpsRequest)(nil),                     // 117: SpaceX.API.Device.DishInhibitGpsRequest
-	(*DishGetDataRequest)(nil),                        // 118: SpaceX.API.Device.DishGetDataRequest
-	(*DishClearObstructionMapRequest)(nil),            // 119: SpaceX.API.Device.DishClearObstructionMapRequest
-	(*DishActivateRssiScanRequest)(nil),               // 120: SpaceX.API.Device.DishActivateRssiScanRequest
-	(*DishGetRssiScanResultRequest)(nil),              // 121: SpaceX.API.Device.DishGetRssiScanResultRequest
-	(*DishFactoryResetRequest)(nil),                   // 122: SpaceX.API.Device.DishFactoryResetRequest
-	(*ResetButtonRequest)(nil),                        // 123: SpaceX.API.Device.ResetButtonRequest
-	(*DishAviationTestRequest)(nil),                   // 124: SpaceX.API.Device.DishAviationTestRequest
-	(*DishInhibitRfRequest)(nil),                      // 125: SpaceX.API.Device.DishInhibitRfRequest
-	(*ZtlmQueryRequest)(nil),                          // 126: SpaceX.API.Device.ZtlmQueryRequest
-	(*DishStartTestModeServerRequest)(nil),            // 127: SpaceX.API.Device.DishStartTestModeServerRequest
-	(*UserReportedIssueRequest)(nil),                  // 128: SpaceX.API.Device.UserReportedIssueRequest
-	(*WifiGetClientsRequest)(nil),                     // 129: SpaceX.API.Device.WifiGetClientsRequest
-	(*WifiGetPingMetricsRequest)(nil),                 // 130: SpaceX.API.Device.WifiGetPingMetricsRequest
-	(*WifiSetConfigRequest)(nil),                      // 131: SpaceX.API.Device.WifiSetConfigRequest
-	(*WifiGetConfigRequest)(nil),                      // 132: SpaceX.API.Device.WifiGetConfigRequest
-	(*WifiSetupRequest)(nil),                          // 133: SpaceX.API.Device.WifiSetupRequest
-	(*WifiSetMeshDeviceTrustRequest)(nil),             // 134: SpaceX.API.Device.WifiSetMeshDeviceTrustRequest
-	(*WifiSetMeshConfigRequest)(nil),                  // 135: SpaceX.API.Device.WifiSetMeshConfigRequest
-	(*WifiGetClientHistoryRequest)(nil),               // 136: SpaceX.API.Device.WifiGetClientHistoryRequest
-	(*WifiSetClientGivenNameRequest)(nil),             // 137: SpaceX.API.Device.WifiSetClientGivenNameRequest
-	(*WifiSetAviationConformedRequest)(nil),           // 138: SpaceX.API.Device.WifiSetAviationConformedRequest
-	(*WifiSelfTestRequest)(nil),                       // 139: SpaceX.API.Device.WifiSelfTestRequest
-	(*WifiRunSelfTestRequest)(nil),                    // 140: SpaceX.API.Device.WifiRunSelfTestRequest
-	(*WifiCalibrationModeRequest)(nil),                // 141: SpaceX.API.Device.WifiCalibrationModeRequest
-	(*WifiGuestInfoRequest)(nil),                      // 142: SpaceX.API.Device.WifiGuestInfoRequest
-	(*WifiRfTestRequest)(nil),                         // 143: SpaceX.API.Device.WifiRfTestRequest
-	(*WifiGetFirewallRequest)(nil),                    // 144: SpaceX.API.Device.WifiGetFirewallRequest
-	(*WifiTogglePoeNegotiationRequest)(nil),           // 145: SpaceX.API.Device.WifiTogglePoeNegotiationRequest
-	(*WifiFactoryTestCommandRequest)(nil),             // 146: SpaceX.API.Device.WifiFactoryTestCommandRequest
-	(*WifiStartLocalTelemProxyRequest)(nil),           // 147: SpaceX.API.Device.WifiStartLocalTelemProxyRequest
-	(*WifiBackhaulStatsRequest)(nil),                  // 148: SpaceX.API.Device.WifiBackhaulStatsRequest
-	(*WifiToggleUmbilicalModeRequest)(nil),            // 149: SpaceX.API.Device.WifiToggleUmbilicalModeRequest
-	(*WifiRunDebugNetsysRequest)(nil),                 // 150: SpaceX.API.Device.WifiRunDebugNetsysRequest
-	(*WifiResetEthPhyRequest)(nil),                    // 151: SpaceX.API.Device.WifiResetEthPhyRequest
-	(*WifiFlushHardwareNatRequest)(nil),               // 152: SpaceX.API.Device.WifiFlushHardwareNatRequest
-	(*WifiStartTracerouteRequest)(nil),                // 153: SpaceX.API.Device.WifiStartTracerouteRequest
-	(*WifiGetTracerouteStatusRequest)(nil),            // 154: SpaceX.API.Device.WifiGetTracerouteStatusRequest
-	(*WifiGetChannelsRequest)(nil),                    // 155: SpaceX.API.Device.WifiGetChannelsRequest
-	(*TransceiverIFLoopbackTestRequest)(nil),          // 156: SpaceX.API.Device.TransceiverIFLoopbackTestRequest
-	(*TransceiverGetStatusRequest)(nil),               // 157: SpaceX.API.Device.TransceiverGetStatusRequest
-	(*TransceiverGetTelemetryRequest)(nil),            // 158: SpaceX.API.Device.TransceiverGetTelemetryRequest
-	(*service.StartUnlockRequest)(nil),                // 159: SpaceX.API.Device.Services.Unlock.StartUnlockRequest
-	(*service.FinishUnlockRequest)(nil),               // 160: SpaceX.API.Device.Services.Unlock.FinishUnlockRequest
-	(*status.Status)(nil),                             // 161: SpaceX.API.Status.Status
-	(*GetNextIdResponse)(nil),                         // 162: SpaceX.API.Device.GetNextIdResponse
-	(*InitiateRemoteSshResponse)(nil),                 // 163: SpaceX.API.Device.InitiateRemoteSshResponse
-	(*SelfTestResponse)(nil),                          // 164: SpaceX.API.Device.SelfTestResponse
-	(*SetTestModeResponse)(nil),                       // 165: SpaceX.API.Device.SetTestModeResponse
-	(*SoftwareUpdateResponse)(nil),                    // 166: SpaceX.API.Device.SoftwareUpdateResponse
-	(*DishAuthenticateResponse)(nil),                  // 167: SpaceX.API.Device.DishAuthenticateResponse
-	(*DishGetContextResponse)(nil),                    // 168: SpaceX.API.Device.DishGetContextResponse
-	(*DishGetHistoryResponse)(nil),                    // 169: SpaceX.API.Device.DishGetHistoryResponse
-	(*DishGetStatusResponse)(nil),                     // 170: SpaceX.API.Device.DishGetStatusResponse
-	(*DishGetObstructionMapResponse)(nil),             // 171: SpaceX.API.Device.DishGetObstructionMapResponse
-	(*DishStowResponse)(nil),                          // 172: SpaceX.API.Device.DishStowResponse
-	(*DishSetConfigResponse)(nil),                     // 173: SpaceX.API.Device.DishSetConfigResponse
-	(*DishGetConfigResponse)(nil),                     // 174: SpaceX.API.Device.DishGetConfigResponse
-	(*DishInhibitGpsResponse)(nil),                    // 175: SpaceX.API.Device.DishInhibitGpsResponse
-	(*DishClearObstructionMapResponse)(nil),           // 176: SpaceX.API.Device.DishClearObstructionMapResponse
-	(*DishActivateRssiScanResponse)(nil),              // 177: SpaceX.API.Device.DishActivateRssiScanResponse
-	(*DishGetRssiScanResultResponse)(nil),             // 178: SpaceX.API.Device.DishGetRssiScanResultResponse
-	(*DishFactoryResetResponse)(nil),                  // 179: SpaceX.API.Device.DishFactoryResetResponse
-	(*ResetButtonResponse)(nil),                       // 180: SpaceX.API.Device.ResetButtonResponse
-	(*DishAviationTestResponse)(nil),                  // 181: SpaceX.API.Device.DishAviationTestResponse
-	(*DishInhibitRfResponse)(nil),                     // 182: SpaceX.API.Device.DishInhibitRfResponse
-	(*ZtlmQueryResponse)(nil),                         // 183: SpaceX.API.Device.ZtlmQueryResponse
-	(*DishStartTestModeServerResponse)(nil),           // 184: SpaceX.API.Device.DishStartTestModeServerResponse
-	(*UserReportedIssueResponse)(nil),                 // 185: SpaceX.API.Device.UserReportedIssueResponse
+	(*GetNetworkInterfacesRequest)(nil),              // 55: SpaceX.API.Device.GetNetworkInterfacesRequest
+	(*GetNetworkInterfacesResponse)(nil),             // 56: SpaceX.API.Device.GetNetworkInterfacesResponse
+	(*GetRadioStatsRequest)(nil),                     // 57: SpaceX.API.Device.GetRadioStatsRequest
+	(*GetRadioStatsResponse)(nil),                    // 58: SpaceX.API.Device.GetRadioStatsResponse
+	(*GetHeapDumpRequest)(nil),                       // 59: SpaceX.API.Device.GetHeapDumpRequest
+	(*GetHeapDumpResponse)(nil),                      // 60: SpaceX.API.Device.GetHeapDumpResponse
+	(*GetLocationRequest)(nil),                       // 61: SpaceX.API.Device.GetLocationRequest
+	(*GetLocationResponse)(nil),                      // 62: SpaceX.API.Device.GetLocationResponse
+	(*DishSetEmcRequest)(nil),                        // 63: SpaceX.API.Device.DishSetEmcRequest
+	(*DishSetEmcResponse)(nil),                       // 64: SpaceX.API.Device.DishSetEmcResponse
+	(*DishSetMaxPowerTestModeRequest)(nil),           // 65: SpaceX.API.Device.DishSetMaxPowerTestModeRequest
+	(*DishSetMaxPowerTestModeResponse)(nil),          // 66: SpaceX.API.Device.DishSetMaxPowerTestModeResponse
+	(*DishGetEmcRequest)(nil),                        // 67: SpaceX.API.Device.DishGetEmcRequest
+	(*DishGetEmcResponse)(nil),                       // 68: SpaceX.API.Device.DishGetEmcResponse
+	(*GetPersistentStatsRequest)(nil),                // 69: SpaceX.API.Device.GetPersistentStatsRequest
+	(*StartSpeedtestRequest)(nil),                    // 70: SpaceX.API.Device.StartSpeedtestRequest
+	(*StartSpeedtestResponse)(nil),                   // 71: SpaceX.API.Device.StartSpeedtestResponse
+	(*SpeedtestStatus)(nil),                          // 72: SpaceX.API.Device.SpeedtestStatus
+	(*GetSpeedtestStatusRequest)(nil),                // 73: SpaceX.API.Device.GetSpeedtestStatusRequest
+	(*GetSpeedtestStatusResponse)(nil),               // 74: SpaceX.API.Device.GetSpeedtestStatusResponse
+	(*ReportClientSpeedtestRequest)(nil),             // 75: SpaceX.API.Device.ReportClientSpeedtestRequest
+	(*ReportClientSpeedtestResponse)(nil),            // 76: SpaceX.API.Device.ReportClientSpeedtestResponse
+	(*SetPerVehicleConfigResponse)(nil),              // 77: SpaceX.API.Device.SetPerVehicleConfigResponse
+	(*DishPowerSaveRequest)(nil),                     // 78: SpaceX.API.Device.DishPowerSaveRequest
+	(*IQCaptureRequest)(nil),                         // 79: SpaceX.API.Device.IQCaptureRequest
+	(*GetDiagnosticsRequest)(nil),                    // 80: SpaceX.API.Device.GetDiagnosticsRequest
+	(*WifiGetDiagnosticsResponse)(nil),               // 81: SpaceX.API.Device.WifiGetDiagnosticsResponse
+	(*DishGetDiagnosticsResponse)(nil),               // 82: SpaceX.API.Device.DishGetDiagnosticsResponse
+	(*TcpConnectivityTestRequest)(nil),               // 83: SpaceX.API.Device.TcpConnectivityTestRequest
+	(*UdpConnectivityTestRequest)(nil),               // 84: SpaceX.API.Device.UdpConnectivityTestRequest
+	(*GetGoroutineStackTracesRequest)(nil),           // 85: SpaceX.API.Device.GetGoroutineStackTracesRequest
+	(*GetGoroutineStackTracesResponse)(nil),          // 86: SpaceX.API.Device.GetGoroutineStackTracesResponse
+	(*GetGnssMeasurementRequest)(nil),                // 87: SpaceX.API.Device.GetGnssMeasurementRequest
+	(*GetGnssMeasurementResponse)(nil),               // 88: SpaceX.API.Device.GetGnssMeasurementResponse
+	(*ToggleModeRequest)(nil),                        // 89: SpaceX.API.Device.ToggleModeRequest
+	(*ToggleModeResponse)(nil),                       // 90: SpaceX.API.Device.ToggleModeResponse
+	(*GetToggleModeRequest)(nil),                     // 91: SpaceX.API.Device.GetToggleModeRequest
+	(*GetToggleModeResponse)(nil),                    // 92: SpaceX.API.Device.GetToggleModeResponse
+	(*GetLogResponse_Logs)(nil),                      // 93: SpaceX.API.Device.GetLogResponse.Logs
+	nil,                                              // 94: SpaceX.API.Device.GetPingResponse.ResultsEntry
+	(*GetConnectionsResponse_ServiceConnection)(nil), // 95: SpaceX.API.Device.GetConnectionsResponse.ServiceConnection
+	nil,                               // 96: SpaceX.API.Device.GetConnectionsResponse.ServicesEntry
+	(*SpeedtestStatus_Direction)(nil), // 97: SpaceX.API.Device.SpeedtestStatus.Direction
+	(*WifiGetDiagnosticsResponse_Network)(nil),        // 98: SpaceX.API.Device.WifiGetDiagnosticsResponse.Network
+	(*DishGetDiagnosticsResponse_Alerts)(nil),         // 99: SpaceX.API.Device.DishGetDiagnosticsResponse.Alerts
+	(*DishGetDiagnosticsResponse_Location)(nil),       // 100: SpaceX.API.Device.DishGetDiagnosticsResponse.Location
+	(*DishGetDiagnosticsResponse_AlignmentStats)(nil), // 101: SpaceX.API.Device.DishGetDiagnosticsResponse.AlignmentStats
+	(*timestamppb.Timestamp)(nil),                     // 102: google.protobuf.Timestamp
+	(*SignedData)(nil),                                // 103: SpaceX.API.Device.SignedData
+	(*GetNextIdRequest)(nil),                          // 104: SpaceX.API.Device.GetNextIdRequest
+	(*AuthenticateRequest)(nil),                       // 105: SpaceX.API.Device.AuthenticateRequest
+	(*InitiateRemoteSshRequest)(nil),                  // 106: SpaceX.API.Device.InitiateRemoteSshRequest
+	(*SelfTestRequest)(nil),                           // 107: SpaceX.API.Device.SelfTestRequest
+	(*SetTestModeRequest)(nil),                        // 108: SpaceX.API.Device.SetTestModeRequest
+	(*SoftwareUpdateRequest)(nil),                     // 109: SpaceX.API.Device.SoftwareUpdateRequest
+	(*DishStowRequest)(nil),                           // 110: SpaceX.API.Device.DishStowRequest
+	(*DishGetContextRequest)(nil),                     // 111: SpaceX.API.Device.DishGetContextRequest
+	(*DishGetObstructionMapRequest)(nil),              // 112: SpaceX.API.Device.DishGetObstructionMapRequest
+	(*DishSetConfigRequest)(nil),                      // 113: SpaceX.API.Device.DishSetConfigRequest
+	(*DishGetConfigRequest)(nil),                      // 114: SpaceX.API.Device.DishGetConfigRequest
+	(*DishInhibitGpsRequest)(nil),                     // 115: SpaceX.API.Device.DishInhibitGpsRequest
+	(*DishGetDataRequest)(nil),                        // 116: SpaceX.API.Device.DishGetDataRequest
+	(*DishClearObstructionMapRequest)(nil),            // 117: SpaceX.API.Device.DishClearObstructionMapRequest
+	(*DishActivateRssiScanRequest)(nil),               // 118: SpaceX.API.Device.DishActivateRssiScanRequest
+	(*DishGetRssiScanResultRequest)(nil),              // 119: SpaceX.API.Device.DishGetRssiScanResultRequest
+	(*DishFactoryResetRequest)(nil),                   // 120: SpaceX.API.Device.DishFactoryResetRequest
+	(*ResetButtonRequest)(nil),                        // 121: SpaceX.API.Device.ResetButtonRequest
+	(*DishAviationTestRequest)(nil),                   // 122: SpaceX.API.Device.DishAviationTestRequest
+	(*DishInhibitRfRequest)(nil),                      // 123: SpaceX.API.Device.DishInhibitRfRequest
+	(*ZtlmQueryRequest)(nil),                          // 124: SpaceX.API.Device.ZtlmQueryRequest
+	(*DishStartTestModeServerRequest)(nil),            // 125: SpaceX.API.Device.DishStartTestModeServerRequest
+	(*UserReportedIssueRequest)(nil),                  // 126: SpaceX.API.Device.UserReportedIssueRequest
+	(*DishSetAutoOffRequest)(nil),                     // 127: SpaceX.API.Device.DishSetAutoOffRequest
+	(*WifiGetClientsRequest)(nil),                     // 128: SpaceX.API.Device.WifiGetClientsRequest
+	(*WifiGetPingMetricsRequest)(nil),                 // 129: SpaceX.API.Device.WifiGetPingMetricsRequest
+	(*WifiSetConfigRequest)(nil),                      // 130: SpaceX.API.Device.WifiSetConfigRequest
+	(*WifiGetConfigRequest)(nil),                      // 131: SpaceX.API.Device.WifiGetConfigRequest
+	(*WifiSetupRequest)(nil),                          // 132: SpaceX.API.Device.WifiSetupRequest
+	(*WifiSetMeshDeviceTrustRequest)(nil),             // 133: SpaceX.API.Device.WifiSetMeshDeviceTrustRequest
+	(*WifiSetMeshConfigRequest)(nil),                  // 134: SpaceX.API.Device.WifiSetMeshConfigRequest
+	(*WifiGetClientHistoryRequest)(nil),               // 135: SpaceX.API.Device.WifiGetClientHistoryRequest
+	(*WifiSetClientGivenNameRequest)(nil),             // 136: SpaceX.API.Device.WifiSetClientGivenNameRequest
+	(*WifiSetAviationConformedRequest)(nil),           // 137: SpaceX.API.Device.WifiSetAviationConformedRequest
+	(*WifiSelfTestRequest)(nil),                       // 138: SpaceX.API.Device.WifiSelfTestRequest
+	(*WifiRunSelfTestRequest)(nil),                    // 139: SpaceX.API.Device.WifiRunSelfTestRequest
+	(*WifiCalibrationModeRequest)(nil),                // 140: SpaceX.API.Device.WifiCalibrationModeRequest
+	(*WifiGuestInfoRequest)(nil),                      // 141: SpaceX.API.Device.WifiGuestInfoRequest
+	(*WifiRfTestRequest)(nil),                         // 142: SpaceX.API.Device.WifiRfTestRequest
+	(*WifiGetFirewallRequest)(nil),                    // 143: SpaceX.API.Device.WifiGetFirewallRequest
+	(*WifiTogglePoeNegotiationRequest)(nil),           // 144: SpaceX.API.Device.WifiTogglePoeNegotiationRequest
+	(*WifiFactoryTestCommandRequest)(nil),             // 145: SpaceX.API.Device.WifiFactoryTestCommandRequest
+	(*WifiStartLocalTelemProxyRequest)(nil),           // 146: SpaceX.API.Device.WifiStartLocalTelemProxyRequest
+	(*WifiBackhaulStatsRequest)(nil),                  // 147: SpaceX.API.Device.WifiBackhaulStatsRequest
+	(*WifiToggleUmbilicalModeRequest)(nil),            // 148: SpaceX.API.Device.WifiToggleUmbilicalModeRequest
+	(*WifiRunDebugNetsysRequest)(nil),                 // 149: SpaceX.API.Device.WifiRunDebugNetsysRequest
+	(*WifiResetEthPhyRequest)(nil),                    // 150: SpaceX.API.Device.WifiResetEthPhyRequest
+	(*WifiFlushHardwareNatRequest)(nil),               // 151: SpaceX.API.Device.WifiFlushHardwareNatRequest
+	(*WifiStartTracerouteRequest)(nil),                // 152: SpaceX.API.Device.WifiStartTracerouteRequest
+	(*WifiGetTracerouteStatusRequest)(nil),            // 153: SpaceX.API.Device.WifiGetTracerouteStatusRequest
+	(*WifiGetChannelsRequest)(nil),                    // 154: SpaceX.API.Device.WifiGetChannelsRequest
+	(*TransceiverIFLoopbackTestRequest)(nil),          // 155: SpaceX.API.Device.TransceiverIFLoopbackTestRequest
+	(*TransceiverGetStatusRequest)(nil),               // 156: SpaceX.API.Device.TransceiverGetStatusRequest
+	(*TransceiverGetTelemetryRequest)(nil),            // 157: SpaceX.API.Device.TransceiverGetTelemetryRequest
+	(*service.StartUnlockRequest)(nil),                // 158: SpaceX.API.Device.Services.Unlock.StartUnlockRequest
+	(*service.FinishUnlockRequest)(nil),               // 159: SpaceX.API.Device.Services.Unlock.FinishUnlockRequest
+	(*status.Status)(nil),                             // 160: SpaceX.API.Status.Status
+	(*GetNextIdResponse)(nil),                         // 161: SpaceX.API.Device.GetNextIdResponse
+	(*InitiateRemoteSshResponse)(nil),                 // 162: SpaceX.API.Device.InitiateRemoteSshResponse
+	(*SelfTestResponse)(nil),                          // 163: SpaceX.API.Device.SelfTestResponse
+	(*SetTestModeResponse)(nil),                       // 164: SpaceX.API.Device.SetTestModeResponse
+	(*SoftwareUpdateResponse)(nil),                    // 165: SpaceX.API.Device.SoftwareUpdateResponse
+	(*DishAuthenticateResponse)(nil),                  // 166: SpaceX.API.Device.DishAuthenticateResponse
+	(*DishGetContextResponse)(nil),                    // 167: SpaceX.API.Device.DishGetContextResponse
+	(*DishGetHistoryResponse)(nil),                    // 168: SpaceX.API.Device.DishGetHistoryResponse
+	(*DishGetStatusResponse)(nil),                     // 169: SpaceX.API.Device.DishGetStatusResponse
+	(*DishGetObstructionMapResponse)(nil),             // 170: SpaceX.API.Device.DishGetObstructionMapResponse
+	(*DishStowResponse)(nil),                          // 171: SpaceX.API.Device.DishStowResponse
+	(*DishSetConfigResponse)(nil),                     // 172: SpaceX.API.Device.DishSetConfigResponse
+	(*DishGetConfigResponse)(nil),                     // 173: SpaceX.API.Device.DishGetConfigResponse
+	(*DishInhibitGpsResponse)(nil),                    // 174: SpaceX.API.Device.DishInhibitGpsResponse
+	(*DishClearObstructionMapResponse)(nil),           // 175: SpaceX.API.Device.DishClearObstructionMapResponse
+	(*DishActivateRssiScanResponse)(nil),              // 176: SpaceX.API.Device.DishActivateRssiScanResponse
+	(*DishGetRssiScanResultResponse)(nil),             // 177: SpaceX.API.Device.DishGetRssiScanResultResponse
+	(*DishFactoryResetResponse)(nil),                  // 178: SpaceX.API.Device.DishFactoryResetResponse
+	(*ResetButtonResponse)(nil),                       // 179: SpaceX.API.Device.ResetButtonResponse
+	(*DishAviationTestResponse)(nil),                  // 180: SpaceX.API.Device.DishAviationTestResponse
+	(*DishInhibitRfResponse)(nil),                     // 181: SpaceX.API.Device.DishInhibitRfResponse
+	(*ZtlmQueryResponse)(nil),                         // 182: SpaceX.API.Device.ZtlmQueryResponse
+	(*DishStartTestModeServerResponse)(nil),           // 183: SpaceX.API.Device.DishStartTestModeServerResponse
+	(*UserReportedIssueResponse)(nil),                 // 184: SpaceX.API.Device.UserReportedIssueResponse
+	(*DishSetAutoOffResponse)(nil),                    // 185: SpaceX.API.Device.DishSetAutoOffResponse
 	(*WifiAuthenticateResponse)(nil),                  // 186: SpaceX.API.Device.WifiAuthenticateResponse
 	(*WifiGetClientsResponse)(nil),                    // 187: SpaceX.API.Device.WifiGetClientsResponse
 	(*WifiGetHistoryResponse)(nil),                    // 188: SpaceX.API.Device.WifiGetHistoryResponse
@@ -10191,18 +10117,18 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	14,  // 2: SpaceX.API.Device.FromDevice.response:type_name -> SpaceX.API.Device.Response
 	15,  // 3: SpaceX.API.Device.FromDevice.event:type_name -> SpaceX.API.Device.Event
 	12,  // 4: SpaceX.API.Device.FromDevice.health_check:type_name -> SpaceX.API.Device.HealthCheck
-	104, // 5: SpaceX.API.Device.SensitiveCommand.timestamp:type_name -> google.protobuf.Timestamp
-	63,  // 6: SpaceX.API.Device.SensitiveCommand.get_location:type_name -> SpaceX.API.Device.GetLocationRequest
-	105, // 7: SpaceX.API.Device.Request.signed_request:type_name -> SpaceX.API.Device.SignedData
-	106, // 8: SpaceX.API.Device.Request.get_next_id:type_name -> SpaceX.API.Device.GetNextIdRequest
-	105, // 9: SpaceX.API.Device.Request.sensitive_request:type_name -> SpaceX.API.Device.SignedData
-	107, // 10: SpaceX.API.Device.Request.authenticate:type_name -> SpaceX.API.Device.AuthenticateRequest
+	102, // 5: SpaceX.API.Device.SensitiveCommand.timestamp:type_name -> google.protobuf.Timestamp
+	61,  // 6: SpaceX.API.Device.SensitiveCommand.get_location:type_name -> SpaceX.API.Device.GetLocationRequest
+	103, // 7: SpaceX.API.Device.Request.signed_request:type_name -> SpaceX.API.Device.SignedData
+	104, // 8: SpaceX.API.Device.Request.get_next_id:type_name -> SpaceX.API.Device.GetNextIdRequest
+	103, // 9: SpaceX.API.Device.Request.sensitive_request:type_name -> SpaceX.API.Device.SignedData
+	105, // 10: SpaceX.API.Device.Request.authenticate:type_name -> SpaceX.API.Device.AuthenticateRequest
 	21,  // 11: SpaceX.API.Device.Request.enable_debug_telem:type_name -> SpaceX.API.Device.EnableDebugTelemRequest
 	23,  // 12: SpaceX.API.Device.Request.factory_reset:type_name -> SpaceX.API.Device.FactoryResetRequest
 	47,  // 13: SpaceX.API.Device.Request.get_device_info:type_name -> SpaceX.API.Device.GetDeviceInfoRequest
 	29,  // 14: SpaceX.API.Device.Request.get_history:type_name -> SpaceX.API.Device.GetHistoryRequest
 	30,  // 15: SpaceX.API.Device.Request.get_log:type_name -> SpaceX.API.Device.GetLogRequest
-	57,  // 16: SpaceX.API.Device.Request.get_network_interfaces:type_name -> SpaceX.API.Device.GetNetworkInterfacesRequest
+	55,  // 16: SpaceX.API.Device.Request.get_network_interfaces:type_name -> SpaceX.API.Device.GetNetworkInterfacesRequest
 	32,  // 17: SpaceX.API.Device.Request.get_ping:type_name -> SpaceX.API.Device.GetPingRequest
 	34,  // 18: SpaceX.API.Device.Request.ping_host:type_name -> SpaceX.API.Device.PingHostRequest
 	36,  // 19: SpaceX.API.Device.Request.get_status:type_name -> SpaceX.API.Device.GetStatusRequest
@@ -10211,93 +10137,93 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	49,  // 22: SpaceX.API.Device.Request.set_trusted_keys:type_name -> SpaceX.API.Device.SetTrustedKeysRequest
 	41,  // 23: SpaceX.API.Device.Request.speed_test:type_name -> SpaceX.API.Device.SpeedTestRequest
 	53,  // 24: SpaceX.API.Device.Request.update:type_name -> SpaceX.API.Device.UpdateRequest
-	63,  // 25: SpaceX.API.Device.Request.get_location:type_name -> SpaceX.API.Device.GetLocationRequest
-	61,  // 26: SpaceX.API.Device.Request.get_heap_dump:type_name -> SpaceX.API.Device.GetHeapDumpRequest
-	55,  // 27: SpaceX.API.Device.Request.restart_control:type_name -> SpaceX.API.Device.RestartControlRequest
-	27,  // 28: SpaceX.API.Device.Request.fuse:type_name -> SpaceX.API.Device.FuseRequest
-	71,  // 29: SpaceX.API.Device.Request.get_persistent_stats:type_name -> SpaceX.API.Device.GetPersistentStatsRequest
-	45,  // 30: SpaceX.API.Device.Request.get_connections:type_name -> SpaceX.API.Device.GetConnectionsRequest
-	72,  // 31: SpaceX.API.Device.Request.start_speedtest:type_name -> SpaceX.API.Device.StartSpeedtestRequest
-	75,  // 32: SpaceX.API.Device.Request.get_speedtest_status:type_name -> SpaceX.API.Device.GetSpeedtestStatusRequest
-	77,  // 33: SpaceX.API.Device.Request.report_client_speedtest:type_name -> SpaceX.API.Device.ReportClientSpeedtestRequest
-	108, // 34: SpaceX.API.Device.Request.initiate_remote_ssh:type_name -> SpaceX.API.Device.InitiateRemoteSshRequest
-	109, // 35: SpaceX.API.Device.Request.self_test:type_name -> SpaceX.API.Device.SelfTestRequest
-	110, // 36: SpaceX.API.Device.Request.set_test_mode:type_name -> SpaceX.API.Device.SetTestModeRequest
-	111, // 37: SpaceX.API.Device.Request.software_update:type_name -> SpaceX.API.Device.SoftwareUpdateRequest
-	81,  // 38: SpaceX.API.Device.Request.iq_capture:type_name -> SpaceX.API.Device.IQCaptureRequest
-	59,  // 39: SpaceX.API.Device.Request.get_radio_stats:type_name -> SpaceX.API.Device.GetRadioStatsRequest
-	25,  // 40: SpaceX.API.Device.Request.time:type_name -> SpaceX.API.Device.GetTimeRequest
-	43,  // 41: SpaceX.API.Device.Request.run_iperf_server:type_name -> SpaceX.API.Device.RunIperfServerRequest
-	85,  // 42: SpaceX.API.Device.Request.tcp_connectivity_test:type_name -> SpaceX.API.Device.TcpConnectivityTestRequest
-	86,  // 43: SpaceX.API.Device.Request.udp_connectivity_test:type_name -> SpaceX.API.Device.UdpConnectivityTestRequest
-	87,  // 44: SpaceX.API.Device.Request.get_goroutine_stack_traces:type_name -> SpaceX.API.Device.GetGoroutineStackTracesRequest
-	112, // 45: SpaceX.API.Device.Request.dish_stow:type_name -> SpaceX.API.Device.DishStowRequest
-	113, // 46: SpaceX.API.Device.Request.dish_get_context:type_name -> SpaceX.API.Device.DishGetContextRequest
-	114, // 47: SpaceX.API.Device.Request.dish_get_obstruction_map:type_name -> SpaceX.API.Device.DishGetObstructionMapRequest
-	65,  // 48: SpaceX.API.Device.Request.dish_set_emc:type_name -> SpaceX.API.Device.DishSetEmcRequest
-	69,  // 49: SpaceX.API.Device.Request.dish_get_emc:type_name -> SpaceX.API.Device.DishGetEmcRequest
-	115, // 50: SpaceX.API.Device.Request.dish_set_config:type_name -> SpaceX.API.Device.DishSetConfigRequest
-	116, // 51: SpaceX.API.Device.Request.dish_get_config:type_name -> SpaceX.API.Device.DishGetConfigRequest
-	80,  // 52: SpaceX.API.Device.Request.dish_power_save:type_name -> SpaceX.API.Device.DishPowerSaveRequest
-	117, // 53: SpaceX.API.Device.Request.dish_inhibit_gps:type_name -> SpaceX.API.Device.DishInhibitGpsRequest
-	118, // 54: SpaceX.API.Device.Request.dish_get_data:type_name -> SpaceX.API.Device.DishGetDataRequest
-	119, // 55: SpaceX.API.Device.Request.dish_clear_obstruction_map:type_name -> SpaceX.API.Device.DishClearObstructionMapRequest
-	67,  // 56: SpaceX.API.Device.Request.dish_set_max_power_test_mode:type_name -> SpaceX.API.Device.DishSetMaxPowerTestModeRequest
-	120, // 57: SpaceX.API.Device.Request.dish_activate_rssi_scan:type_name -> SpaceX.API.Device.DishActivateRssiScanRequest
-	121, // 58: SpaceX.API.Device.Request.dish_get_rssi_scan_result:type_name -> SpaceX.API.Device.DishGetRssiScanResultRequest
-	122, // 59: SpaceX.API.Device.Request.dish_factory_reset:type_name -> SpaceX.API.Device.DishFactoryResetRequest
-	123, // 60: SpaceX.API.Device.Request.reset_button:type_name -> SpaceX.API.Device.ResetButtonRequest
-	111, // 61: SpaceX.API.Device.Request.set_per_vehicle_config:type_name -> SpaceX.API.Device.SoftwareUpdateRequest
-	124, // 62: SpaceX.API.Device.Request.dish_aviation_test:type_name -> SpaceX.API.Device.DishAviationTestRequest
-	125, // 63: SpaceX.API.Device.Request.dish_inhibit_rf:type_name -> SpaceX.API.Device.DishInhibitRfRequest
-	126, // 64: SpaceX.API.Device.Request.ztlm_query:type_name -> SpaceX.API.Device.ZtlmQueryRequest
-	127, // 65: SpaceX.API.Device.Request.dish_start_test_mode_server:type_name -> SpaceX.API.Device.DishStartTestModeServerRequest
-	128, // 66: SpaceX.API.Device.Request.user_reported_issue:type_name -> SpaceX.API.Device.UserReportedIssueRequest
-	129, // 67: SpaceX.API.Device.Request.wifi_get_clients:type_name -> SpaceX.API.Device.WifiGetClientsRequest
-	130, // 68: SpaceX.API.Device.Request.wifi_get_ping_metrics:type_name -> SpaceX.API.Device.WifiGetPingMetricsRequest
-	131, // 69: SpaceX.API.Device.Request.wifi_set_config:type_name -> SpaceX.API.Device.WifiSetConfigRequest
-	132, // 70: SpaceX.API.Device.Request.wifi_get_config:type_name -> SpaceX.API.Device.WifiGetConfigRequest
-	133, // 71: SpaceX.API.Device.Request.wifi_setup:type_name -> SpaceX.API.Device.WifiSetupRequest
-	134, // 72: SpaceX.API.Device.Request.wifi_set_mesh_device_trust:type_name -> SpaceX.API.Device.WifiSetMeshDeviceTrustRequest
-	135, // 73: SpaceX.API.Device.Request.wifi_set_mesh_config:type_name -> SpaceX.API.Device.WifiSetMeshConfigRequest
-	136, // 74: SpaceX.API.Device.Request.wifi_get_client_history:type_name -> SpaceX.API.Device.WifiGetClientHistoryRequest
-	137, // 75: SpaceX.API.Device.Request.wifi_set_client_given_name:type_name -> SpaceX.API.Device.WifiSetClientGivenNameRequest
-	138, // 76: SpaceX.API.Device.Request.wifi_set_aviation_conformed:type_name -> SpaceX.API.Device.WifiSetAviationConformedRequest
-	139, // 77: SpaceX.API.Device.Request.wifi_self_test:type_name -> SpaceX.API.Device.WifiSelfTestRequest
-	140, // 78: SpaceX.API.Device.Request.wifi_run_self_test:type_name -> SpaceX.API.Device.WifiRunSelfTestRequest
-	141, // 79: SpaceX.API.Device.Request.wifi_calibration_mode:type_name -> SpaceX.API.Device.WifiCalibrationModeRequest
-	142, // 80: SpaceX.API.Device.Request.wifi_guest_info:type_name -> SpaceX.API.Device.WifiGuestInfoRequest
-	143, // 81: SpaceX.API.Device.Request.wifi_rf_test:type_name -> SpaceX.API.Device.WifiRfTestRequest
-	144, // 82: SpaceX.API.Device.Request.wifi_get_firewall:type_name -> SpaceX.API.Device.WifiGetFirewallRequest
-	145, // 83: SpaceX.API.Device.Request.wifi_toggle_poe_negotiation:type_name -> SpaceX.API.Device.WifiTogglePoeNegotiationRequest
-	146, // 84: SpaceX.API.Device.Request.wifi_factory_test_command:type_name -> SpaceX.API.Device.WifiFactoryTestCommandRequest
-	147, // 85: SpaceX.API.Device.Request.wifi_start_local_telem_proxy:type_name -> SpaceX.API.Device.WifiStartLocalTelemProxyRequest
-	148, // 86: SpaceX.API.Device.Request.wifi_backhaul_stats:type_name -> SpaceX.API.Device.WifiBackhaulStatsRequest
-	149, // 87: SpaceX.API.Device.Request.wifi_toggle_umbilical_mode:type_name -> SpaceX.API.Device.WifiToggleUmbilicalModeRequest
+	61,  // 25: SpaceX.API.Device.Request.get_location:type_name -> SpaceX.API.Device.GetLocationRequest
+	59,  // 26: SpaceX.API.Device.Request.get_heap_dump:type_name -> SpaceX.API.Device.GetHeapDumpRequest
+	27,  // 27: SpaceX.API.Device.Request.fuse:type_name -> SpaceX.API.Device.FuseRequest
+	69,  // 28: SpaceX.API.Device.Request.get_persistent_stats:type_name -> SpaceX.API.Device.GetPersistentStatsRequest
+	45,  // 29: SpaceX.API.Device.Request.get_connections:type_name -> SpaceX.API.Device.GetConnectionsRequest
+	70,  // 30: SpaceX.API.Device.Request.start_speedtest:type_name -> SpaceX.API.Device.StartSpeedtestRequest
+	73,  // 31: SpaceX.API.Device.Request.get_speedtest_status:type_name -> SpaceX.API.Device.GetSpeedtestStatusRequest
+	75,  // 32: SpaceX.API.Device.Request.report_client_speedtest:type_name -> SpaceX.API.Device.ReportClientSpeedtestRequest
+	106, // 33: SpaceX.API.Device.Request.initiate_remote_ssh:type_name -> SpaceX.API.Device.InitiateRemoteSshRequest
+	107, // 34: SpaceX.API.Device.Request.self_test:type_name -> SpaceX.API.Device.SelfTestRequest
+	108, // 35: SpaceX.API.Device.Request.set_test_mode:type_name -> SpaceX.API.Device.SetTestModeRequest
+	109, // 36: SpaceX.API.Device.Request.software_update:type_name -> SpaceX.API.Device.SoftwareUpdateRequest
+	79,  // 37: SpaceX.API.Device.Request.iq_capture:type_name -> SpaceX.API.Device.IQCaptureRequest
+	57,  // 38: SpaceX.API.Device.Request.get_radio_stats:type_name -> SpaceX.API.Device.GetRadioStatsRequest
+	25,  // 39: SpaceX.API.Device.Request.time:type_name -> SpaceX.API.Device.GetTimeRequest
+	43,  // 40: SpaceX.API.Device.Request.run_iperf_server:type_name -> SpaceX.API.Device.RunIperfServerRequest
+	83,  // 41: SpaceX.API.Device.Request.tcp_connectivity_test:type_name -> SpaceX.API.Device.TcpConnectivityTestRequest
+	84,  // 42: SpaceX.API.Device.Request.udp_connectivity_test:type_name -> SpaceX.API.Device.UdpConnectivityTestRequest
+	85,  // 43: SpaceX.API.Device.Request.get_goroutine_stack_traces:type_name -> SpaceX.API.Device.GetGoroutineStackTracesRequest
+	110, // 44: SpaceX.API.Device.Request.dish_stow:type_name -> SpaceX.API.Device.DishStowRequest
+	111, // 45: SpaceX.API.Device.Request.dish_get_context:type_name -> SpaceX.API.Device.DishGetContextRequest
+	112, // 46: SpaceX.API.Device.Request.dish_get_obstruction_map:type_name -> SpaceX.API.Device.DishGetObstructionMapRequest
+	63,  // 47: SpaceX.API.Device.Request.dish_set_emc:type_name -> SpaceX.API.Device.DishSetEmcRequest
+	67,  // 48: SpaceX.API.Device.Request.dish_get_emc:type_name -> SpaceX.API.Device.DishGetEmcRequest
+	113, // 49: SpaceX.API.Device.Request.dish_set_config:type_name -> SpaceX.API.Device.DishSetConfigRequest
+	114, // 50: SpaceX.API.Device.Request.dish_get_config:type_name -> SpaceX.API.Device.DishGetConfigRequest
+	78,  // 51: SpaceX.API.Device.Request.dish_power_save:type_name -> SpaceX.API.Device.DishPowerSaveRequest
+	115, // 52: SpaceX.API.Device.Request.dish_inhibit_gps:type_name -> SpaceX.API.Device.DishInhibitGpsRequest
+	116, // 53: SpaceX.API.Device.Request.dish_get_data:type_name -> SpaceX.API.Device.DishGetDataRequest
+	117, // 54: SpaceX.API.Device.Request.dish_clear_obstruction_map:type_name -> SpaceX.API.Device.DishClearObstructionMapRequest
+	65,  // 55: SpaceX.API.Device.Request.dish_set_max_power_test_mode:type_name -> SpaceX.API.Device.DishSetMaxPowerTestModeRequest
+	118, // 56: SpaceX.API.Device.Request.dish_activate_rssi_scan:type_name -> SpaceX.API.Device.DishActivateRssiScanRequest
+	119, // 57: SpaceX.API.Device.Request.dish_get_rssi_scan_result:type_name -> SpaceX.API.Device.DishGetRssiScanResultRequest
+	120, // 58: SpaceX.API.Device.Request.dish_factory_reset:type_name -> SpaceX.API.Device.DishFactoryResetRequest
+	121, // 59: SpaceX.API.Device.Request.reset_button:type_name -> SpaceX.API.Device.ResetButtonRequest
+	109, // 60: SpaceX.API.Device.Request.set_per_vehicle_config:type_name -> SpaceX.API.Device.SoftwareUpdateRequest
+	122, // 61: SpaceX.API.Device.Request.dish_aviation_test:type_name -> SpaceX.API.Device.DishAviationTestRequest
+	123, // 62: SpaceX.API.Device.Request.dish_inhibit_rf:type_name -> SpaceX.API.Device.DishInhibitRfRequest
+	124, // 63: SpaceX.API.Device.Request.ztlm_query:type_name -> SpaceX.API.Device.ZtlmQueryRequest
+	125, // 64: SpaceX.API.Device.Request.dish_start_test_mode_server:type_name -> SpaceX.API.Device.DishStartTestModeServerRequest
+	126, // 65: SpaceX.API.Device.Request.user_reported_issue:type_name -> SpaceX.API.Device.UserReportedIssueRequest
+	127, // 66: SpaceX.API.Device.Request.dish_set_auto_off:type_name -> SpaceX.API.Device.DishSetAutoOffRequest
+	128, // 67: SpaceX.API.Device.Request.wifi_get_clients:type_name -> SpaceX.API.Device.WifiGetClientsRequest
+	129, // 68: SpaceX.API.Device.Request.wifi_get_ping_metrics:type_name -> SpaceX.API.Device.WifiGetPingMetricsRequest
+	130, // 69: SpaceX.API.Device.Request.wifi_set_config:type_name -> SpaceX.API.Device.WifiSetConfigRequest
+	131, // 70: SpaceX.API.Device.Request.wifi_get_config:type_name -> SpaceX.API.Device.WifiGetConfigRequest
+	132, // 71: SpaceX.API.Device.Request.wifi_setup:type_name -> SpaceX.API.Device.WifiSetupRequest
+	133, // 72: SpaceX.API.Device.Request.wifi_set_mesh_device_trust:type_name -> SpaceX.API.Device.WifiSetMeshDeviceTrustRequest
+	134, // 73: SpaceX.API.Device.Request.wifi_set_mesh_config:type_name -> SpaceX.API.Device.WifiSetMeshConfigRequest
+	135, // 74: SpaceX.API.Device.Request.wifi_get_client_history:type_name -> SpaceX.API.Device.WifiGetClientHistoryRequest
+	136, // 75: SpaceX.API.Device.Request.wifi_set_client_given_name:type_name -> SpaceX.API.Device.WifiSetClientGivenNameRequest
+	137, // 76: SpaceX.API.Device.Request.wifi_set_aviation_conformed:type_name -> SpaceX.API.Device.WifiSetAviationConformedRequest
+	138, // 77: SpaceX.API.Device.Request.wifi_self_test:type_name -> SpaceX.API.Device.WifiSelfTestRequest
+	139, // 78: SpaceX.API.Device.Request.wifi_run_self_test:type_name -> SpaceX.API.Device.WifiRunSelfTestRequest
+	140, // 79: SpaceX.API.Device.Request.wifi_calibration_mode:type_name -> SpaceX.API.Device.WifiCalibrationModeRequest
+	141, // 80: SpaceX.API.Device.Request.wifi_guest_info:type_name -> SpaceX.API.Device.WifiGuestInfoRequest
+	142, // 81: SpaceX.API.Device.Request.wifi_rf_test:type_name -> SpaceX.API.Device.WifiRfTestRequest
+	143, // 82: SpaceX.API.Device.Request.wifi_get_firewall:type_name -> SpaceX.API.Device.WifiGetFirewallRequest
+	144, // 83: SpaceX.API.Device.Request.wifi_toggle_poe_negotiation:type_name -> SpaceX.API.Device.WifiTogglePoeNegotiationRequest
+	145, // 84: SpaceX.API.Device.Request.wifi_factory_test_command:type_name -> SpaceX.API.Device.WifiFactoryTestCommandRequest
+	146, // 85: SpaceX.API.Device.Request.wifi_start_local_telem_proxy:type_name -> SpaceX.API.Device.WifiStartLocalTelemProxyRequest
+	147, // 86: SpaceX.API.Device.Request.wifi_backhaul_stats:type_name -> SpaceX.API.Device.WifiBackhaulStatsRequest
+	148, // 87: SpaceX.API.Device.Request.wifi_toggle_umbilical_mode:type_name -> SpaceX.API.Device.WifiToggleUmbilicalModeRequest
 	17,  // 88: SpaceX.API.Device.Request.wifi_client_sandbox:type_name -> SpaceX.API.Device.WifiClientSandboxRequest
-	150, // 89: SpaceX.API.Device.Request.wifi_run_debug_netsys:type_name -> SpaceX.API.Device.WifiRunDebugNetsysRequest
-	151, // 90: SpaceX.API.Device.Request.wifi_reset_eth_phy:type_name -> SpaceX.API.Device.WifiResetEthPhyRequest
-	152, // 91: SpaceX.API.Device.Request.wifi_flush_hardware_nat:type_name -> SpaceX.API.Device.WifiFlushHardwareNatRequest
+	149, // 89: SpaceX.API.Device.Request.wifi_run_debug_netsys:type_name -> SpaceX.API.Device.WifiRunDebugNetsysRequest
+	150, // 90: SpaceX.API.Device.Request.wifi_reset_eth_phy:type_name -> SpaceX.API.Device.WifiResetEthPhyRequest
+	151, // 91: SpaceX.API.Device.Request.wifi_flush_hardware_nat:type_name -> SpaceX.API.Device.WifiFlushHardwareNatRequest
 	19,  // 92: SpaceX.API.Device.Request.wifi_write_calibration:type_name -> SpaceX.API.Device.WifiWriteCalibrationRequest
-	153, // 93: SpaceX.API.Device.Request.wifi_start_traceroute:type_name -> SpaceX.API.Device.WifiStartTracerouteRequest
-	154, // 94: SpaceX.API.Device.Request.wifi_get_traceroute_status:type_name -> SpaceX.API.Device.WifiGetTracerouteStatusRequest
-	155, // 95: SpaceX.API.Device.Request.wifi_get_channels:type_name -> SpaceX.API.Device.WifiGetChannelsRequest
-	156, // 96: SpaceX.API.Device.Request.transceiver_if_loopback_test:type_name -> SpaceX.API.Device.TransceiverIFLoopbackTestRequest
-	157, // 97: SpaceX.API.Device.Request.transceiver_get_status:type_name -> SpaceX.API.Device.TransceiverGetStatusRequest
-	158, // 98: SpaceX.API.Device.Request.transceiver_get_telemetry:type_name -> SpaceX.API.Device.TransceiverGetTelemetryRequest
-	159, // 99: SpaceX.API.Device.Request.start_unlock:type_name -> SpaceX.API.Device.Services.Unlock.StartUnlockRequest
-	160, // 100: SpaceX.API.Device.Request.finish_unlock:type_name -> SpaceX.API.Device.Services.Unlock.FinishUnlockRequest
-	82,  // 101: SpaceX.API.Device.Request.get_diagnostics:type_name -> SpaceX.API.Device.GetDiagnosticsRequest
-	89,  // 102: SpaceX.API.Device.Request.get_gnss_measurement:type_name -> SpaceX.API.Device.GetGnssMeasurementRequest
-	91,  // 103: SpaceX.API.Device.Request.toggle_mode:type_name -> SpaceX.API.Device.ToggleModeRequest
-	93,  // 104: SpaceX.API.Device.Request.toggle_mode_status:type_name -> SpaceX.API.Device.GetToggleModeRequest
-	161, // 105: SpaceX.API.Device.Response.status:type_name -> SpaceX.API.Status.Status
-	162, // 106: SpaceX.API.Device.Response.get_next_id:type_name -> SpaceX.API.Device.GetNextIdResponse
+	152, // 93: SpaceX.API.Device.Request.wifi_start_traceroute:type_name -> SpaceX.API.Device.WifiStartTracerouteRequest
+	153, // 94: SpaceX.API.Device.Request.wifi_get_traceroute_status:type_name -> SpaceX.API.Device.WifiGetTracerouteStatusRequest
+	154, // 95: SpaceX.API.Device.Request.wifi_get_channels:type_name -> SpaceX.API.Device.WifiGetChannelsRequest
+	155, // 96: SpaceX.API.Device.Request.transceiver_if_loopback_test:type_name -> SpaceX.API.Device.TransceiverIFLoopbackTestRequest
+	156, // 97: SpaceX.API.Device.Request.transceiver_get_status:type_name -> SpaceX.API.Device.TransceiverGetStatusRequest
+	157, // 98: SpaceX.API.Device.Request.transceiver_get_telemetry:type_name -> SpaceX.API.Device.TransceiverGetTelemetryRequest
+	158, // 99: SpaceX.API.Device.Request.start_unlock:type_name -> SpaceX.API.Device.Services.Unlock.StartUnlockRequest
+	159, // 100: SpaceX.API.Device.Request.finish_unlock:type_name -> SpaceX.API.Device.Services.Unlock.FinishUnlockRequest
+	80,  // 101: SpaceX.API.Device.Request.get_diagnostics:type_name -> SpaceX.API.Device.GetDiagnosticsRequest
+	87,  // 102: SpaceX.API.Device.Request.get_gnss_measurement:type_name -> SpaceX.API.Device.GetGnssMeasurementRequest
+	89,  // 103: SpaceX.API.Device.Request.toggle_mode:type_name -> SpaceX.API.Device.ToggleModeRequest
+	91,  // 104: SpaceX.API.Device.Request.toggle_mode_status:type_name -> SpaceX.API.Device.GetToggleModeRequest
+	160, // 105: SpaceX.API.Device.Response.status:type_name -> SpaceX.API.Status.Status
+	161, // 106: SpaceX.API.Device.Response.get_next_id:type_name -> SpaceX.API.Device.GetNextIdResponse
 	22,  // 107: SpaceX.API.Device.Response.enable_debug_telem:type_name -> SpaceX.API.Device.EnableDebugTelemResponse
 	24,  // 108: SpaceX.API.Device.Response.factory_reset:type_name -> SpaceX.API.Device.FactoryResetResponse
 	48,  // 109: SpaceX.API.Device.Response.get_device_info:type_name -> SpaceX.API.Device.GetDeviceInfoResponse
 	31,  // 110: SpaceX.API.Device.Response.get_log:type_name -> SpaceX.API.Device.GetLogResponse
-	58,  // 111: SpaceX.API.Device.Response.get_network_interfaces:type_name -> SpaceX.API.Device.GetNetworkInterfacesResponse
+	56,  // 111: SpaceX.API.Device.Response.get_network_interfaces:type_name -> SpaceX.API.Device.GetNetworkInterfacesResponse
 	33,  // 112: SpaceX.API.Device.Response.get_ping:type_name -> SpaceX.API.Device.GetPingResponse
 	35,  // 113: SpaceX.API.Device.Response.ping_host:type_name -> SpaceX.API.Device.PingHostResponse
 	38,  // 114: SpaceX.API.Device.Response.reboot:type_name -> SpaceX.API.Device.RebootResponse
@@ -10305,45 +10231,45 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	52,  // 116: SpaceX.API.Device.Response.set_sku:type_name -> SpaceX.API.Device.SetSkuResponse
 	50,  // 117: SpaceX.API.Device.Response.set_trusted_keys:type_name -> SpaceX.API.Device.SetTrustedKeysResponse
 	54,  // 118: SpaceX.API.Device.Response.update:type_name -> SpaceX.API.Device.UpdateResponse
-	64,  // 119: SpaceX.API.Device.Response.get_location:type_name -> SpaceX.API.Device.GetLocationResponse
-	62,  // 120: SpaceX.API.Device.Response.get_heap_dump:type_name -> SpaceX.API.Device.GetHeapDumpResponse
-	56,  // 121: SpaceX.API.Device.Response.restart_control:type_name -> SpaceX.API.Device.RestartControlResponse
-	28,  // 122: SpaceX.API.Device.Response.fuse:type_name -> SpaceX.API.Device.FuseResponse
-	46,  // 123: SpaceX.API.Device.Response.get_connections:type_name -> SpaceX.API.Device.GetConnectionsResponse
-	73,  // 124: SpaceX.API.Device.Response.start_speedtest:type_name -> SpaceX.API.Device.StartSpeedtestResponse
-	76,  // 125: SpaceX.API.Device.Response.get_speedtest_status:type_name -> SpaceX.API.Device.GetSpeedtestStatusResponse
-	78,  // 126: SpaceX.API.Device.Response.report_client_speedtest:type_name -> SpaceX.API.Device.ReportClientSpeedtestResponse
-	163, // 127: SpaceX.API.Device.Response.initiate_remote_ssh:type_name -> SpaceX.API.Device.InitiateRemoteSshResponse
-	164, // 128: SpaceX.API.Device.Response.self_test:type_name -> SpaceX.API.Device.SelfTestResponse
-	165, // 129: SpaceX.API.Device.Response.set_test_mode:type_name -> SpaceX.API.Device.SetTestModeResponse
-	166, // 130: SpaceX.API.Device.Response.software_update:type_name -> SpaceX.API.Device.SoftwareUpdateResponse
-	60,  // 131: SpaceX.API.Device.Response.get_radio_stats:type_name -> SpaceX.API.Device.GetRadioStatsResponse
-	26,  // 132: SpaceX.API.Device.Response.time:type_name -> SpaceX.API.Device.GetTimeResponse
-	44,  // 133: SpaceX.API.Device.Response.run_iperf_server:type_name -> SpaceX.API.Device.RunIperfServerResponse
-	88,  // 134: SpaceX.API.Device.Response.get_goroutine_stack_traces:type_name -> SpaceX.API.Device.GetGoroutineStackTracesResponse
-	167, // 135: SpaceX.API.Device.Response.dish_authenticate:type_name -> SpaceX.API.Device.DishAuthenticateResponse
-	168, // 136: SpaceX.API.Device.Response.dish_get_context:type_name -> SpaceX.API.Device.DishGetContextResponse
-	169, // 137: SpaceX.API.Device.Response.dish_get_history:type_name -> SpaceX.API.Device.DishGetHistoryResponse
-	170, // 138: SpaceX.API.Device.Response.dish_get_status:type_name -> SpaceX.API.Device.DishGetStatusResponse
-	171, // 139: SpaceX.API.Device.Response.dish_get_obstruction_map:type_name -> SpaceX.API.Device.DishGetObstructionMapResponse
-	172, // 140: SpaceX.API.Device.Response.dish_stow:type_name -> SpaceX.API.Device.DishStowResponse
-	66,  // 141: SpaceX.API.Device.Response.dish_set_emc:type_name -> SpaceX.API.Device.DishSetEmcResponse
-	70,  // 142: SpaceX.API.Device.Response.dish_get_emc:type_name -> SpaceX.API.Device.DishGetEmcResponse
-	173, // 143: SpaceX.API.Device.Response.dish_set_config:type_name -> SpaceX.API.Device.DishSetConfigResponse
-	174, // 144: SpaceX.API.Device.Response.dish_get_config:type_name -> SpaceX.API.Device.DishGetConfigResponse
-	175, // 145: SpaceX.API.Device.Response.dish_inhibit_gps:type_name -> SpaceX.API.Device.DishInhibitGpsResponse
-	176, // 146: SpaceX.API.Device.Response.dish_clear_obstruction_map:type_name -> SpaceX.API.Device.DishClearObstructionMapResponse
-	68,  // 147: SpaceX.API.Device.Response.dish_set_max_power_test_mode:type_name -> SpaceX.API.Device.DishSetMaxPowerTestModeResponse
-	177, // 148: SpaceX.API.Device.Response.dish_activate_rssi_scan:type_name -> SpaceX.API.Device.DishActivateRssiScanResponse
-	178, // 149: SpaceX.API.Device.Response.dish_get_rssi_scan_result:type_name -> SpaceX.API.Device.DishGetRssiScanResultResponse
-	179, // 150: SpaceX.API.Device.Response.dish_factory_reset:type_name -> SpaceX.API.Device.DishFactoryResetResponse
-	180, // 151: SpaceX.API.Device.Response.reset_button:type_name -> SpaceX.API.Device.ResetButtonResponse
-	79,  // 152: SpaceX.API.Device.Response.set_per_vehicle_config:type_name -> SpaceX.API.Device.SetPerVehicleConfigResponse
-	181, // 153: SpaceX.API.Device.Response.dish_aviation_test:type_name -> SpaceX.API.Device.DishAviationTestResponse
-	182, // 154: SpaceX.API.Device.Response.dish_inhibit_rf:type_name -> SpaceX.API.Device.DishInhibitRfResponse
-	183, // 155: SpaceX.API.Device.Response.ztlm_query:type_name -> SpaceX.API.Device.ZtlmQueryResponse
-	184, // 156: SpaceX.API.Device.Response.dish_start_test_mode_server:type_name -> SpaceX.API.Device.DishStartTestModeServerResponse
-	185, // 157: SpaceX.API.Device.Response.user_reported_issue:type_name -> SpaceX.API.Device.UserReportedIssueResponse
+	62,  // 119: SpaceX.API.Device.Response.get_location:type_name -> SpaceX.API.Device.GetLocationResponse
+	60,  // 120: SpaceX.API.Device.Response.get_heap_dump:type_name -> SpaceX.API.Device.GetHeapDumpResponse
+	28,  // 121: SpaceX.API.Device.Response.fuse:type_name -> SpaceX.API.Device.FuseResponse
+	46,  // 122: SpaceX.API.Device.Response.get_connections:type_name -> SpaceX.API.Device.GetConnectionsResponse
+	71,  // 123: SpaceX.API.Device.Response.start_speedtest:type_name -> SpaceX.API.Device.StartSpeedtestResponse
+	74,  // 124: SpaceX.API.Device.Response.get_speedtest_status:type_name -> SpaceX.API.Device.GetSpeedtestStatusResponse
+	76,  // 125: SpaceX.API.Device.Response.report_client_speedtest:type_name -> SpaceX.API.Device.ReportClientSpeedtestResponse
+	162, // 126: SpaceX.API.Device.Response.initiate_remote_ssh:type_name -> SpaceX.API.Device.InitiateRemoteSshResponse
+	163, // 127: SpaceX.API.Device.Response.self_test:type_name -> SpaceX.API.Device.SelfTestResponse
+	164, // 128: SpaceX.API.Device.Response.set_test_mode:type_name -> SpaceX.API.Device.SetTestModeResponse
+	165, // 129: SpaceX.API.Device.Response.software_update:type_name -> SpaceX.API.Device.SoftwareUpdateResponse
+	58,  // 130: SpaceX.API.Device.Response.get_radio_stats:type_name -> SpaceX.API.Device.GetRadioStatsResponse
+	26,  // 131: SpaceX.API.Device.Response.time:type_name -> SpaceX.API.Device.GetTimeResponse
+	44,  // 132: SpaceX.API.Device.Response.run_iperf_server:type_name -> SpaceX.API.Device.RunIperfServerResponse
+	86,  // 133: SpaceX.API.Device.Response.get_goroutine_stack_traces:type_name -> SpaceX.API.Device.GetGoroutineStackTracesResponse
+	166, // 134: SpaceX.API.Device.Response.dish_authenticate:type_name -> SpaceX.API.Device.DishAuthenticateResponse
+	167, // 135: SpaceX.API.Device.Response.dish_get_context:type_name -> SpaceX.API.Device.DishGetContextResponse
+	168, // 136: SpaceX.API.Device.Response.dish_get_history:type_name -> SpaceX.API.Device.DishGetHistoryResponse
+	169, // 137: SpaceX.API.Device.Response.dish_get_status:type_name -> SpaceX.API.Device.DishGetStatusResponse
+	170, // 138: SpaceX.API.Device.Response.dish_get_obstruction_map:type_name -> SpaceX.API.Device.DishGetObstructionMapResponse
+	171, // 139: SpaceX.API.Device.Response.dish_stow:type_name -> SpaceX.API.Device.DishStowResponse
+	64,  // 140: SpaceX.API.Device.Response.dish_set_emc:type_name -> SpaceX.API.Device.DishSetEmcResponse
+	68,  // 141: SpaceX.API.Device.Response.dish_get_emc:type_name -> SpaceX.API.Device.DishGetEmcResponse
+	172, // 142: SpaceX.API.Device.Response.dish_set_config:type_name -> SpaceX.API.Device.DishSetConfigResponse
+	173, // 143: SpaceX.API.Device.Response.dish_get_config:type_name -> SpaceX.API.Device.DishGetConfigResponse
+	174, // 144: SpaceX.API.Device.Response.dish_inhibit_gps:type_name -> SpaceX.API.Device.DishInhibitGpsResponse
+	175, // 145: SpaceX.API.Device.Response.dish_clear_obstruction_map:type_name -> SpaceX.API.Device.DishClearObstructionMapResponse
+	66,  // 146: SpaceX.API.Device.Response.dish_set_max_power_test_mode:type_name -> SpaceX.API.Device.DishSetMaxPowerTestModeResponse
+	176, // 147: SpaceX.API.Device.Response.dish_activate_rssi_scan:type_name -> SpaceX.API.Device.DishActivateRssiScanResponse
+	177, // 148: SpaceX.API.Device.Response.dish_get_rssi_scan_result:type_name -> SpaceX.API.Device.DishGetRssiScanResultResponse
+	178, // 149: SpaceX.API.Device.Response.dish_factory_reset:type_name -> SpaceX.API.Device.DishFactoryResetResponse
+	179, // 150: SpaceX.API.Device.Response.reset_button:type_name -> SpaceX.API.Device.ResetButtonResponse
+	77,  // 151: SpaceX.API.Device.Response.set_per_vehicle_config:type_name -> SpaceX.API.Device.SetPerVehicleConfigResponse
+	180, // 152: SpaceX.API.Device.Response.dish_aviation_test:type_name -> SpaceX.API.Device.DishAviationTestResponse
+	181, // 153: SpaceX.API.Device.Response.dish_inhibit_rf:type_name -> SpaceX.API.Device.DishInhibitRfResponse
+	182, // 154: SpaceX.API.Device.Response.ztlm_query:type_name -> SpaceX.API.Device.ZtlmQueryResponse
+	183, // 155: SpaceX.API.Device.Response.dish_start_test_mode_server:type_name -> SpaceX.API.Device.DishStartTestModeServerResponse
+	184, // 156: SpaceX.API.Device.Response.user_reported_issue:type_name -> SpaceX.API.Device.UserReportedIssueResponse
+	185, // 157: SpaceX.API.Device.Response.dish_set_auto_off:type_name -> SpaceX.API.Device.DishSetAutoOffResponse
 	186, // 158: SpaceX.API.Device.Response.wifi_authenticate:type_name -> SpaceX.API.Device.WifiAuthenticateResponse
 	187, // 159: SpaceX.API.Device.Response.wifi_get_clients:type_name -> SpaceX.API.Device.WifiGetClientsResponse
 	188, // 160: SpaceX.API.Device.Response.wifi_get_history:type_name -> SpaceX.API.Device.WifiGetHistoryResponse
@@ -10374,11 +10300,11 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	212, // 185: SpaceX.API.Device.Response.transceiver_get_telemetry:type_name -> SpaceX.API.Device.TransceiverGetTelemetryResponse
 	213, // 186: SpaceX.API.Device.Response.start_unlock:type_name -> SpaceX.API.Device.Services.Unlock.StartUnlockResponse
 	214, // 187: SpaceX.API.Device.Response.finish_unlock:type_name -> SpaceX.API.Device.Services.Unlock.FinishUnlockResponse
-	83,  // 188: SpaceX.API.Device.Response.wifi_get_diagnostics:type_name -> SpaceX.API.Device.WifiGetDiagnosticsResponse
-	84,  // 189: SpaceX.API.Device.Response.dish_get_diagnostics:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse
-	90,  // 190: SpaceX.API.Device.Response.get_gnss_measurement:type_name -> SpaceX.API.Device.GetGnssMeasurementResponse
-	92,  // 191: SpaceX.API.Device.Response.toggle_mode:type_name -> SpaceX.API.Device.ToggleModeResponse
-	94,  // 192: SpaceX.API.Device.Response.toggle_mode_status:type_name -> SpaceX.API.Device.GetToggleModeResponse
+	81,  // 188: SpaceX.API.Device.Response.wifi_get_diagnostics:type_name -> SpaceX.API.Device.WifiGetDiagnosticsResponse
+	82,  // 189: SpaceX.API.Device.Response.dish_get_diagnostics:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse
+	88,  // 190: SpaceX.API.Device.Response.get_gnss_measurement:type_name -> SpaceX.API.Device.GetGnssMeasurementResponse
+	90,  // 191: SpaceX.API.Device.Response.toggle_mode:type_name -> SpaceX.API.Device.ToggleModeResponse
+	92,  // 192: SpaceX.API.Device.Response.toggle_mode_status:type_name -> SpaceX.API.Device.GetToggleModeResponse
 	215, // 193: SpaceX.API.Device.Event.wifi_new_client_connected:type_name -> SpaceX.API.Device.WifiNewClientConnectedEvent
 	216, // 194: SpaceX.API.Device.Event.wifi_account_bonding:type_name -> SpaceX.API.Device.WifiAccountBondingEvent
 	217, // 195: SpaceX.API.Device.Event.wifi_new_peer:type_name -> SpaceX.API.Device.WifiNewPeerEvent
@@ -10386,9 +10312,9 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	17,  // 197: SpaceX.API.Device.Event.wifi_client_sandbox:type_name -> SpaceX.API.Device.WifiClientSandboxRequest
 	20,  // 198: SpaceX.API.Device.WifiClientSandboxRequest.client_sandbox_status:type_name -> SpaceX.API.Device.WifiClientSandboxStatus
 	0,   // 199: SpaceX.API.Device.WifiClientSandboxRequest.alerts:type_name -> SpaceX.API.Device.WifiClientSandboxAlert
-	95,  // 200: SpaceX.API.Device.GetLogResponse.current:type_name -> SpaceX.API.Device.GetLogResponse.Logs
-	95,  // 201: SpaceX.API.Device.GetLogResponse.saved:type_name -> SpaceX.API.Device.GetLogResponse.Logs
-	96,  // 202: SpaceX.API.Device.GetPingResponse.results:type_name -> SpaceX.API.Device.GetPingResponse.ResultsEntry
+	93,  // 200: SpaceX.API.Device.GetLogResponse.current:type_name -> SpaceX.API.Device.GetLogResponse.Logs
+	93,  // 201: SpaceX.API.Device.GetLogResponse.saved:type_name -> SpaceX.API.Device.GetLogResponse.Logs
+	94,  // 202: SpaceX.API.Device.GetPingResponse.results:type_name -> SpaceX.API.Device.GetPingResponse.ResultsEntry
 	218, // 203: SpaceX.API.Device.PingHostResponse.result:type_name -> SpaceX.API.Device.PingResult
 	219, // 204: SpaceX.API.Device.GetStatusRequest.router_role:type_name -> SpaceX.API.Device.RouterRole
 	3,   // 205: SpaceX.API.Device.SpeedTestStats.target:type_name -> SpaceX.API.Device.SpeedTestStats.Target
@@ -10396,7 +10322,7 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	39,  // 207: SpaceX.API.Device.SpeedTestRequest.client_speedtest:type_name -> SpaceX.API.Device.SpeedTestStats
 	40,  // 208: SpaceX.API.Device.SpeedTestRequest.client_platform:type_name -> SpaceX.API.Device.ClientPlatform
 	39,  // 209: SpaceX.API.Device.SpeedTestResponse.router_speedtest:type_name -> SpaceX.API.Device.SpeedTestStats
-	98,  // 210: SpaceX.API.Device.GetConnectionsResponse.services:type_name -> SpaceX.API.Device.GetConnectionsResponse.ServicesEntry
+	96,  // 210: SpaceX.API.Device.GetConnectionsResponse.services:type_name -> SpaceX.API.Device.GetConnectionsResponse.ServicesEntry
 	220, // 211: SpaceX.API.Device.GetDeviceInfoResponse.device_info:type_name -> SpaceX.API.Device.DeviceInfo
 	221, // 212: SpaceX.API.Device.SetTrustedKeysRequest.keys:type_name -> SpaceX.API.Device.PublicKey
 	222, // 213: SpaceX.API.Device.GetNetworkInterfacesResponse.network_interfaces:type_name -> SpaceX.API.Device.NetworkInterface
@@ -10404,23 +10330,23 @@ var file_spacex_api_device_device_proto_depIdxs = []int32{
 	1,   // 215: SpaceX.API.Device.GetLocationRequest.source:type_name -> SpaceX.API.Device.PositionSource
 	224, // 216: SpaceX.API.Device.GetLocationResponse.lla:type_name -> SpaceX.API.Device.LLAPosition
 	1,   // 217: SpaceX.API.Device.GetLocationResponse.source:type_name -> SpaceX.API.Device.PositionSource
-	99,  // 218: SpaceX.API.Device.SpeedtestStatus.up:type_name -> SpaceX.API.Device.SpeedtestStatus.Direction
-	99,  // 219: SpaceX.API.Device.SpeedtestStatus.down:type_name -> SpaceX.API.Device.SpeedtestStatus.Direction
-	74,  // 220: SpaceX.API.Device.GetSpeedtestStatusResponse.status:type_name -> SpaceX.API.Device.SpeedtestStatus
+	97,  // 218: SpaceX.API.Device.SpeedtestStatus.up:type_name -> SpaceX.API.Device.SpeedtestStatus.Direction
+	97,  // 219: SpaceX.API.Device.SpeedtestStatus.down:type_name -> SpaceX.API.Device.SpeedtestStatus.Direction
+	72,  // 220: SpaceX.API.Device.GetSpeedtestStatusResponse.status:type_name -> SpaceX.API.Device.SpeedtestStatus
 	39,  // 221: SpaceX.API.Device.ReportClientSpeedtestRequest.client_speedtest:type_name -> SpaceX.API.Device.SpeedTestStats
 	39,  // 222: SpaceX.API.Device.ReportClientSpeedtestRequest.wifi_speedtest:type_name -> SpaceX.API.Device.SpeedTestStats
 	40,  // 223: SpaceX.API.Device.ReportClientSpeedtestRequest.client_platform:type_name -> SpaceX.API.Device.ClientPlatform
-	100, // 224: SpaceX.API.Device.WifiGetDiagnosticsResponse.networks:type_name -> SpaceX.API.Device.WifiGetDiagnosticsResponse.Network
+	98,  // 224: SpaceX.API.Device.WifiGetDiagnosticsResponse.networks:type_name -> SpaceX.API.Device.WifiGetDiagnosticsResponse.Network
 	5,   // 225: SpaceX.API.Device.DishGetDiagnosticsResponse.hardware_self_test:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.TestResult
 	6,   // 226: SpaceX.API.Device.DishGetDiagnosticsResponse.hardware_self_test_codes:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.TestResultCode
-	101, // 227: SpaceX.API.Device.DishGetDiagnosticsResponse.alerts:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.Alerts
+	99,  // 227: SpaceX.API.Device.DishGetDiagnosticsResponse.alerts:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.Alerts
 	7,   // 228: SpaceX.API.Device.DishGetDiagnosticsResponse.disablement_code:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.DisablementCode
-	102, // 229: SpaceX.API.Device.DishGetDiagnosticsResponse.location:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.Location
-	103, // 230: SpaceX.API.Device.DishGetDiagnosticsResponse.alignment_stats:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.AlignmentStats
+	100, // 229: SpaceX.API.Device.DishGetDiagnosticsResponse.location:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.Location
+	101, // 230: SpaceX.API.Device.DishGetDiagnosticsResponse.alignment_stats:type_name -> SpaceX.API.Device.DishGetDiagnosticsResponse.AlignmentStats
 	8,   // 231: SpaceX.API.Device.UdpConnectivityTestRequest.probe_data:type_name -> SpaceX.API.Device.UdpConnectivityTestRequest.UDPProbeDataType
 	225, // 232: SpaceX.API.Device.GetGnssMeasurementResponse.measurements:type_name -> SpaceX.API.Device.Gnss.Measurement
 	218, // 233: SpaceX.API.Device.GetPingResponse.ResultsEntry.value:type_name -> SpaceX.API.Device.PingResult
-	97,  // 234: SpaceX.API.Device.GetConnectionsResponse.ServicesEntry.value:type_name -> SpaceX.API.Device.GetConnectionsResponse.ServiceConnection
+	95,  // 234: SpaceX.API.Device.GetConnectionsResponse.ServicesEntry.value:type_name -> SpaceX.API.Device.GetConnectionsResponse.ServiceConnection
 	2,   // 235: SpaceX.API.Device.SpeedtestStatus.Direction.err:type_name -> SpaceX.API.Device.SpeedtestError
 	9,   // 236: SpaceX.API.Device.Device.Stream:input_type -> SpaceX.API.Device.ToDevice
 	13,  // 237: SpaceX.API.Device.Device.Handle:input_type -> SpaceX.API.Device.Request
@@ -10477,7 +10403,6 @@ func file_spacex_api_device_device_proto_init() {
 		(*Request_Update)(nil),
 		(*Request_GetLocation)(nil),
 		(*Request_GetHeapDump)(nil),
-		(*Request_RestartControl)(nil),
 		(*Request_Fuse)(nil),
 		(*Request_GetPersistentStats)(nil),
 		(*Request_GetConnections)(nil),
@@ -10517,6 +10442,7 @@ func file_spacex_api_device_device_proto_init() {
 		(*Request_ZtlmQuery)(nil),
 		(*Request_DishStartTestModeServer)(nil),
 		(*Request_UserReportedIssue)(nil),
+		(*Request_DishSetAutoOff)(nil),
 		(*Request_WifiGetClients)(nil),
 		(*Request_WifiGetPingMetrics)(nil),
 		(*Request_WifiSetConfig)(nil),
@@ -10572,7 +10498,6 @@ func file_spacex_api_device_device_proto_init() {
 		(*Response_Update)(nil),
 		(*Response_GetLocation)(nil),
 		(*Response_GetHeapDump)(nil),
-		(*Response_RestartControl)(nil),
 		(*Response_Fuse)(nil),
 		(*Response_GetConnections)(nil),
 		(*Response_StartSpeedtest)(nil),
@@ -10609,6 +10534,7 @@ func file_spacex_api_device_device_proto_init() {
 		(*Response_ZtlmQuery)(nil),
 		(*Response_DishStartTestModeServer)(nil),
 		(*Response_UserReportedIssue)(nil),
+		(*Response_DishSetAutoOff)(nil),
 		(*Response_WifiAuthenticate)(nil),
 		(*Response_WifiGetClients)(nil),
 		(*Response_WifiGetHistory)(nil),
@@ -10659,7 +10585,7 @@ func file_spacex_api_device_device_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spacex_api_device_device_proto_rawDesc), len(file_spacex_api_device_device_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   95,
+			NumMessages:   93,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

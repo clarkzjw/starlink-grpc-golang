@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package SpaceX.API.Telemetron.Public.Integrations;
+
+message UserPowerSource {
+  enum AutoEnum {
+    unknown = 0;
+    usbc = 1;
+    battery = 2;
+    usbc_and_battery = 3;
+  }
+
+}
+

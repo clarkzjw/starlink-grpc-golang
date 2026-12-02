@@ -2604,43 +2604,40 @@ type WifiClient struct {
 	IfaceName                    string                 `protobuf:"bytes,26,opt,name=iface_name,json=ifaceName,proto3" json:"iface_name,omitempty"`
 	Snr                          float32                `protobuf:"fixed32,10,opt,name=snr,proto3" json:"snr,omitempty"`
 	// Deprecated: Marked as deprecated in spacex_api/device/wifi.proto.
-	Psmode                       int32                   `protobuf:"varint,11,opt,name=psmode,proto3" json:"psmode,omitempty"`
-	PowerSaveMode                int32                   `protobuf:"varint,63,opt,name=power_save_mode,json=powerSaveMode,proto3" json:"power_save_mode,omitempty"`
-	UpstreamMacAddress           string                  `protobuf:"bytes,13,opt,name=upstream_mac_address,json=upstreamMacAddress,proto3" json:"upstream_mac_address,omitempty"`
-	Role                         WifiClient_Role         `protobuf:"varint,14,opt,name=role,proto3,enum=SpaceX.API.Device.WifiClient_Role" json:"role,omitempty"`
-	DeviceId                     string                  `protobuf:"bytes,15,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	SwqChecks                    uint32                  `protobuf:"varint,16,opt,name=swq_checks,json=swqChecks,proto3" json:"swq_checks,omitempty"`
-	SwqChecksNonEmpty            uint32                  `protobuf:"varint,17,opt,name=swq_checks_non_empty,json=swqChecksNonEmpty,proto3" json:"swq_checks_non_empty,omitempty"`
-	MibSteerState                uint32                  `protobuf:"varint,18,opt,name=mib_steer_state,json=mibSteerState,proto3" json:"mib_steer_state,omitempty"`
-	MibSteerMethod               uint32                  `protobuf:"varint,19,opt,name=mib_steer_method,json=mibSteerMethod,proto3" json:"mib_steer_method,omitempty"`
-	BtmRequests                  uint32                  `protobuf:"varint,20,opt,name=btm_requests,json=btmRequests,proto3" json:"btm_requests,omitempty"`
-	BtmRequestsSuccess           uint32                  `protobuf:"varint,21,opt,name=btm_requests_success,json=btmRequestsSuccess,proto3" json:"btm_requests_success,omitempty"`
-	SteerState                   uint32                  `protobuf:"varint,30,opt,name=steer_state,json=steerState,proto3" json:"steer_state,omitempty"`
-	SteerReqSuccessLast_1H       uint32                  `protobuf:"varint,27,opt,name=steer_req_success_last_1h,json=steerReqSuccessLast1h,proto3" json:"steer_req_success_last_1h,omitempty"`
-	SteerReqFailLast_1H          uint32                  `protobuf:"varint,28,opt,name=steer_req_fail_last_1h,json=steerReqFailLast1h,proto3" json:"steer_req_fail_last_1h,omitempty"`
-	SteerReqFailAndDissocLast_1H uint32                  `protobuf:"varint,29,opt,name=steer_req_fail_and_dissoc_last_1h,json=steerReqFailAndDissocLast1h,proto3" json:"steer_req_fail_and_dissoc_last_1h,omitempty"`
-	Dot11VSupport                bool                    `protobuf:"varint,23,opt,name=dot11v_support,json=dot11vSupport,proto3" json:"dot11v_support,omitempty"`
-	HopsFromController           uint32                  `protobuf:"varint,32,opt,name=hops_from_controller,json=hopsFromController,proto3" json:"hops_from_controller,omitempty"`
-	EstTxRateMbpsFromController  float32                 `protobuf:"fixed32,33,opt,name=est_tx_rate_mbps_from_controller,json=estTxRateMbpsFromController,proto3" json:"est_tx_rate_mbps_from_controller,omitempty"`
-	EstRxRateMbpsFromController  float32                 `protobuf:"fixed32,34,opt,name=est_rx_rate_mbps_from_controller,json=estRxRateMbpsFromController,proto3" json:"est_rx_rate_mbps_from_controller,omitempty"`
-	HardwareVersion              string                  `protobuf:"bytes,37,opt,name=hardware_version,json=hardwareVersion,proto3" json:"hardware_version,omitempty"`
-	SoftwareVersion              string                  `protobuf:"bytes,38,opt,name=software_version,json=softwareVersion,proto3" json:"software_version,omitempty"`
-	ApiVersion                   uint32                  `protobuf:"varint,39,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`
-	PingMetrics                  *WifiClient_PingMetrics `protobuf:"bytes,40,opt,name=ping_metrics,json=pingMetrics,proto3" json:"ping_metrics,omitempty"`
-	Blocked                      bool                    `protobuf:"varint,42,opt,name=blocked,proto3" json:"blocked,omitempty"`
-	ClientId                     uint32                  `protobuf:"varint,43,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
-	CaptiveClientId              string                  `protobuf:"bytes,53,opt,name=captive_client_id,json=captiveClientId,proto3" json:"captive_client_id,omitempty"`
-	CaptiveState                 WifiClient_CaptiveState `protobuf:"varint,56,opt,name=captive_state,json=captiveState,proto3,enum=SpaceX.API.Device.WifiClient_CaptiveState" json:"captive_state,omitempty"`
-	SandboxState                 WifiClient_SandboxState `protobuf:"varint,57,opt,name=sandbox_state,json=sandboxState,proto3,enum=SpaceX.API.Device.WifiClient_SandboxState" json:"sandbox_state,omitempty"`
-	FqcodelInfo                  *WifiClient_FqcodelInfo `protobuf:"bytes,44,opt,name=fqcodel_info,json=fqcodelInfo,proto3" json:"fqcodel_info,omitempty"`
-	Alerts                       *WifiClient_Alerts      `protobuf:"bytes,52,opt,name=alerts,proto3" json:"alerts,omitempty"`
-	UploadMb                     uint32                  `protobuf:"varint,54,opt,name=upload_mb,json=uploadMb,proto3" json:"upload_mb,omitempty"`
-	DownloadMb                   uint32                  `protobuf:"varint,55,opt,name=download_mb,json=downloadMb,proto3" json:"download_mb,omitempty"`
-	Active                       bool                    `protobuf:"varint,58,opt,name=active,proto3" json:"active,omitempty"`
-	PowerSaveModeCount           uint32                  `protobuf:"varint,59,opt,name=power_save_mode_count,json=powerSaveModeCount,proto3" json:"power_save_mode_count,omitempty"`
-	PowerSaveModeDurationMs      uint64                  `protobuf:"varint,62,opt,name=power_save_mode_duration_ms,json=powerSaveModeDurationMs,proto3" json:"power_save_mode_duration_ms,omitempty"`
-	unknownFields                protoimpl.UnknownFields
-	sizeCache                    protoimpl.SizeCache
+	Psmode                      int32                   `protobuf:"varint,11,opt,name=psmode,proto3" json:"psmode,omitempty"`
+	PowerSaveMode               int32                   `protobuf:"varint,63,opt,name=power_save_mode,json=powerSaveMode,proto3" json:"power_save_mode,omitempty"`
+	UpstreamMacAddress          string                  `protobuf:"bytes,13,opt,name=upstream_mac_address,json=upstreamMacAddress,proto3" json:"upstream_mac_address,omitempty"`
+	Role                        WifiClient_Role         `protobuf:"varint,14,opt,name=role,proto3,enum=SpaceX.API.Device.WifiClient_Role" json:"role,omitempty"`
+	DeviceId                    string                  `protobuf:"bytes,15,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	SwqChecks                   uint32                  `protobuf:"varint,16,opt,name=swq_checks,json=swqChecks,proto3" json:"swq_checks,omitempty"`
+	SwqChecksNonEmpty           uint32                  `protobuf:"varint,17,opt,name=swq_checks_non_empty,json=swqChecksNonEmpty,proto3" json:"swq_checks_non_empty,omitempty"`
+	MibSteerState               uint32                  `protobuf:"varint,18,opt,name=mib_steer_state,json=mibSteerState,proto3" json:"mib_steer_state,omitempty"`
+	MibSteerMethod              uint32                  `protobuf:"varint,19,opt,name=mib_steer_method,json=mibSteerMethod,proto3" json:"mib_steer_method,omitempty"`
+	BtmRequests                 uint32                  `protobuf:"varint,20,opt,name=btm_requests,json=btmRequests,proto3" json:"btm_requests,omitempty"`
+	BtmRequestsSuccess          uint32                  `protobuf:"varint,21,opt,name=btm_requests_success,json=btmRequestsSuccess,proto3" json:"btm_requests_success,omitempty"`
+	SteerState                  uint32                  `protobuf:"varint,30,opt,name=steer_state,json=steerState,proto3" json:"steer_state,omitempty"`
+	Dot11VSupport               bool                    `protobuf:"varint,23,opt,name=dot11v_support,json=dot11vSupport,proto3" json:"dot11v_support,omitempty"`
+	HopsFromController          uint32                  `protobuf:"varint,32,opt,name=hops_from_controller,json=hopsFromController,proto3" json:"hops_from_controller,omitempty"`
+	EstTxRateMbpsFromController float32                 `protobuf:"fixed32,33,opt,name=est_tx_rate_mbps_from_controller,json=estTxRateMbpsFromController,proto3" json:"est_tx_rate_mbps_from_controller,omitempty"`
+	EstRxRateMbpsFromController float32                 `protobuf:"fixed32,34,opt,name=est_rx_rate_mbps_from_controller,json=estRxRateMbpsFromController,proto3" json:"est_rx_rate_mbps_from_controller,omitempty"`
+	HardwareVersion             string                  `protobuf:"bytes,37,opt,name=hardware_version,json=hardwareVersion,proto3" json:"hardware_version,omitempty"`
+	SoftwareVersion             string                  `protobuf:"bytes,38,opt,name=software_version,json=softwareVersion,proto3" json:"software_version,omitempty"`
+	ApiVersion                  uint32                  `protobuf:"varint,39,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`
+	PingMetrics                 *WifiClient_PingMetrics `protobuf:"bytes,40,opt,name=ping_metrics,json=pingMetrics,proto3" json:"ping_metrics,omitempty"`
+	Blocked                     bool                    `protobuf:"varint,42,opt,name=blocked,proto3" json:"blocked,omitempty"`
+	ClientId                    uint32                  `protobuf:"varint,43,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	CaptiveClientId             string                  `protobuf:"bytes,53,opt,name=captive_client_id,json=captiveClientId,proto3" json:"captive_client_id,omitempty"`
+	CaptiveState                WifiClient_CaptiveState `protobuf:"varint,56,opt,name=captive_state,json=captiveState,proto3,enum=SpaceX.API.Device.WifiClient_CaptiveState" json:"captive_state,omitempty"`
+	SandboxState                WifiClient_SandboxState `protobuf:"varint,57,opt,name=sandbox_state,json=sandboxState,proto3,enum=SpaceX.API.Device.WifiClient_SandboxState" json:"sandbox_state,omitempty"`
+	FqcodelInfo                 *WifiClient_FqcodelInfo `protobuf:"bytes,44,opt,name=fqcodel_info,json=fqcodelInfo,proto3" json:"fqcodel_info,omitempty"`
+	Alerts                      *WifiClient_Alerts      `protobuf:"bytes,52,opt,name=alerts,proto3" json:"alerts,omitempty"`
+	UploadMb                    uint32                  `protobuf:"varint,54,opt,name=upload_mb,json=uploadMb,proto3" json:"upload_mb,omitempty"`
+	DownloadMb                  uint32                  `protobuf:"varint,55,opt,name=download_mb,json=downloadMb,proto3" json:"download_mb,omitempty"`
+	Active                      bool                    `protobuf:"varint,58,opt,name=active,proto3" json:"active,omitempty"`
+	PowerSaveModeCount          uint32                  `protobuf:"varint,59,opt,name=power_save_mode_count,json=powerSaveModeCount,proto3" json:"power_save_mode_count,omitempty"`
+	PowerSaveModeDurationMs     uint64                  `protobuf:"varint,62,opt,name=power_save_mode_duration_ms,json=powerSaveModeDurationMs,proto3" json:"power_save_mode_duration_ms,omitempty"`
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
 }
 
 func (x *WifiClient) Reset() {
@@ -2922,27 +2919,6 @@ func (x *WifiClient) GetBtmRequestsSuccess() uint32 {
 func (x *WifiClient) GetSteerState() uint32 {
 	if x != nil {
 		return x.SteerState
-	}
-	return 0
-}
-
-func (x *WifiClient) GetSteerReqSuccessLast_1H() uint32 {
-	if x != nil {
-		return x.SteerReqSuccessLast_1H
-	}
-	return 0
-}
-
-func (x *WifiClient) GetSteerReqFailLast_1H() uint32 {
-	if x != nil {
-		return x.SteerReqFailLast_1H
-	}
-	return 0
-}
-
-func (x *WifiClient) GetSteerReqFailAndDissocLast_1H() uint32 {
-	if x != nil {
-		return x.SteerReqFailAndDissocLast_1H
 	}
 	return 0
 }
@@ -7645,6 +7621,9 @@ type StarlinkRouterClients struct {
 	PingDropRateLast_1H                 *wrapperspb.FloatValue  `protobuf:"bytes,115,opt,name=ping_drop_rate_last_1h,json=pingDropRateLast1h,proto3" json:"ping_drop_rate_last_1h,omitempty"`
 	PingLatencyLast_1H                  *wrapperspb.FloatValue  `protobuf:"bytes,116,opt,name=ping_latency_last_1h,json=pingLatencyLast1h,proto3" json:"ping_latency_last_1h,omitempty"`
 	SteerState                          *wrapperspb.StringValue `protobuf:"bytes,117,opt,name=steer_state,json=steerState,proto3" json:"steer_state,omitempty"`
+	SteerSuccessRate                    *wrapperspb.FloatValue  `protobuf:"bytes,216,opt,name=steer_success_rate,json=steerSuccessRate,proto3" json:"steer_success_rate,omitempty"`
+	SteerFailAndDissocRate              *wrapperspb.FloatValue  `protobuf:"bytes,217,opt,name=steer_fail_and_dissoc_rate,json=steerFailAndDissocRate,proto3" json:"steer_fail_and_dissoc_rate,omitempty"`
+	SteerFailNoDissocRate               *wrapperspb.FloatValue  `protobuf:"bytes,218,opt,name=steer_fail_no_dissoc_rate,json=steerFailNoDissocRate,proto3" json:"steer_fail_no_dissoc_rate,omitempty"`
 	Blocked                             *wrapperspb.BoolValue   `protobuf:"bytes,126,opt,name=blocked,proto3" json:"blocked,omitempty"`
 	ThroughputLimitedLastFired          *time.TimestampInfo     `protobuf:"bytes,150,opt,name=throughput_limited_last_fired,json=throughputLimitedLastFired,proto3" json:"throughput_limited_last_fired,omitempty"`
 	HasDhcpV4Lease                      *wrapperspb.BoolValue   `protobuf:"bytes,130,opt,name=has_dhcp_v4_lease,json=hasDhcpV4Lease,proto3" json:"has_dhcp_v4_lease,omitempty"`
@@ -8311,6 +8290,27 @@ func (x *StarlinkRouterClients) GetPingLatencyLast_1H() *wrapperspb.FloatValue {
 func (x *StarlinkRouterClients) GetSteerState() *wrapperspb.StringValue {
 	if x != nil {
 		return x.SteerState
+	}
+	return nil
+}
+
+func (x *StarlinkRouterClients) GetSteerSuccessRate() *wrapperspb.FloatValue {
+	if x != nil {
+		return x.SteerSuccessRate
+	}
+	return nil
+}
+
+func (x *StarlinkRouterClients) GetSteerFailAndDissocRate() *wrapperspb.FloatValue {
+	if x != nil {
+		return x.SteerFailAndDissocRate
+	}
+	return nil
+}
+
+func (x *StarlinkRouterClients) GetSteerFailNoDissocRate() *wrapperspb.FloatValue {
+	if x != nil {
+		return x.SteerFailNoDissocRate
 	}
 	return nil
 }
@@ -13237,7 +13237,7 @@ const file_spacex_api_device_wifi_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12R\n" +
 	"\x05value\x18\x02 \x01(\v2<.SpaceX.API.Device.WifiGetHistoryResponse.DnsResolverHistoryR\x05value:\x028\x01\"T\n" +
 	"\x1bWifiNewClientConnectedEvent\x125\n" +
-	"\x06client\x18\x01 \x01(\v2\x1d.SpaceX.API.Device.WifiClientR\x06client\"\xa60\n" +
+	"\x06client\x18\x01 \x01(\v2\x1d.SpaceX.API.Device.WifiClientR\x06client\"\xd8/\n" +
 	"\n" +
 	"WifiClient\x128\n" +
 	"\x05links\x18F \x03(\v2\".SpaceX.API.Device.WifiClient.LinkR\x05links\x12\x1b\n" +
@@ -13282,10 +13282,7 @@ const file_spacex_api_device_wifi_proto_rawDesc = "" +
 	"\fbtm_requests\x18\x14 \x01(\rR\vbtmRequests\x120\n" +
 	"\x14btm_requests_success\x18\x15 \x01(\rR\x12btmRequestsSuccess\x12\x1f\n" +
 	"\vsteer_state\x18\x1e \x01(\rR\n" +
-	"steerState\x128\n" +
-	"\x19steer_req_success_last_1h\x18\x1b \x01(\rR\x15steerReqSuccessLast1h\x122\n" +
-	"\x16steer_req_fail_last_1h\x18\x1c \x01(\rR\x12steerReqFailLast1h\x12F\n" +
-	"!steer_req_fail_and_dissoc_last_1h\x18\x1d \x01(\rR\x1bsteerReqFailAndDissocLast1h\x12%\n" +
+	"steerState\x12%\n" +
 	"\x0edot11v_support\x18\x17 \x01(\bR\rdot11vSupport\x120\n" +
 	"\x14hops_from_controller\x18  \x01(\rR\x12hopsFromController\x12E\n" +
 	" est_tx_rate_mbps_from_controller\x18! \x01(\x02R\x1bestTxRateMbpsFromController\x12E\n" +
@@ -13423,7 +13420,7 @@ const file_spacex_api_device_wifi_proto_rawDesc = "" +
 	"\x15SANDBOX_STATE_UNKNOWN\x10\x01\x12\x1b\n" +
 	"\x17SANDBOX_STATE_SANDBOXED\x10\x02\x12\x1d\n" +
 	"\x19SANDBOX_STATE_UNSANDBOXED\x10\x03\x12%\n" +
-	"!SANDBOX_STATE_PARTIALLY_SANDBOXED\x10\x04J\x04\b2\x103J\x04\b3\x104R\n" +
+	"!SANDBOX_STATE_PARTIALLY_SANDBOXED\x10\x04J\x04\b\x1b\x10\x1cJ\x04\b\x1c\x10\x1dJ\x04\b\x1d\x10\x1eJ\x04\b2\x103J\x04\b3\x104R\x19steer_req_success_last_1hR\x16steer_req_fail_last_1hR!steer_req_fail_and_dissoc_last_1hR\n" +
 	"authorizedR\x11sandbox_client_id\"\x8c\x01\n" +
 	"\x10WifiSetupRequest\x12\x12\n" +
 	"\x04skip\x18\x01 \x01(\bR\x04skip\x12!\n" +
@@ -13961,7 +13958,7 @@ const file_spacex_api_device_wifi_proto_rawDesc = "" +
 	"\x18wifi_download_start_time\x18\x17 \x01(\v22.SpaceX.API.Telemetron.Public.Common.TimestampInfoR\x15wifiDownloadStartTime\x12g\n" +
 	"\x16wifi_upload_start_time\x18\x18 \x01(\v22.SpaceX.API.Telemetron.Public.Common.TimestampInfoR\x13wifiUploadStartTime\x12P\n" +
 	"\x16wifi_download_mbps_avg\x18\x19 \x01(\v2\x1b.google.protobuf.FloatValueR\x13wifiDownloadMbpsAvg\x12L\n" +
-	"\x14wifi_upload_mbps_avg\x18\x1a \x01(\v2\x1b.google.protobuf.FloatValueR\x11wifiUploadMbpsAvgJ\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x15\x10\x16\"\xa9D\n" +
+	"\x14wifi_upload_mbps_avg\x18\x1a \x01(\v2\x1b.google.protobuf.FloatValueR\x11wifiUploadMbpsAvgJ\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x15\x10\x16\"\xa7F\n" +
 	"\x15StarlinkRouterClients\x12\x1b\n" +
 	"\trouter_id\x18\x01 \x01(\tR\brouterId\x12P\n" +
 	"\ttimestamp\x18\x02 \x01(\v22.SpaceX.API.Telemetron.Public.Common.TimestampInfoR\ttimestamp\x12\x1b\n" +
@@ -14054,7 +14051,10 @@ const file_spacex_api_device_wifi_proto_rawDesc = "" +
 	"\x16ping_drop_rate_last_1h\x18s \x01(\v2\x1b.google.protobuf.FloatValueR\x12pingDropRateLast1h\x12L\n" +
 	"\x14ping_latency_last_1h\x18t \x01(\v2\x1b.google.protobuf.FloatValueR\x11pingLatencyLast1h\x12=\n" +
 	"\vsteer_state\x18u \x01(\v2\x1c.google.protobuf.StringValueR\n" +
-	"steerState\x124\n" +
+	"steerState\x12J\n" +
+	"\x12steer_success_rate\x18\xd8\x01 \x01(\v2\x1b.google.protobuf.FloatValueR\x10steerSuccessRate\x12X\n" +
+	"\x1asteer_fail_and_dissoc_rate\x18\xd9\x01 \x01(\v2\x1b.google.protobuf.FloatValueR\x16steerFailAndDissocRate\x12V\n" +
+	"\x19steer_fail_no_dissoc_rate\x18\xda\x01 \x01(\v2\x1b.google.protobuf.FloatValueR\x15steerFailNoDissocRate\x124\n" +
 	"\ablocked\x18~ \x01(\v2\x1a.google.protobuf.BoolValueR\ablocked\x12v\n" +
 	"\x1dthroughput_limited_last_fired\x18\x96\x01 \x01(\v22.SpaceX.API.Telemetron.Public.Common.TimestampInfoR\x1athroughputLimitedLastFired\x12F\n" +
 	"\x11has_dhcp_v4_lease\x18\x82\x01 \x01(\v2\x1a.google.protobuf.BoolValueR\x0ehasDhcpV4Lease\x12@\n" +
@@ -15086,219 +15086,222 @@ var file_spacex_api_device_wifi_proto_depIdxs = []int32{
 	146, // 509: SpaceX.API.Device.StarlinkRouterClients.ping_drop_rate_last_1h:type_name -> google.protobuf.FloatValue
 	146, // 510: SpaceX.API.Device.StarlinkRouterClients.ping_latency_last_1h:type_name -> google.protobuf.FloatValue
 	142, // 511: SpaceX.API.Device.StarlinkRouterClients.steer_state:type_name -> google.protobuf.StringValue
-	145, // 512: SpaceX.API.Device.StarlinkRouterClients.blocked:type_name -> google.protobuf.BoolValue
-	144, // 513: SpaceX.API.Device.StarlinkRouterClients.throughput_limited_last_fired:type_name -> SpaceX.API.Telemetron.Public.Common.TimestampInfo
-	145, // 514: SpaceX.API.Device.StarlinkRouterClients.has_dhcp_v4_lease:type_name -> google.protobuf.BoolValue
-	142, // 515: SpaceX.API.Device.StarlinkRouterClients.ipv4_address:type_name -> google.protobuf.StringValue
-	145, // 516: SpaceX.API.Device.StarlinkRouterClients.has_hostname:type_name -> google.protobuf.BoolValue
-	145, // 517: SpaceX.API.Device.StarlinkRouterClients.dhcp_v4_lease_is_active:type_name -> google.protobuf.BoolValue
-	145, // 518: SpaceX.API.Device.StarlinkRouterClients.dhcp_v4_lease_was_renewed:type_name -> google.protobuf.BoolValue
-	146, // 519: SpaceX.API.Device.StarlinkRouterClients.seconds_until_dhcp_v4_lease_expires:type_name -> google.protobuf.FloatValue
-	143, // 520: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_10s:type_name -> google.protobuf.UInt32Value
-	143, // 521: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_30s:type_name -> google.protobuf.UInt32Value
-	143, // 522: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_60s:type_name -> google.protobuf.UInt32Value
-	143, // 523: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_120s:type_name -> google.protobuf.UInt32Value
-	146, // 524: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_tcp_ipv4:type_name -> google.protobuf.FloatValue
-	146, // 525: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_tcp_ipv6:type_name -> google.protobuf.FloatValue
-	146, // 526: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_udp_ipv4:type_name -> google.protobuf.FloatValue
-	146, // 527: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_udp_ipv6:type_name -> google.protobuf.FloatValue
-	143, // 528: SpaceX.API.Device.StarlinkRouterClients.flows_tcp_ipv4:type_name -> google.protobuf.UInt32Value
-	143, // 529: SpaceX.API.Device.StarlinkRouterClients.flows_tcp_ipv6:type_name -> google.protobuf.UInt32Value
-	143, // 530: SpaceX.API.Device.StarlinkRouterClients.flows_udp_ipv4:type_name -> google.protobuf.UInt32Value
-	143, // 531: SpaceX.API.Device.StarlinkRouterClients.flows_udp_ipv6:type_name -> google.protobuf.UInt32Value
-	144, // 532: SpaceX.API.Device.StarlinkRouterClientTesterRun.timestamp:type_name -> SpaceX.API.Telemetron.Public.Common.TimestampInfo
-	142, // 533: SpaceX.API.Device.StarlinkRouterClientTesterRun.client_iface_name:type_name -> google.protobuf.StringValue
-	142, // 534: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_ssid:type_name -> google.protobuf.StringValue
-	145, // 535: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_has_password:type_name -> google.protobuf.BoolValue
-	142, // 536: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_auth:type_name -> google.protobuf.StringValue
-	142, // 537: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_encryption:type_name -> google.protobuf.StringValue
-	142, // 538: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_bssid:type_name -> google.protobuf.StringValue
-	142, // 539: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_irtt_server:type_name -> google.protobuf.StringValue
-	143, // 540: SpaceX.API.Device.StarlinkRouterClientTesterRun.iteration:type_name -> google.protobuf.UInt32Value
-	142, // 541: SpaceX.API.Device.StarlinkRouterClientTesterRun.error_code:type_name -> google.protobuf.StringValue
-	146, // 542: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_associate:type_name -> google.protobuf.FloatValue
-	146, // 543: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_lease:type_name -> google.protobuf.FloatValue
-	146, // 544: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_resolve_router:type_name -> google.protobuf.FloatValue
-	146, // 545: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_resolve_internet:type_name -> google.protobuf.FloatValue
-	146, // 546: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_ping_dish:type_name -> google.protobuf.FloatValue
-	146, // 547: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_test_duration_s:type_name -> google.protobuf.FloatValue
-	146, // 548: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_min_ms:type_name -> google.protobuf.FloatValue
-	146, // 549: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_mean_ms:type_name -> google.protobuf.FloatValue
-	146, // 550: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_median_ms:type_name -> google.protobuf.FloatValue
-	146, // 551: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_max_ms:type_name -> google.protobuf.FloatValue
-	146, // 552: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_std_dev_ms:type_name -> google.protobuf.FloatValue
-	143, // 553: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_pkts_sent:type_name -> google.protobuf.UInt32Value
-	143, // 554: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_pkts_recv:type_name -> google.protobuf.UInt32Value
-	146, // 555: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_loss_percent:type_name -> google.protobuf.FloatValue
-	150, // 556: SpaceX.API.Device.WifiSetClientGivenNameRequest.client_name:type_name -> SpaceX.API.Device.ClientName
-	151, // 557: SpaceX.API.Device.WifiSetClientGivenNameRequest.client_config:type_name -> SpaceX.API.Device.ClientConfig
-	23,  // 558: SpaceX.API.Device.WifiSelfTestResponse.self_test:type_name -> SpaceX.API.Device.WifiSelfTest
-	142, // 559: SpaceX.API.Device.starlink_router_hourly_metrics_v2.id:type_name -> google.protobuf.StringValue
-	142, // 560: SpaceX.API.Device.starlink_router_hourly_metrics_v2.timestamp_date:type_name -> google.protobuf.StringValue
-	143, // 561: SpaceX.API.Device.starlink_router_hourly_metrics_v2.timestamp_hour:type_name -> google.protobuf.UInt32Value
-	143, // 562: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_hw_gen:type_name -> google.protobuf.UInt32Value
-	142, // 563: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_sw:type_name -> google.protobuf.StringValue
-	142, // 564: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_country:type_name -> google.protobuf.StringValue
-	145, // 565: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_is_dev:type_name -> google.protobuf.BoolValue
-	143, // 566: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_alloc_fds:type_name -> google.protobuf.UInt32Value
-	146, // 567: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_cpu_usage:type_name -> google.protobuf.FloatValue
-	146, // 568: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_mem_free_kb:type_name -> google.protobuf.FloatValue
-	147, // 569: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_bootcount:type_name -> google.protobuf.Int32Value
-	145, // 570: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_partitions_equal:type_name -> google.protobuf.BoolValue
-	143, // 571: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_uptime_seconds:type_name -> google.protobuf.UInt32Value
-	147, // 572: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_anti_rollback_version:type_name -> google.protobuf.Int32Value
-	143, // 573: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_channel:type_name -> google.protobuf.UInt32Value
-	146, // 574: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_antenna1_rssi:type_name -> google.protobuf.FloatValue
-	146, // 575: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_antenna2_rssi:type_name -> google.protobuf.FloatValue
-	146, // 576: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_antenna3_rssi:type_name -> google.protobuf.FloatValue
-	143, // 577: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_iface_count:type_name -> google.protobuf.UInt32Value
-	146, // 578: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_chan_busy_fraction:type_name -> google.protobuf.FloatValue
-	146, // 579: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_edcca_fraction:type_name -> google.protobuf.FloatValue
-	146, // 580: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_overlapping_bss_fraction:type_name -> google.protobuf.FloatValue
-	143, // 581: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 582: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 583: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_errors:type_name -> google.protobuf.UInt32Value
-	143, // 584: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_frame_errors:type_name -> google.protobuf.UInt32Value
-	146, // 585: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_packet_error_rate:type_name -> google.protobuf.FloatValue
-	146, // 586: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_airtime_fraction:type_name -> google.protobuf.FloatValue
-	143, // 587: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 588: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 589: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_errors:type_name -> google.protobuf.UInt32Value
-	146, // 590: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_packet_error_rate:type_name -> google.protobuf.FloatValue
-	146, // 591: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_airtime_fraction:type_name -> google.protobuf.FloatValue
-	143, // 592: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_channel:type_name -> google.protobuf.UInt32Value
-	146, // 593: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_antenna1_rssi:type_name -> google.protobuf.FloatValue
-	146, // 594: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_antenna2_rssi:type_name -> google.protobuf.FloatValue
-	146, // 595: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_antenna3_rssi:type_name -> google.protobuf.FloatValue
-	143, // 596: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_iface_count:type_name -> google.protobuf.UInt32Value
-	146, // 597: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_chan_busy_fraction:type_name -> google.protobuf.FloatValue
-	146, // 598: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_edcca_fraction:type_name -> google.protobuf.FloatValue
-	146, // 599: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_overlapping_bss_fraction:type_name -> google.protobuf.FloatValue
-	143, // 600: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 601: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 602: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_errors:type_name -> google.protobuf.UInt32Value
-	143, // 603: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_frame_errors:type_name -> google.protobuf.UInt32Value
-	146, // 604: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_packet_error_rate:type_name -> google.protobuf.FloatValue
-	146, // 605: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_airtime_fraction:type_name -> google.protobuf.FloatValue
-	143, // 606: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 607: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 608: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_errors:type_name -> google.protobuf.UInt32Value
-	146, // 609: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_packet_error_rate:type_name -> google.protobuf.FloatValue
-	146, // 610: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_airtime_fraction:type_name -> google.protobuf.FloatValue
-	146, // 611: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_thermal_temp:type_name -> google.protobuf.FloatValue
-	146, // 612: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_thermal_temp:type_name -> google.protobuf.FloatValue
-	146, // 613: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_thermal_duty_cycle:type_name -> google.protobuf.FloatValue
-	146, // 614: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_thermal_duty_cycle:type_name -> google.protobuf.FloatValue
-	143, // 615: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_thermal_throttled_seconds:type_name -> google.protobuf.UInt32Value
-	143, // 616: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_thermal_throttled_seconds:type_name -> google.protobuf.UInt32Value
-	143, // 617: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 618: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 619: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_errors:type_name -> google.protobuf.UInt32Value
-	143, // 620: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_frame_errors:type_name -> google.protobuf.UInt32Value
-	143, // 621: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_tx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 622: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_tx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 623: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_tx_errors:type_name -> google.protobuf.UInt32Value
-	143, // 624: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 625: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 626: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_errors:type_name -> google.protobuf.UInt32Value
-	143, // 627: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_frame_errors:type_name -> google.protobuf.UInt32Value
-	143, // 628: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_tx_bytes:type_name -> google.protobuf.UInt32Value
-	143, // 629: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_tx_packets:type_name -> google.protobuf.UInt32Value
-	143, // 630: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_tx_errors:type_name -> google.protobuf.UInt32Value
-	143, // 631: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients:type_name -> google.protobuf.UInt32Value
-	143, // 632: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_2ghz:type_name -> google.protobuf.UInt32Value
-	143, // 633: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_5ghz:type_name -> google.protobuf.UInt32Value
-	143, // 634: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_eth:type_name -> google.protobuf.UInt32Value
-	143, // 635: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater:type_name -> google.protobuf.UInt32Value
-	143, // 636: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater_2ghz:type_name -> google.protobuf.UInt32Value
-	143, // 637: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater_5ghz:type_name -> google.protobuf.UInt32Value
-	143, // 638: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater_eth:type_name -> google.protobuf.UInt32Value
-	143, // 639: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_hops:type_name -> google.protobuf.UInt32Value
-	146, // 640: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_one_hop_rssi_avg_2ghz:type_name -> google.protobuf.FloatValue
-	146, // 641: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_one_hop_rssi_avg_5ghz:type_name -> google.protobuf.FloatValue
-	146, // 642: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_two_hop_rssi_avg_2ghz:type_name -> google.protobuf.FloatValue
-	146, // 643: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_two_hop_rssi_avg_5ghz:type_name -> google.protobuf.FloatValue
-	146, // 644: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_1s_outage:type_name -> google.protobuf.FloatValue
-	146, // 645: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_2s_outage:type_name -> google.protobuf.FloatValue
-	146, // 646: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_5s_outage:type_name -> google.protobuf.FloatValue
-	146, // 647: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_60s_outage:type_name -> google.protobuf.FloatValue
-	146, // 648: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_300s_outage:type_name -> google.protobuf.FloatValue
-	146, // 649: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_drop_rate:type_name -> google.protobuf.FloatValue
-	146, // 650: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_drop_rate_last_1h:type_name -> google.protobuf.FloatValue
-	146, // 651: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_latency:type_name -> google.protobuf.FloatValue
-	146, // 652: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_1s_outage:type_name -> google.protobuf.FloatValue
-	146, // 653: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_2s_outage:type_name -> google.protobuf.FloatValue
-	146, // 654: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_5s_outage:type_name -> google.protobuf.FloatValue
-	146, // 655: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_60s_outage:type_name -> google.protobuf.FloatValue
-	146, // 656: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_300s_outage:type_name -> google.protobuf.FloatValue
-	146, // 657: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_drop_rate:type_name -> google.protobuf.FloatValue
-	146, // 658: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_drop_rate_last_1h:type_name -> google.protobuf.FloatValue
-	146, // 659: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_latency:type_name -> google.protobuf.FloatValue
-	146, // 660: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_router_download_mbps:type_name -> google.protobuf.FloatValue
-	146, // 661: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_router_upload_mbps:type_name -> google.protobuf.FloatValue
-	146, // 662: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_router_rssi:type_name -> google.protobuf.FloatValue
-	146, // 663: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_wifi_download_mbps:type_name -> google.protobuf.FloatValue
-	146, // 664: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_wifi_upload_mbps:type_name -> google.protobuf.FloatValue
-	146, // 665: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_download_mbps:type_name -> google.protobuf.FloatValue
-	146, // 666: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_upload_mbps:type_name -> google.protobuf.FloatValue
-	146, // 667: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_rssi:type_name -> google.protobuf.FloatValue
-	143, // 668: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_iface:type_name -> google.protobuf.UInt32Value
-	142, // 669: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_oui:type_name -> google.protobuf.StringValue
-	143, // 670: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_tx_rate:type_name -> google.protobuf.UInt32Value
-	143, // 671: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_rx_rate:type_name -> google.protobuf.UInt32Value
-	143, // 672: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_platform_type:type_name -> google.protobuf.UInt32Value
-	146, // 673: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_download_mbps_avg:type_name -> google.protobuf.FloatValue
-	146, // 674: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_download_mbps_max:type_name -> google.protobuf.FloatValue
-	146, // 675: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_upload_mbps_avg:type_name -> google.protobuf.FloatValue
-	146, // 676: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_upload_mbps_max:type_name -> google.protobuf.FloatValue
-	146, // 677: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_download_mbps_avg:type_name -> google.protobuf.FloatValue
-	146, // 678: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_download_mbps_max:type_name -> google.protobuf.FloatValue
-	146, // 679: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_upload_mbps_avg:type_name -> google.protobuf.FloatValue
-	146, // 680: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_upload_mbps_max:type_name -> google.protobuf.FloatValue
-	143, // 681: SpaceX.API.Device.starlink_router_hourly_metrics_v2.dish_cell_id:type_name -> google.protobuf.UInt32Value
-	145, // 682: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_setup_complete:type_name -> google.protobuf.BoolValue
-	145, // 683: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_bands_split:type_name -> google.protobuf.BoolValue
-	145, // 684: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_is_repeater:type_name -> google.protobuf.BoolValue
-	145, // 685: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_open_network:type_name -> google.protobuf.BoolValue
-	145, // 686: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_is_aviation:type_name -> google.protobuf.BoolValue
-	145, // 687: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_secure_dns:type_name -> google.protobuf.BoolValue
-	145, // 688: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_legacy:type_name -> google.protobuf.BoolValue
-	145, // 689: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_ap_mode:type_name -> google.protobuf.BoolValue
-	145, // 690: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_dfs_enabled:type_name -> google.protobuf.BoolValue
-	145, // 691: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_network_name_is_default:type_name -> google.protobuf.BoolValue
-	145, // 692: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_remote_ssh_enabled:type_name -> google.protobuf.BoolValue
-	76,  // 693: SpaceX.API.Device.WifiFactoryTestCommandRequest.iwpriv_command:type_name -> SpaceX.API.Device.IwprivCommand
-	77,  // 694: SpaceX.API.Device.WifiFactoryTestCommandRequest.ip_link_set_command:type_name -> SpaceX.API.Device.IpLinkSetCommand
-	78,  // 695: SpaceX.API.Device.WifiFactoryTestCommandRequest.ip_addr_set_command:type_name -> SpaceX.API.Device.IpAddrSetCommand
-	9,   // 696: SpaceX.API.Device.IwprivCommand.ioctl:type_name -> SpaceX.API.Device.IwprivCommand.Ioctl
-	123, // 697: SpaceX.API.Device.WifiBackhaulStatsResponse.iface:type_name -> SpaceX.API.Device.IfaceType
-	17,  // 698: SpaceX.API.Device.WifiBackhaulStatsResponse.siteSurveyScan:type_name -> SpaceX.API.Device.WifiSiteSurveyResult
-	134, // 699: SpaceX.API.Device.WifiUpdateResponse.stats:type_name -> SpaceX.API.Device.WifiSoftwareUpdateStats
-	0,   // 700: SpaceX.API.Device.WifiStartTracerouteRequest.ip_family:type_name -> SpaceX.API.Device.WifiTracerouteIpFamily
-	94,  // 701: SpaceX.API.Device.WifiGetTracerouteStatusResponse.status:type_name -> SpaceX.API.Device.WifiTracerouteStatus
-	1,   // 702: SpaceX.API.Device.WifiTracerouteStatus.state:type_name -> SpaceX.API.Device.WifiTracerouteState
-	93,  // 703: SpaceX.API.Device.WifiTracerouteStatus.hops:type_name -> SpaceX.API.Device.WifiTracerouteHop
-	0,   // 704: SpaceX.API.Device.WifiTracerouteStatus.resolved_ip_family:type_name -> SpaceX.API.Device.WifiTracerouteIpFamily
-	116, // 705: SpaceX.API.Device.WifiChannelLists.dfs_nop_info:type_name -> SpaceX.API.Device.WifiChannelLists.DfsNopInfoEntry
-	143, // 706: SpaceX.API.Device.WifiChannelLists.acs_selected:type_name -> google.protobuf.UInt32Value
-	117, // 707: SpaceX.API.Device.WifiChannelLists.dfs_cac_info:type_name -> SpaceX.API.Device.WifiChannelLists.DfsCacInfoEntry
-	97,  // 708: SpaceX.API.Device.WifiRadioChannels.channels:type_name -> SpaceX.API.Device.WifiChannelLists
-	98,  // 709: SpaceX.API.Device.WifiGetChannelsResponse.channels_2ghz:type_name -> SpaceX.API.Device.WifiRadioChannels
-	98,  // 710: SpaceX.API.Device.WifiGetChannelsResponse.channels_5ghz:type_name -> SpaceX.API.Device.WifiRadioChannels
-	98,  // 711: SpaceX.API.Device.WifiGetChannelsResponse.channels_5ghz_high:type_name -> SpaceX.API.Device.WifiRadioChannels
-	105, // 712: SpaceX.API.Device.WifiGetHistoryResponse.DnsResolverDropRateEntry.value:type_name -> SpaceX.API.Device.WifiGetHistoryResponse.DnsResolverHistory
-	3,   // 713: SpaceX.API.Device.WifiClient.Link.band:type_name -> SpaceX.API.Device.WifiClient.Interface
-	107, // 714: SpaceX.API.Device.WifiClient.Link.rx_stats:type_name -> SpaceX.API.Device.WifiClient.RxStats
-	108, // 715: SpaceX.API.Device.WifiClient.Link.tx_stats:type_name -> SpaceX.API.Device.WifiClient.TxStats
-	95,  // 716: SpaceX.API.Device.WifiChannelLists.DfsNopInfoEntry.value:type_name -> SpaceX.API.Device.WifiDfsNopInfo
-	96,  // 717: SpaceX.API.Device.WifiChannelLists.DfsCacInfoEntry.value:type_name -> SpaceX.API.Device.WifiDfsCacInfo
-	12,  // 718: SpaceX.API.Device.Mesh.MeshStream:input_type -> SpaceX.API.Device.ToController
-	20,  // 719: SpaceX.API.Device.Mesh.MeshStream:output_type -> SpaceX.API.Device.FromController
-	719, // [719:720] is the sub-list for method output_type
-	718, // [718:719] is the sub-list for method input_type
-	718, // [718:718] is the sub-list for extension type_name
-	718, // [718:718] is the sub-list for extension extendee
-	0,   // [0:718] is the sub-list for field type_name
+	146, // 512: SpaceX.API.Device.StarlinkRouterClients.steer_success_rate:type_name -> google.protobuf.FloatValue
+	146, // 513: SpaceX.API.Device.StarlinkRouterClients.steer_fail_and_dissoc_rate:type_name -> google.protobuf.FloatValue
+	146, // 514: SpaceX.API.Device.StarlinkRouterClients.steer_fail_no_dissoc_rate:type_name -> google.protobuf.FloatValue
+	145, // 515: SpaceX.API.Device.StarlinkRouterClients.blocked:type_name -> google.protobuf.BoolValue
+	144, // 516: SpaceX.API.Device.StarlinkRouterClients.throughput_limited_last_fired:type_name -> SpaceX.API.Telemetron.Public.Common.TimestampInfo
+	145, // 517: SpaceX.API.Device.StarlinkRouterClients.has_dhcp_v4_lease:type_name -> google.protobuf.BoolValue
+	142, // 518: SpaceX.API.Device.StarlinkRouterClients.ipv4_address:type_name -> google.protobuf.StringValue
+	145, // 519: SpaceX.API.Device.StarlinkRouterClients.has_hostname:type_name -> google.protobuf.BoolValue
+	145, // 520: SpaceX.API.Device.StarlinkRouterClients.dhcp_v4_lease_is_active:type_name -> google.protobuf.BoolValue
+	145, // 521: SpaceX.API.Device.StarlinkRouterClients.dhcp_v4_lease_was_renewed:type_name -> google.protobuf.BoolValue
+	146, // 522: SpaceX.API.Device.StarlinkRouterClients.seconds_until_dhcp_v4_lease_expires:type_name -> google.protobuf.FloatValue
+	143, // 523: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_10s:type_name -> google.protobuf.UInt32Value
+	143, // 524: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_30s:type_name -> google.protobuf.UInt32Value
+	143, // 525: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_60s:type_name -> google.protobuf.UInt32Value
+	143, // 526: SpaceX.API.Device.StarlinkRouterClients.dissociations_under_120s:type_name -> google.protobuf.UInt32Value
+	146, // 527: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_tcp_ipv4:type_name -> google.protobuf.FloatValue
+	146, // 528: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_tcp_ipv6:type_name -> google.protobuf.FloatValue
+	146, // 529: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_udp_ipv4:type_name -> google.protobuf.FloatValue
+	146, // 530: SpaceX.API.Device.StarlinkRouterClients.seconds_to_conn_udp_ipv6:type_name -> google.protobuf.FloatValue
+	143, // 531: SpaceX.API.Device.StarlinkRouterClients.flows_tcp_ipv4:type_name -> google.protobuf.UInt32Value
+	143, // 532: SpaceX.API.Device.StarlinkRouterClients.flows_tcp_ipv6:type_name -> google.protobuf.UInt32Value
+	143, // 533: SpaceX.API.Device.StarlinkRouterClients.flows_udp_ipv4:type_name -> google.protobuf.UInt32Value
+	143, // 534: SpaceX.API.Device.StarlinkRouterClients.flows_udp_ipv6:type_name -> google.protobuf.UInt32Value
+	144, // 535: SpaceX.API.Device.StarlinkRouterClientTesterRun.timestamp:type_name -> SpaceX.API.Telemetron.Public.Common.TimestampInfo
+	142, // 536: SpaceX.API.Device.StarlinkRouterClientTesterRun.client_iface_name:type_name -> google.protobuf.StringValue
+	142, // 537: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_ssid:type_name -> google.protobuf.StringValue
+	145, // 538: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_has_password:type_name -> google.protobuf.BoolValue
+	142, // 539: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_auth:type_name -> google.protobuf.StringValue
+	142, // 540: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_encryption:type_name -> google.protobuf.StringValue
+	142, // 541: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_bssid:type_name -> google.protobuf.StringValue
+	142, // 542: SpaceX.API.Device.StarlinkRouterClientTesterRun.target_irtt_server:type_name -> google.protobuf.StringValue
+	143, // 543: SpaceX.API.Device.StarlinkRouterClientTesterRun.iteration:type_name -> google.protobuf.UInt32Value
+	142, // 544: SpaceX.API.Device.StarlinkRouterClientTesterRun.error_code:type_name -> google.protobuf.StringValue
+	146, // 545: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_associate:type_name -> google.protobuf.FloatValue
+	146, // 546: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_lease:type_name -> google.protobuf.FloatValue
+	146, // 547: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_resolve_router:type_name -> google.protobuf.FloatValue
+	146, // 548: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_resolve_internet:type_name -> google.protobuf.FloatValue
+	146, // 549: SpaceX.API.Device.StarlinkRouterClientTesterRun.seconds_to_ping_dish:type_name -> google.protobuf.FloatValue
+	146, // 550: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_test_duration_s:type_name -> google.protobuf.FloatValue
+	146, // 551: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_min_ms:type_name -> google.protobuf.FloatValue
+	146, // 552: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_mean_ms:type_name -> google.protobuf.FloatValue
+	146, // 553: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_median_ms:type_name -> google.protobuf.FloatValue
+	146, // 554: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_max_ms:type_name -> google.protobuf.FloatValue
+	146, // 555: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_rtt_latency_std_dev_ms:type_name -> google.protobuf.FloatValue
+	143, // 556: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_pkts_sent:type_name -> google.protobuf.UInt32Value
+	143, // 557: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_pkts_recv:type_name -> google.protobuf.UInt32Value
+	146, // 558: SpaceX.API.Device.StarlinkRouterClientTesterRun.v4_irtt_loss_percent:type_name -> google.protobuf.FloatValue
+	150, // 559: SpaceX.API.Device.WifiSetClientGivenNameRequest.client_name:type_name -> SpaceX.API.Device.ClientName
+	151, // 560: SpaceX.API.Device.WifiSetClientGivenNameRequest.client_config:type_name -> SpaceX.API.Device.ClientConfig
+	23,  // 561: SpaceX.API.Device.WifiSelfTestResponse.self_test:type_name -> SpaceX.API.Device.WifiSelfTest
+	142, // 562: SpaceX.API.Device.starlink_router_hourly_metrics_v2.id:type_name -> google.protobuf.StringValue
+	142, // 563: SpaceX.API.Device.starlink_router_hourly_metrics_v2.timestamp_date:type_name -> google.protobuf.StringValue
+	143, // 564: SpaceX.API.Device.starlink_router_hourly_metrics_v2.timestamp_hour:type_name -> google.protobuf.UInt32Value
+	143, // 565: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_hw_gen:type_name -> google.protobuf.UInt32Value
+	142, // 566: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_sw:type_name -> google.protobuf.StringValue
+	142, // 567: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_country:type_name -> google.protobuf.StringValue
+	145, // 568: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_is_dev:type_name -> google.protobuf.BoolValue
+	143, // 569: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_alloc_fds:type_name -> google.protobuf.UInt32Value
+	146, // 570: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_cpu_usage:type_name -> google.protobuf.FloatValue
+	146, // 571: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_mem_free_kb:type_name -> google.protobuf.FloatValue
+	147, // 572: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_bootcount:type_name -> google.protobuf.Int32Value
+	145, // 573: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_partitions_equal:type_name -> google.protobuf.BoolValue
+	143, // 574: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_uptime_seconds:type_name -> google.protobuf.UInt32Value
+	147, // 575: SpaceX.API.Device.starlink_router_hourly_metrics_v2.sys_anti_rollback_version:type_name -> google.protobuf.Int32Value
+	143, // 576: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_channel:type_name -> google.protobuf.UInt32Value
+	146, // 577: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_antenna1_rssi:type_name -> google.protobuf.FloatValue
+	146, // 578: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_antenna2_rssi:type_name -> google.protobuf.FloatValue
+	146, // 579: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_antenna3_rssi:type_name -> google.protobuf.FloatValue
+	143, // 580: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_iface_count:type_name -> google.protobuf.UInt32Value
+	146, // 581: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_chan_busy_fraction:type_name -> google.protobuf.FloatValue
+	146, // 582: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_edcca_fraction:type_name -> google.protobuf.FloatValue
+	146, // 583: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_overlapping_bss_fraction:type_name -> google.protobuf.FloatValue
+	143, // 584: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 585: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 586: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_errors:type_name -> google.protobuf.UInt32Value
+	143, // 587: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_frame_errors:type_name -> google.protobuf.UInt32Value
+	146, // 588: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_packet_error_rate:type_name -> google.protobuf.FloatValue
+	146, // 589: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_rx_airtime_fraction:type_name -> google.protobuf.FloatValue
+	143, // 590: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 591: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 592: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_errors:type_name -> google.protobuf.UInt32Value
+	146, // 593: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_packet_error_rate:type_name -> google.protobuf.FloatValue
+	146, // 594: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_tx_airtime_fraction:type_name -> google.protobuf.FloatValue
+	143, // 595: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_channel:type_name -> google.protobuf.UInt32Value
+	146, // 596: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_antenna1_rssi:type_name -> google.protobuf.FloatValue
+	146, // 597: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_antenna2_rssi:type_name -> google.protobuf.FloatValue
+	146, // 598: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_antenna3_rssi:type_name -> google.protobuf.FloatValue
+	143, // 599: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_iface_count:type_name -> google.protobuf.UInt32Value
+	146, // 600: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_chan_busy_fraction:type_name -> google.protobuf.FloatValue
+	146, // 601: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_edcca_fraction:type_name -> google.protobuf.FloatValue
+	146, // 602: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_overlapping_bss_fraction:type_name -> google.protobuf.FloatValue
+	143, // 603: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 604: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 605: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_errors:type_name -> google.protobuf.UInt32Value
+	143, // 606: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_frame_errors:type_name -> google.protobuf.UInt32Value
+	146, // 607: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_packet_error_rate:type_name -> google.protobuf.FloatValue
+	146, // 608: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_rx_airtime_fraction:type_name -> google.protobuf.FloatValue
+	143, // 609: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 610: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 611: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_errors:type_name -> google.protobuf.UInt32Value
+	146, // 612: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_packet_error_rate:type_name -> google.protobuf.FloatValue
+	146, // 613: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_tx_airtime_fraction:type_name -> google.protobuf.FloatValue
+	146, // 614: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_thermal_temp:type_name -> google.protobuf.FloatValue
+	146, // 615: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_thermal_temp:type_name -> google.protobuf.FloatValue
+	146, // 616: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_thermal_duty_cycle:type_name -> google.protobuf.FloatValue
+	146, // 617: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_thermal_duty_cycle:type_name -> google.protobuf.FloatValue
+	143, // 618: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_2ghz_thermal_throttled_seconds:type_name -> google.protobuf.UInt32Value
+	143, // 619: SpaceX.API.Device.starlink_router_hourly_metrics_v2.radios_5ghz_thermal_throttled_seconds:type_name -> google.protobuf.UInt32Value
+	143, // 620: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 621: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 622: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_errors:type_name -> google.protobuf.UInt32Value
+	143, // 623: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_rx_frame_errors:type_name -> google.protobuf.UInt32Value
+	143, // 624: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_tx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 625: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_tx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 626: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_lan_eth_tx_errors:type_name -> google.protobuf.UInt32Value
+	143, // 627: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 628: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 629: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_errors:type_name -> google.protobuf.UInt32Value
+	143, // 630: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_rx_frame_errors:type_name -> google.protobuf.UInt32Value
+	143, // 631: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_tx_bytes:type_name -> google.protobuf.UInt32Value
+	143, // 632: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_tx_packets:type_name -> google.protobuf.UInt32Value
+	143, // 633: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ifaces_wan_eth_tx_errors:type_name -> google.protobuf.UInt32Value
+	143, // 634: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients:type_name -> google.protobuf.UInt32Value
+	143, // 635: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_2ghz:type_name -> google.protobuf.UInt32Value
+	143, // 636: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_5ghz:type_name -> google.protobuf.UInt32Value
+	143, // 637: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_eth:type_name -> google.protobuf.UInt32Value
+	143, // 638: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater:type_name -> google.protobuf.UInt32Value
+	143, // 639: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater_2ghz:type_name -> google.protobuf.UInt32Value
+	143, // 640: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater_5ghz:type_name -> google.protobuf.UInt32Value
+	143, // 641: SpaceX.API.Device.starlink_router_hourly_metrics_v2.clients_repeater_eth:type_name -> google.protobuf.UInt32Value
+	143, // 642: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_hops:type_name -> google.protobuf.UInt32Value
+	146, // 643: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_one_hop_rssi_avg_2ghz:type_name -> google.protobuf.FloatValue
+	146, // 644: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_one_hop_rssi_avg_5ghz:type_name -> google.protobuf.FloatValue
+	146, // 645: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_two_hop_rssi_avg_2ghz:type_name -> google.protobuf.FloatValue
+	146, // 646: SpaceX.API.Device.starlink_router_hourly_metrics_v2.mesh_two_hop_rssi_avg_5ghz:type_name -> google.protobuf.FloatValue
+	146, // 647: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_1s_outage:type_name -> google.protobuf.FloatValue
+	146, // 648: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_2s_outage:type_name -> google.protobuf.FloatValue
+	146, // 649: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_5s_outage:type_name -> google.protobuf.FloatValue
+	146, // 650: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_60s_outage:type_name -> google.protobuf.FloatValue
+	146, // 651: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_seconds_since_last_300s_outage:type_name -> google.protobuf.FloatValue
+	146, // 652: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_drop_rate:type_name -> google.protobuf.FloatValue
+	146, // 653: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_drop_rate_last_1h:type_name -> google.protobuf.FloatValue
+	146, // 654: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_latency:type_name -> google.protobuf.FloatValue
+	146, // 655: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_1s_outage:type_name -> google.protobuf.FloatValue
+	146, // 656: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_2s_outage:type_name -> google.protobuf.FloatValue
+	146, // 657: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_5s_outage:type_name -> google.protobuf.FloatValue
+	146, // 658: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_60s_outage:type_name -> google.protobuf.FloatValue
+	146, // 659: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_seconds_since_last_300s_outage:type_name -> google.protobuf.FloatValue
+	146, // 660: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_drop_rate:type_name -> google.protobuf.FloatValue
+	146, // 661: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_drop_rate_last_1h:type_name -> google.protobuf.FloatValue
+	146, // 662: SpaceX.API.Device.starlink_router_hourly_metrics_v2.ping_dish_latency:type_name -> google.protobuf.FloatValue
+	146, // 663: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_router_download_mbps:type_name -> google.protobuf.FloatValue
+	146, // 664: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_router_upload_mbps:type_name -> google.protobuf.FloatValue
+	146, // 665: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_router_rssi:type_name -> google.protobuf.FloatValue
+	146, // 666: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_wifi_download_mbps:type_name -> google.protobuf.FloatValue
+	146, // 667: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_wifi_upload_mbps:type_name -> google.protobuf.FloatValue
+	146, // 668: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_download_mbps:type_name -> google.protobuf.FloatValue
+	146, // 669: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_upload_mbps:type_name -> google.protobuf.FloatValue
+	146, // 670: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_rssi:type_name -> google.protobuf.FloatValue
+	143, // 671: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_iface:type_name -> google.protobuf.UInt32Value
+	142, // 672: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_oui:type_name -> google.protobuf.StringValue
+	143, // 673: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_tx_rate:type_name -> google.protobuf.UInt32Value
+	143, // 674: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_rx_rate:type_name -> google.protobuf.UInt32Value
+	143, // 675: SpaceX.API.Device.starlink_router_hourly_metrics_v2.client_speedtest_client_platform_type:type_name -> google.protobuf.UInt32Value
+	146, // 676: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_download_mbps_avg:type_name -> google.protobuf.FloatValue
+	146, // 677: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_download_mbps_max:type_name -> google.protobuf.FloatValue
+	146, // 678: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_upload_mbps_avg:type_name -> google.protobuf.FloatValue
+	146, // 679: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_8_upload_mbps_max:type_name -> google.protobuf.FloatValue
+	146, // 680: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_download_mbps_avg:type_name -> google.protobuf.FloatValue
+	146, // 681: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_download_mbps_max:type_name -> google.protobuf.FloatValue
+	146, // 682: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_upload_mbps_avg:type_name -> google.protobuf.FloatValue
+	146, // 683: SpaceX.API.Device.starlink_router_hourly_metrics_v2.speedtest_tcp_64_upload_mbps_max:type_name -> google.protobuf.FloatValue
+	143, // 684: SpaceX.API.Device.starlink_router_hourly_metrics_v2.dish_cell_id:type_name -> google.protobuf.UInt32Value
+	145, // 685: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_setup_complete:type_name -> google.protobuf.BoolValue
+	145, // 686: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_bands_split:type_name -> google.protobuf.BoolValue
+	145, // 687: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_is_repeater:type_name -> google.protobuf.BoolValue
+	145, // 688: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_open_network:type_name -> google.protobuf.BoolValue
+	145, // 689: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_is_aviation:type_name -> google.protobuf.BoolValue
+	145, // 690: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_secure_dns:type_name -> google.protobuf.BoolValue
+	145, // 691: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_legacy:type_name -> google.protobuf.BoolValue
+	145, // 692: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_ap_mode:type_name -> google.protobuf.BoolValue
+	145, // 693: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_dfs_enabled:type_name -> google.protobuf.BoolValue
+	145, // 694: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_network_name_is_default:type_name -> google.protobuf.BoolValue
+	145, // 695: SpaceX.API.Device.starlink_router_hourly_metrics_v2.config_remote_ssh_enabled:type_name -> google.protobuf.BoolValue
+	76,  // 696: SpaceX.API.Device.WifiFactoryTestCommandRequest.iwpriv_command:type_name -> SpaceX.API.Device.IwprivCommand
+	77,  // 697: SpaceX.API.Device.WifiFactoryTestCommandRequest.ip_link_set_command:type_name -> SpaceX.API.Device.IpLinkSetCommand
+	78,  // 698: SpaceX.API.Device.WifiFactoryTestCommandRequest.ip_addr_set_command:type_name -> SpaceX.API.Device.IpAddrSetCommand
+	9,   // 699: SpaceX.API.Device.IwprivCommand.ioctl:type_name -> SpaceX.API.Device.IwprivCommand.Ioctl
+	123, // 700: SpaceX.API.Device.WifiBackhaulStatsResponse.iface:type_name -> SpaceX.API.Device.IfaceType
+	17,  // 701: SpaceX.API.Device.WifiBackhaulStatsResponse.siteSurveyScan:type_name -> SpaceX.API.Device.WifiSiteSurveyResult
+	134, // 702: SpaceX.API.Device.WifiUpdateResponse.stats:type_name -> SpaceX.API.Device.WifiSoftwareUpdateStats
+	0,   // 703: SpaceX.API.Device.WifiStartTracerouteRequest.ip_family:type_name -> SpaceX.API.Device.WifiTracerouteIpFamily
+	94,  // 704: SpaceX.API.Device.WifiGetTracerouteStatusResponse.status:type_name -> SpaceX.API.Device.WifiTracerouteStatus
+	1,   // 705: SpaceX.API.Device.WifiTracerouteStatus.state:type_name -> SpaceX.API.Device.WifiTracerouteState
+	93,  // 706: SpaceX.API.Device.WifiTracerouteStatus.hops:type_name -> SpaceX.API.Device.WifiTracerouteHop
+	0,   // 707: SpaceX.API.Device.WifiTracerouteStatus.resolved_ip_family:type_name -> SpaceX.API.Device.WifiTracerouteIpFamily
+	116, // 708: SpaceX.API.Device.WifiChannelLists.dfs_nop_info:type_name -> SpaceX.API.Device.WifiChannelLists.DfsNopInfoEntry
+	143, // 709: SpaceX.API.Device.WifiChannelLists.acs_selected:type_name -> google.protobuf.UInt32Value
+	117, // 710: SpaceX.API.Device.WifiChannelLists.dfs_cac_info:type_name -> SpaceX.API.Device.WifiChannelLists.DfsCacInfoEntry
+	97,  // 711: SpaceX.API.Device.WifiRadioChannels.channels:type_name -> SpaceX.API.Device.WifiChannelLists
+	98,  // 712: SpaceX.API.Device.WifiGetChannelsResponse.channels_2ghz:type_name -> SpaceX.API.Device.WifiRadioChannels
+	98,  // 713: SpaceX.API.Device.WifiGetChannelsResponse.channels_5ghz:type_name -> SpaceX.API.Device.WifiRadioChannels
+	98,  // 714: SpaceX.API.Device.WifiGetChannelsResponse.channels_5ghz_high:type_name -> SpaceX.API.Device.WifiRadioChannels
+	105, // 715: SpaceX.API.Device.WifiGetHistoryResponse.DnsResolverDropRateEntry.value:type_name -> SpaceX.API.Device.WifiGetHistoryResponse.DnsResolverHistory
+	3,   // 716: SpaceX.API.Device.WifiClient.Link.band:type_name -> SpaceX.API.Device.WifiClient.Interface
+	107, // 717: SpaceX.API.Device.WifiClient.Link.rx_stats:type_name -> SpaceX.API.Device.WifiClient.RxStats
+	108, // 718: SpaceX.API.Device.WifiClient.Link.tx_stats:type_name -> SpaceX.API.Device.WifiClient.TxStats
+	95,  // 719: SpaceX.API.Device.WifiChannelLists.DfsNopInfoEntry.value:type_name -> SpaceX.API.Device.WifiDfsNopInfo
+	96,  // 720: SpaceX.API.Device.WifiChannelLists.DfsCacInfoEntry.value:type_name -> SpaceX.API.Device.WifiDfsCacInfo
+	12,  // 721: SpaceX.API.Device.Mesh.MeshStream:input_type -> SpaceX.API.Device.ToController
+	20,  // 722: SpaceX.API.Device.Mesh.MeshStream:output_type -> SpaceX.API.Device.FromController
+	722, // [722:723] is the sub-list for method output_type
+	721, // [721:722] is the sub-list for method input_type
+	721, // [721:721] is the sub-list for extension type_name
+	721, // [721:721] is the sub-list for extension extendee
+	0,   // [0:721] is the sub-list for field type_name
 }
 
 func init() { file_spacex_api_device_wifi_proto_init() }

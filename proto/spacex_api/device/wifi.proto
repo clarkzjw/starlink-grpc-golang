@@ -251,8 +251,14 @@ message WifiNewClientConnectedEvent {
 }
 
 message WifiClient {
+  reserved "steer_req_success_last_1h";
+  reserved "steer_req_fail_last_1h";
+  reserved "steer_req_fail_and_dissoc_last_1h";
   reserved "authorized";
   reserved "sandbox_client_id";
+  reserved 27;
+  reserved 28;
+  reserved 29;
   reserved 50;
   reserved 51;
   message RxStats {
@@ -422,9 +428,6 @@ message WifiClient {
   uint32 btm_requests = 20;
   uint32 btm_requests_success = 21;
   uint32 steer_state = 30;
-  uint32 steer_req_success_last_1h = 27;
-  uint32 steer_req_fail_last_1h = 28;
-  uint32 steer_req_fail_and_dissoc_last_1h = 29;
   bool dot11v_support = 23;
   uint32 hops_from_controller = 32;
   float est_tx_rate_mbps_from_controller = 33;
@@ -1112,6 +1115,9 @@ message StarlinkRouterClients {
   .google.protobuf.FloatValue ping_drop_rate_last_1h = 115;
   .google.protobuf.FloatValue ping_latency_last_1h = 116;
   .google.protobuf.StringValue steer_state = 117;
+  .google.protobuf.FloatValue steer_success_rate = 216;
+  .google.protobuf.FloatValue steer_fail_and_dissoc_rate = 217;
+  .google.protobuf.FloatValue steer_fail_no_dissoc_rate = 218;
   .google.protobuf.BoolValue blocked = 126;
   .SpaceX.API.Telemetron.Public.Common.TimestampInfo throughput_limited_last_fired = 150;
   .google.protobuf.BoolValue has_dhcp_v4_lease = 130;

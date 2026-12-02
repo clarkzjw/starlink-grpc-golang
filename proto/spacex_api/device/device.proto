@@ -47,7 +47,9 @@ message HealthCheck {
 
 message Request {
   reserved "start_dish_self_test";
+  reserved "restart_control";
   reserved 1018;
+  reserved 1020;
   reserved 1025;
   reserved 1026;
   reserved 2012;
@@ -79,7 +81,6 @@ message Request {
     .SpaceX.API.Device.UpdateRequest update = 1014;
     .SpaceX.API.Device.GetLocationRequest get_location = 1017;
     .SpaceX.API.Device.GetHeapDumpRequest get_heap_dump = 1019;
-    .SpaceX.API.Device.RestartControlRequest restart_control = 1020;
     .SpaceX.API.Device.FuseRequest fuse = 1021;
     .SpaceX.API.Device.GetPersistentStatsRequest get_persistent_stats = 1022;
     .SpaceX.API.Device.GetConnectionsRequest get_connections = 1023;
@@ -119,6 +120,7 @@ message Request {
     .SpaceX.API.Device.ZtlmQueryRequest ztlm_query = 2027;
     .SpaceX.API.Device.DishStartTestModeServerRequest dish_start_test_mode_server = 2028;
     .SpaceX.API.Device.UserReportedIssueRequest user_reported_issue = 2029;
+    .SpaceX.API.Device.DishSetAutoOffRequest dish_set_auto_off = 2030;
     .SpaceX.API.Device.WifiGetClientsRequest wifi_get_clients = 3002;
     .SpaceX.API.Device.WifiGetPingMetricsRequest wifi_get_ping_metrics = 3007;
     .SpaceX.API.Device.WifiSetConfigRequest wifi_set_config = 3001;
@@ -162,7 +164,9 @@ message Request {
 
 message Response {
   reserved "start_dish_self_test";
+  reserved "restart_control";
   reserved 1018;
+  reserved 1020;
   reserved 1026;
   reserved 2014;
   reserved 2012;
@@ -190,7 +194,6 @@ message Response {
     .SpaceX.API.Device.UpdateResponse update = 1014;
     .SpaceX.API.Device.GetLocationResponse get_location = 1017;
     .SpaceX.API.Device.GetHeapDumpResponse get_heap_dump = 1019;
-    .SpaceX.API.Device.RestartControlResponse restart_control = 1020;
     .SpaceX.API.Device.FuseResponse fuse = 1021;
     .SpaceX.API.Device.GetConnectionsResponse get_connections = 1023;
     .SpaceX.API.Device.StartSpeedtestResponse start_speedtest = 1027;
@@ -227,6 +230,7 @@ message Response {
     .SpaceX.API.Device.ZtlmQueryResponse ztlm_query = 2027;
     .SpaceX.API.Device.DishStartTestModeServerResponse dish_start_test_mode_server = 2028;
     .SpaceX.API.Device.UserReportedIssueResponse user_reported_issue = 2029;
+    .SpaceX.API.Device.DishSetAutoOffResponse dish_set_auto_off = 2030;
     .SpaceX.API.Device.WifiAuthenticateResponse wifi_authenticate = 3005;
     .SpaceX.API.Device.WifiGetClientsResponse wifi_get_clients = 3002;
     .SpaceX.API.Device.WifiGetHistoryResponse wifi_get_history = 3006;
@@ -495,12 +499,6 @@ message UpdateRequest {
 }
 
 message UpdateResponse {
-}
-
-message RestartControlRequest {
-}
-
-message RestartControlResponse {
 }
 
 message GetNetworkInterfacesRequest {

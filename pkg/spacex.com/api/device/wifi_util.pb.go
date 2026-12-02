@@ -628,12 +628,15 @@ func (CalibrationPartitionsState) EnumDescriptor() ([]byte, []int) {
 type NeighborReportBasicServiceSet struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Bssid            string                 `protobuf:"bytes,1,opt,name=bssid,proto3" json:"bssid,omitempty"`
-	Ssid             string                 `protobuf:"bytes,2,opt,name=ssid,proto3" json:"ssid,omitempty"`
-	IfaceName        string                 `protobuf:"bytes,3,opt,name=iface_name,json=ifaceName,proto3" json:"iface_name,omitempty"`
 	BssidInformation uint32                 `protobuf:"varint,5,opt,name=bssid_information,json=bssidInformation,proto3" json:"bssid_information,omitempty"`
 	RegulatoryClass  uint32                 `protobuf:"varint,6,opt,name=regulatory_class,json=regulatoryClass,proto3" json:"regulatory_class,omitempty"`
 	ChannelNumber    uint32                 `protobuf:"varint,7,opt,name=channel_number,json=channelNumber,proto3" json:"channel_number,omitempty"`
 	PhyType          uint32                 `protobuf:"varint,8,opt,name=phy_type,json=phyType,proto3" json:"phy_type,omitempty"`
+	Ssid             string                 `protobuf:"bytes,2,opt,name=ssid,proto3" json:"ssid,omitempty"`
+	IfaceName        string                 `protobuf:"bytes,3,opt,name=iface_name,json=ifaceName,proto3" json:"iface_name,omitempty"`
+	MacLan           string                 `protobuf:"bytes,9,opt,name=mac_lan,json=macLan,proto3" json:"mac_lan,omitempty"`
+	IfaceType        IfaceType              `protobuf:"varint,10,opt,name=iface_type,json=ifaceType,proto3,enum=SpaceX.API.Device.IfaceType" json:"iface_type,omitempty"`
+	Domain           string                 `protobuf:"bytes,11,opt,name=domain,proto3" json:"domain,omitempty"`
 	// Deprecated: Marked as deprecated in spacex_api/device/wifi_util.proto.
 	SelfNeighborReportElement string `protobuf:"bytes,4,opt,name=self_neighbor_report_element,json=selfNeighborReportElement,proto3" json:"self_neighbor_report_element,omitempty"`
 	unknownFields             protoimpl.UnknownFields
@@ -677,20 +680,6 @@ func (x *NeighborReportBasicServiceSet) GetBssid() string {
 	return ""
 }
 
-func (x *NeighborReportBasicServiceSet) GetSsid() string {
-	if x != nil {
-		return x.Ssid
-	}
-	return ""
-}
-
-func (x *NeighborReportBasicServiceSet) GetIfaceName() string {
-	if x != nil {
-		return x.IfaceName
-	}
-	return ""
-}
-
 func (x *NeighborReportBasicServiceSet) GetBssidInformation() uint32 {
 	if x != nil {
 		return x.BssidInformation
@@ -717,6 +706,41 @@ func (x *NeighborReportBasicServiceSet) GetPhyType() uint32 {
 		return x.PhyType
 	}
 	return 0
+}
+
+func (x *NeighborReportBasicServiceSet) GetSsid() string {
+	if x != nil {
+		return x.Ssid
+	}
+	return ""
+}
+
+func (x *NeighborReportBasicServiceSet) GetIfaceName() string {
+	if x != nil {
+		return x.IfaceName
+	}
+	return ""
+}
+
+func (x *NeighborReportBasicServiceSet) GetMacLan() string {
+	if x != nil {
+		return x.MacLan
+	}
+	return ""
+}
+
+func (x *NeighborReportBasicServiceSet) GetIfaceType() IfaceType {
+	if x != nil {
+		return x.IfaceType
+	}
+	return IfaceType_IFACE_TYPE_UNKNOWN
+}
+
+func (x *NeighborReportBasicServiceSet) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
 }
 
 // Deprecated: Marked as deprecated in spacex_api/device/wifi_util.proto.
@@ -1347,16 +1371,21 @@ var File_spacex_api_device_wifi_util_proto protoreflect.FileDescriptor
 
 const file_spacex_api_device_wifi_util_proto_rawDesc = "" +
 	"\n" +
-	"!spacex_api/device/wifi_util.proto\x12\x11SpaceX.API.Device\"\xc7\x02\n" +
+	"!spacex_api/device/wifi_util.proto\x12\x11SpaceX.API.Device\"\xb5\x03\n" +
 	"\x1dNeighborReportBasicServiceSet\x12\x14\n" +
-	"\x05bssid\x18\x01 \x01(\tR\x05bssid\x12\x12\n" +
-	"\x04ssid\x18\x02 \x01(\tR\x04ssid\x12\x1d\n" +
-	"\n" +
-	"iface_name\x18\x03 \x01(\tR\tifaceName\x12+\n" +
+	"\x05bssid\x18\x01 \x01(\tR\x05bssid\x12+\n" +
 	"\x11bssid_information\x18\x05 \x01(\rR\x10bssidInformation\x12)\n" +
 	"\x10regulatory_class\x18\x06 \x01(\rR\x0fregulatoryClass\x12%\n" +
 	"\x0echannel_number\x18\a \x01(\rR\rchannelNumber\x12\x19\n" +
-	"\bphy_type\x18\b \x01(\rR\aphyType\x12C\n" +
+	"\bphy_type\x18\b \x01(\rR\aphyType\x12\x12\n" +
+	"\x04ssid\x18\x02 \x01(\tR\x04ssid\x12\x1d\n" +
+	"\n" +
+	"iface_name\x18\x03 \x01(\tR\tifaceName\x12\x17\n" +
+	"\amac_lan\x18\t \x01(\tR\x06macLan\x12;\n" +
+	"\n" +
+	"iface_type\x18\n" +
+	" \x01(\x0e2\x1c.SpaceX.API.Device.IfaceTypeR\tifaceType\x12\x16\n" +
+	"\x06domain\x18\v \x01(\tR\x06domain\x12C\n" +
 	"\x1cself_neighbor_report_element\x18\x04 \x01(\tB\x02\x18\x01R\x19selfNeighborReportElement\"\x8a\x02\n" +
 	"\x17InflatedBasicServiceSet\x12\x14\n" +
 	"\x05bssid\x18\x01 \x01(\tR\x05bssid\x12\x12\n" +
@@ -1540,18 +1569,19 @@ var file_spacex_api_device_wifi_util_proto_goTypes = []any{
 	nil,                                   // 19: SpaceX.API.Device.RadiusStatsMap.RadiusStatsEntry
 }
 var file_spacex_api_device_wifi_util_proto_depIdxs = []int32{
-	0,  // 0: SpaceX.API.Device.InflatedBasicServiceSet.iface_type:type_name -> SpaceX.API.Device.IfaceType
-	12, // 1: SpaceX.API.Device.DhcpServer.leases:type_name -> SpaceX.API.Device.DhcpLease
-	19, // 2: SpaceX.API.Device.RadiusStatsMap.radius_stats:type_name -> SpaceX.API.Device.RadiusStatsMap.RadiusStatsEntry
-	2,  // 3: SpaceX.API.Device.PoeStats.poe_state:type_name -> SpaceX.API.Device.PoeState
-	7,  // 4: SpaceX.API.Device.WifiSoftwareUpdateStats.state:type_name -> SpaceX.API.Device.WifiSoftwareUpdateState
-	8,  // 5: SpaceX.API.Device.WifiSetupRequirement.state:type_name -> SpaceX.API.Device.WifiSetupRequirementState
-	18, // 6: SpaceX.API.Device.RadiusStatsMap.RadiusStatsEntry.value:type_name -> SpaceX.API.Device.RadiusStatsMap.RadiusStats
-	7,  // [7:7] is the sub-list for method output_type
-	7,  // [7:7] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	0,  // 0: SpaceX.API.Device.NeighborReportBasicServiceSet.iface_type:type_name -> SpaceX.API.Device.IfaceType
+	0,  // 1: SpaceX.API.Device.InflatedBasicServiceSet.iface_type:type_name -> SpaceX.API.Device.IfaceType
+	12, // 2: SpaceX.API.Device.DhcpServer.leases:type_name -> SpaceX.API.Device.DhcpLease
+	19, // 3: SpaceX.API.Device.RadiusStatsMap.radius_stats:type_name -> SpaceX.API.Device.RadiusStatsMap.RadiusStatsEntry
+	2,  // 4: SpaceX.API.Device.PoeStats.poe_state:type_name -> SpaceX.API.Device.PoeState
+	7,  // 5: SpaceX.API.Device.WifiSoftwareUpdateStats.state:type_name -> SpaceX.API.Device.WifiSoftwareUpdateState
+	8,  // 6: SpaceX.API.Device.WifiSetupRequirement.state:type_name -> SpaceX.API.Device.WifiSetupRequirementState
+	18, // 7: SpaceX.API.Device.RadiusStatsMap.RadiusStatsEntry.value:type_name -> SpaceX.API.Device.RadiusStatsMap.RadiusStats
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_spacex_api_device_wifi_util_proto_init() }

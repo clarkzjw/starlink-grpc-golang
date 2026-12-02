@@ -12,8 +12,8 @@ import (
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	account_shard "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/device/account_shard"
-	dish_power_source "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/device/dish_power_source"
 	ut_disablement_codes "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/satellites/network/ut_disablement_codes"
+	user_power_source "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/enums/user_power_source"
 	ratelimitreason "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/ratelimitreason"
 	sync "sync"
 	unsafe "unsafe"
@@ -934,7 +934,7 @@ func (x PLCStats_ProtocolRevision) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PLCStats_ProtocolRevision.Descriptor instead.
 func (PLCStats_ProtocolRevision) EnumDescriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{54, 0}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{56, 0}
 }
 
 type PLCPortStats_PortStatus int32
@@ -986,7 +986,7 @@ func (x PLCPortStats_PortStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PLCPortStats_PortStatus.Descriptor instead.
 func (PLCPortStats_PortStatus) EnumDescriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{55, 0}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{57, 0}
 }
 
 type DishStowRequest struct {
@@ -1850,59 +1850,60 @@ func (x *RouterInfo) GetLastSeen() int64 {
 }
 
 type DishGetStatusResponse struct {
-	state                              protoimpl.MessageState                 `protogen:"open.v1"`
-	DeviceInfo                         *DeviceInfo                            `protobuf:"bytes,1,opt,name=device_info,json=deviceInfo,proto3" json:"device_info,omitempty"`
-	DeviceState                        *DeviceState                           `protobuf:"bytes,2,opt,name=device_state,json=deviceState,proto3" json:"device_state,omitempty"`
-	Alerts                             *DishAlerts                            `protobuf:"bytes,1005,opt,name=alerts,proto3" json:"alerts,omitempty"`
-	Outage                             *DishOutage                            `protobuf:"bytes,1014,opt,name=outage,proto3" json:"outage,omitempty"`
-	GpsStats                           *DishGpsStats                          `protobuf:"bytes,1015,opt,name=gps_stats,json=gpsStats,proto3" json:"gps_stats,omitempty"`
-	SecondsToFirstNonemptySlot         float32                                `protobuf:"fixed32,1002,opt,name=seconds_to_first_nonempty_slot,json=secondsToFirstNonemptySlot,proto3" json:"seconds_to_first_nonempty_slot,omitempty"`
-	PopPingDropRate                    float32                                `protobuf:"fixed32,1003,opt,name=pop_ping_drop_rate,json=popPingDropRate,proto3" json:"pop_ping_drop_rate,omitempty"`
-	DownlinkThroughputBps              float32                                `protobuf:"fixed32,1007,opt,name=downlink_throughput_bps,json=downlinkThroughputBps,proto3" json:"downlink_throughput_bps,omitempty"`
-	UplinkThroughputBps                float32                                `protobuf:"fixed32,1008,opt,name=uplink_throughput_bps,json=uplinkThroughputBps,proto3" json:"uplink_throughput_bps,omitempty"`
-	PopPingLatencyMs                   float32                                `protobuf:"fixed32,1009,opt,name=pop_ping_latency_ms,json=popPingLatencyMs,proto3" json:"pop_ping_latency_ms,omitempty"`
-	ObstructionStats                   *DishObstructionStats                  `protobuf:"bytes,1004,opt,name=obstruction_stats,json=obstructionStats,proto3" json:"obstruction_stats,omitempty"`
-	StowRequested                      bool                                   `protobuf:"varint,1010,opt,name=stow_requested,json=stowRequested,proto3" json:"stow_requested,omitempty"`
-	BoresightAzimuthDeg                float32                                `protobuf:"fixed32,1011,opt,name=boresight_azimuth_deg,json=boresightAzimuthDeg,proto3" json:"boresight_azimuth_deg,omitempty"`
-	BoresightElevationDeg              float32                                `protobuf:"fixed32,1012,opt,name=boresight_elevation_deg,json=boresightElevationDeg,proto3" json:"boresight_elevation_deg,omitempty"`
-	EthSpeedMbps                       int32                                  `protobuf:"varint,1016,opt,name=eth_speed_mbps,json=ethSpeedMbps,proto3" json:"eth_speed_mbps,omitempty"`
-	MobilityClass                      UserMobilityClass                      `protobuf:"varint,1017,opt,name=mobility_class,json=mobilityClass,proto3,enum=SpaceX.API.Device.UserMobilityClass" json:"mobility_class,omitempty"`
-	IsSnrAboveNoiseFloor               bool                                   `protobuf:"varint,1018,opt,name=is_snr_above_noise_floor,json=isSnrAboveNoiseFloor,proto3" json:"is_snr_above_noise_floor,omitempty"`
-	ReadyStates                        *DishReadyStates                       `protobuf:"bytes,1019,opt,name=ready_states,json=readyStates,proto3" json:"ready_states,omitempty"`
-	ClassOfService                     UserClassOfService                     `protobuf:"varint,1020,opt,name=class_of_service,json=classOfService,proto3,enum=SpaceX.API.Device.UserClassOfService" json:"class_of_service,omitempty"`
-	SoftwareUpdateState                SoftwareUpdateState                    `protobuf:"varint,1021,opt,name=software_update_state,json=softwareUpdateState,proto3,enum=SpaceX.API.Device.SoftwareUpdateState" json:"software_update_state,omitempty"`
-	SwupdateRebootReady                bool                                   `protobuf:"varint,1030,opt,name=swupdate_reboot_ready,json=swupdateRebootReady,proto3" json:"swupdate_reboot_ready,omitempty"`
-	RebootReason                       RebootReason                           `protobuf:"varint,1032,opt,name=reboot_reason,json=rebootReason,proto3,enum=SpaceX.API.Device.RebootReason" json:"reboot_reason,omitempty"`
-	SoftwareUpdateStats                *SoftwareUpdateStats                   `protobuf:"bytes,1026,opt,name=software_update_stats,json=softwareUpdateStats,proto3" json:"software_update_stats,omitempty"`
-	AlignmentStats                     *AlignmentStats                        `protobuf:"bytes,1027,opt,name=alignment_stats,json=alignmentStats,proto3" json:"alignment_stats,omitempty"`
-	IsSnrPersistentlyLow               bool                                   `protobuf:"varint,1022,opt,name=is_snr_persistently_low,json=isSnrPersistentlyLow,proto3" json:"is_snr_persistently_low,omitempty"`
-	HasActuators                       HasActuators                           `protobuf:"varint,1023,opt,name=has_actuators,json=hasActuators,proto3,enum=SpaceX.API.Device.HasActuators" json:"has_actuators,omitempty"`
-	DisablementCode                    ut_disablement_codes.UtDisablementCode `protobuf:"varint,1024,opt,name=disablement_code,json=disablementCode,proto3,enum=SpaceX.API.Satellites.Network.UtDisablementCode" json:"disablement_code,omitempty"`
-	DlBandwidthRestrictedReason        ratelimitreason.RateLimitReason        `protobuf:"varint,1044,opt,name=dl_bandwidth_restricted_reason,json=dlBandwidthRestrictedReason,proto3,enum=SpaceX.API.Telemetron.Public.Integrations.RateLimitReason" json:"dl_bandwidth_restricted_reason,omitempty"`
-	UlBandwidthRestrictedReason        ratelimitreason.RateLimitReason        `protobuf:"varint,1045,opt,name=ul_bandwidth_restricted_reason,json=ulBandwidthRestrictedReason,proto3,enum=SpaceX.API.Telemetron.Public.Integrations.RateLimitReason" json:"ul_bandwidth_restricted_reason,omitempty"`
-	HasSignedCals                      bool                                   `protobuf:"varint,1025,opt,name=has_signed_cals,json=hasSignedCals,proto3" json:"has_signed_cals,omitempty"`
-	Config                             *DishConfig                            `protobuf:"bytes,2000,opt,name=config,proto3" json:"config,omitempty"`
-	InitializationDurationSeconds      *InitializationDurationSeconds         `protobuf:"bytes,1028,opt,name=initialization_duration_seconds,json=initializationDurationSeconds,proto3" json:"initialization_duration_seconds,omitempty"`
-	IsCellDisabled                     bool                                   `protobuf:"varint,1029,opt,name=is_cell_disabled,json=isCellDisabled,proto3" json:"is_cell_disabled,omitempty"`
-	SecondsUntilSwupdateRebootPossible int32                                  `protobuf:"varint,1031,opt,name=seconds_until_swupdate_reboot_possible,json=secondsUntilSwupdateRebootPossible,proto3" json:"seconds_until_swupdate_reboot_possible,omitempty"`
-	HighPowerTestMode                  bool                                   `protobuf:"varint,1033,opt,name=high_power_test_mode,json=highPowerTestMode,proto3" json:"high_power_test_mode,omitempty"`
-	ConnectedRouters                   []string                               `protobuf:"bytes,1040,rep,name=connected_routers,json=connectedRouters,proto3" json:"connected_routers,omitempty"`
-	PlcStats                           *PLCStats                              `protobuf:"bytes,1041,opt,name=plc_stats,json=plcStats,proto3" json:"plc_stats,omitempty"`
-	IsMovingFastPersisted              bool                                   `protobuf:"varint,1042,opt,name=is_moving_fast_persisted,json=isMovingFastPersisted,proto3" json:"is_moving_fast_persisted,omitempty"`
-	UpsuStats                          *DishUpsuStats                         `protobuf:"bytes,1043,opt,name=upsu_stats,json=upsuStats,proto3" json:"upsu_stats,omitempty"`
-	ApsStats                           *DishApsStats                          `protobuf:"bytes,1048,opt,name=aps_stats,json=apsStats,proto3" json:"aps_stats,omitempty"`
-	Ned2DishQuaternion                 *Quaternion                            `protobuf:"bytes,1049,opt,name=ned2dish_quaternion,json=ned2dishQuaternion,proto3" json:"ned2dish_quaternion,omitempty"`
-	DownstreamRouters                  map[string]*RouterInfo                 `protobuf:"bytes,1050,rep,name=downstream_routers,json=downstreamRouters,proto3" json:"downstream_routers,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	AccountShard                       account_shard.AccountShard             `protobuf:"varint,1051,opt,name=account_shard,json=accountShard,proto3,enum=SpaceX.API.Device.AccountShard" json:"account_shard,omitempty"`
-	MacFlag                            bool                                   `protobuf:"varint,1052,opt,name=mac_flag,json=macFlag,proto3" json:"mac_flag,omitempty"`
-	NatFlag                            NatFlag                                `protobuf:"varint,1053,opt,name=nat_flag,json=natFlag,proto3,enum=SpaceX.API.Device.NatFlag" json:"nat_flag,omitempty"`
-	UserDebugModeEnabled               bool                                   `protobuf:"varint,1055,opt,name=user_debug_mode_enabled,json=userDebugModeEnabled,proto3" json:"user_debug_mode_enabled,omitempty"`
-	TreatAsMetered                     bool                                   `protobuf:"varint,1056,opt,name=treat_as_metered,json=treatAsMetered,proto3" json:"treat_as_metered,omitempty"`
-	SignalQuality                      float32                                `protobuf:"fixed32,1057,opt,name=signal_quality,json=signalQuality,proto3" json:"signal_quality,omitempty"`
-	PowerSourceStats                   *PowerSourceStats                      `protobuf:"bytes,1059,opt,name=power_source_stats,json=powerSourceStats,proto3" json:"power_source_stats,omitempty"`
-	BatteryUtPowerOffRfIdleActive      bool                                   `protobuf:"varint,1060,opt,name=battery_ut_power_off_rf_idle_active,json=batteryUtPowerOffRfIdleActive,proto3" json:"battery_ut_power_off_rf_idle_active,omitempty"`
-	unknownFields                      protoimpl.UnknownFields
-	sizeCache                          protoimpl.SizeCache
+	state                                  protoimpl.MessageState                 `protogen:"open.v1"`
+	DeviceInfo                             *DeviceInfo                            `protobuf:"bytes,1,opt,name=device_info,json=deviceInfo,proto3" json:"device_info,omitempty"`
+	DeviceState                            *DeviceState                           `protobuf:"bytes,2,opt,name=device_state,json=deviceState,proto3" json:"device_state,omitempty"`
+	Alerts                                 *DishAlerts                            `protobuf:"bytes,1005,opt,name=alerts,proto3" json:"alerts,omitempty"`
+	Outage                                 *DishOutage                            `protobuf:"bytes,1014,opt,name=outage,proto3" json:"outage,omitempty"`
+	GpsStats                               *DishGpsStats                          `protobuf:"bytes,1015,opt,name=gps_stats,json=gpsStats,proto3" json:"gps_stats,omitempty"`
+	SecondsToFirstNonemptySlot             float32                                `protobuf:"fixed32,1002,opt,name=seconds_to_first_nonempty_slot,json=secondsToFirstNonemptySlot,proto3" json:"seconds_to_first_nonempty_slot,omitempty"`
+	PopPingDropRate                        float32                                `protobuf:"fixed32,1003,opt,name=pop_ping_drop_rate,json=popPingDropRate,proto3" json:"pop_ping_drop_rate,omitempty"`
+	DownlinkThroughputBps                  float32                                `protobuf:"fixed32,1007,opt,name=downlink_throughput_bps,json=downlinkThroughputBps,proto3" json:"downlink_throughput_bps,omitempty"`
+	UplinkThroughputBps                    float32                                `protobuf:"fixed32,1008,opt,name=uplink_throughput_bps,json=uplinkThroughputBps,proto3" json:"uplink_throughput_bps,omitempty"`
+	PopPingLatencyMs                       float32                                `protobuf:"fixed32,1009,opt,name=pop_ping_latency_ms,json=popPingLatencyMs,proto3" json:"pop_ping_latency_ms,omitempty"`
+	ObstructionStats                       *DishObstructionStats                  `protobuf:"bytes,1004,opt,name=obstruction_stats,json=obstructionStats,proto3" json:"obstruction_stats,omitempty"`
+	StowRequested                          bool                                   `protobuf:"varint,1010,opt,name=stow_requested,json=stowRequested,proto3" json:"stow_requested,omitempty"`
+	BoresightAzimuthDeg                    float32                                `protobuf:"fixed32,1011,opt,name=boresight_azimuth_deg,json=boresightAzimuthDeg,proto3" json:"boresight_azimuth_deg,omitempty"`
+	BoresightElevationDeg                  float32                                `protobuf:"fixed32,1012,opt,name=boresight_elevation_deg,json=boresightElevationDeg,proto3" json:"boresight_elevation_deg,omitempty"`
+	EthSpeedMbps                           int32                                  `protobuf:"varint,1016,opt,name=eth_speed_mbps,json=ethSpeedMbps,proto3" json:"eth_speed_mbps,omitempty"`
+	MobilityClass                          UserMobilityClass                      `protobuf:"varint,1017,opt,name=mobility_class,json=mobilityClass,proto3,enum=SpaceX.API.Device.UserMobilityClass" json:"mobility_class,omitempty"`
+	IsSnrAboveNoiseFloor                   bool                                   `protobuf:"varint,1018,opt,name=is_snr_above_noise_floor,json=isSnrAboveNoiseFloor,proto3" json:"is_snr_above_noise_floor,omitempty"`
+	ReadyStates                            *DishReadyStates                       `protobuf:"bytes,1019,opt,name=ready_states,json=readyStates,proto3" json:"ready_states,omitempty"`
+	ClassOfService                         UserClassOfService                     `protobuf:"varint,1020,opt,name=class_of_service,json=classOfService,proto3,enum=SpaceX.API.Device.UserClassOfService" json:"class_of_service,omitempty"`
+	SoftwareUpdateState                    SoftwareUpdateState                    `protobuf:"varint,1021,opt,name=software_update_state,json=softwareUpdateState,proto3,enum=SpaceX.API.Device.SoftwareUpdateState" json:"software_update_state,omitempty"`
+	SwupdateRebootReady                    bool                                   `protobuf:"varint,1030,opt,name=swupdate_reboot_ready,json=swupdateRebootReady,proto3" json:"swupdate_reboot_ready,omitempty"`
+	RebootReason                           RebootReason                           `protobuf:"varint,1032,opt,name=reboot_reason,json=rebootReason,proto3,enum=SpaceX.API.Device.RebootReason" json:"reboot_reason,omitempty"`
+	SoftwareUpdateStats                    *SoftwareUpdateStats                   `protobuf:"bytes,1026,opt,name=software_update_stats,json=softwareUpdateStats,proto3" json:"software_update_stats,omitempty"`
+	AlignmentStats                         *AlignmentStats                        `protobuf:"bytes,1027,opt,name=alignment_stats,json=alignmentStats,proto3" json:"alignment_stats,omitempty"`
+	IsSnrPersistentlyLow                   bool                                   `protobuf:"varint,1022,opt,name=is_snr_persistently_low,json=isSnrPersistentlyLow,proto3" json:"is_snr_persistently_low,omitempty"`
+	HasActuators                           HasActuators                           `protobuf:"varint,1023,opt,name=has_actuators,json=hasActuators,proto3,enum=SpaceX.API.Device.HasActuators" json:"has_actuators,omitempty"`
+	DisablementCode                        ut_disablement_codes.UtDisablementCode `protobuf:"varint,1024,opt,name=disablement_code,json=disablementCode,proto3,enum=SpaceX.API.Satellites.Network.UtDisablementCode" json:"disablement_code,omitempty"`
+	DlBandwidthRestrictedReason            ratelimitreason.RateLimitReason        `protobuf:"varint,1044,opt,name=dl_bandwidth_restricted_reason,json=dlBandwidthRestrictedReason,proto3,enum=SpaceX.API.Telemetron.Public.Integrations.RateLimitReason" json:"dl_bandwidth_restricted_reason,omitempty"`
+	UlBandwidthRestrictedReason            ratelimitreason.RateLimitReason        `protobuf:"varint,1045,opt,name=ul_bandwidth_restricted_reason,json=ulBandwidthRestrictedReason,proto3,enum=SpaceX.API.Telemetron.Public.Integrations.RateLimitReason" json:"ul_bandwidth_restricted_reason,omitempty"`
+	HasSignedCals                          bool                                   `protobuf:"varint,1025,opt,name=has_signed_cals,json=hasSignedCals,proto3" json:"has_signed_cals,omitempty"`
+	Config                                 *DishConfig                            `protobuf:"bytes,2000,opt,name=config,proto3" json:"config,omitempty"`
+	InitializationDurationSeconds          *InitializationDurationSeconds         `protobuf:"bytes,1028,opt,name=initialization_duration_seconds,json=initializationDurationSeconds,proto3" json:"initialization_duration_seconds,omitempty"`
+	IsCellDisabled                         bool                                   `protobuf:"varint,1029,opt,name=is_cell_disabled,json=isCellDisabled,proto3" json:"is_cell_disabled,omitempty"`
+	SecondsUntilSwupdateRebootPossible     int32                                  `protobuf:"varint,1031,opt,name=seconds_until_swupdate_reboot_possible,json=secondsUntilSwupdateRebootPossible,proto3" json:"seconds_until_swupdate_reboot_possible,omitempty"`
+	HighPowerTestMode                      bool                                   `protobuf:"varint,1033,opt,name=high_power_test_mode,json=highPowerTestMode,proto3" json:"high_power_test_mode,omitempty"`
+	ConnectedRouters                       []string                               `protobuf:"bytes,1040,rep,name=connected_routers,json=connectedRouters,proto3" json:"connected_routers,omitempty"`
+	PlcStats                               *PLCStats                              `protobuf:"bytes,1041,opt,name=plc_stats,json=plcStats,proto3" json:"plc_stats,omitempty"`
+	IsMovingFastPersisted                  bool                                   `protobuf:"varint,1042,opt,name=is_moving_fast_persisted,json=isMovingFastPersisted,proto3" json:"is_moving_fast_persisted,omitempty"`
+	UpsuStats                              *DishUpsuStats                         `protobuf:"bytes,1043,opt,name=upsu_stats,json=upsuStats,proto3" json:"upsu_stats,omitempty"`
+	ApsStats                               *DishApsStats                          `protobuf:"bytes,1048,opt,name=aps_stats,json=apsStats,proto3" json:"aps_stats,omitempty"`
+	Ned2DishQuaternion                     *Quaternion                            `protobuf:"bytes,1049,opt,name=ned2dish_quaternion,json=ned2dishQuaternion,proto3" json:"ned2dish_quaternion,omitempty"`
+	DownstreamRouters                      map[string]*RouterInfo                 `protobuf:"bytes,1050,rep,name=downstream_routers,json=downstreamRouters,proto3" json:"downstream_routers,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	AccountShard                           account_shard.AccountShard             `protobuf:"varint,1051,opt,name=account_shard,json=accountShard,proto3,enum=SpaceX.API.Device.AccountShard" json:"account_shard,omitempty"`
+	MacFlag                                bool                                   `protobuf:"varint,1052,opt,name=mac_flag,json=macFlag,proto3" json:"mac_flag,omitempty"`
+	NatFlag                                NatFlag                                `protobuf:"varint,1053,opt,name=nat_flag,json=natFlag,proto3,enum=SpaceX.API.Device.NatFlag" json:"nat_flag,omitempty"`
+	UserDebugModeEnabled                   bool                                   `protobuf:"varint,1055,opt,name=user_debug_mode_enabled,json=userDebugModeEnabled,proto3" json:"user_debug_mode_enabled,omitempty"`
+	TreatAsMetered                         bool                                   `protobuf:"varint,1056,opt,name=treat_as_metered,json=treatAsMetered,proto3" json:"treat_as_metered,omitempty"`
+	SignalQuality                          float32                                `protobuf:"fixed32,1057,opt,name=signal_quality,json=signalQuality,proto3" json:"signal_quality,omitempty"`
+	PowerSourceStats                       *PowerSourceStats                      `protobuf:"bytes,1059,opt,name=power_source_stats,json=powerSourceStats,proto3" json:"power_source_stats,omitempty"`
+	BatteryUtPowerOffRfIdleActive          bool                                   `protobuf:"varint,1060,opt,name=battery_ut_power_off_rf_idle_active,json=batteryUtPowerOffRfIdleActive,proto3" json:"battery_ut_power_off_rf_idle_active,omitempty"`
+	BatteryUtInsufficientPowerRfIdleActive bool                                   `protobuf:"varint,1061,opt,name=battery_ut_insufficient_power_rf_idle_active,json=batteryUtInsufficientPowerRfIdleActive,proto3" json:"battery_ut_insufficient_power_rf_idle_active,omitempty"`
+	unknownFields                          protoimpl.UnknownFields
+	sizeCache                              protoimpl.SizeCache
 }
 
 func (x *DishGetStatusResponse) Reset() {
@@ -2281,6 +2282,13 @@ func (x *DishGetStatusResponse) GetPowerSourceStats() *PowerSourceStats {
 func (x *DishGetStatusResponse) GetBatteryUtPowerOffRfIdleActive() bool {
 	if x != nil {
 		return x.BatteryUtPowerOffRfIdleActive
+	}
+	return false
+}
+
+func (x *DishGetStatusResponse) GetBatteryUtInsufficientPowerRfIdleActive() bool {
+	if x != nil {
+		return x.BatteryUtInsufficientPowerRfIdleActive
 	}
 	return false
 }
@@ -2938,6 +2946,7 @@ type DishObstructionStats struct {
 	TimeObstructed                   float32                `protobuf:"fixed32,9,opt,name=time_obstructed,json=timeObstructed,proto3" json:"time_obstructed,omitempty"`
 	ValidS                           float32                `protobuf:"fixed32,4,opt,name=valid_s,json=validS,proto3" json:"valid_s,omitempty"`
 	PatchesValid                     uint32                 `protobuf:"varint,10,opt,name=patches_valid,json=patchesValid,proto3" json:"patches_valid,omitempty"`
+	MapValid                         bool                   `protobuf:"varint,11,opt,name=map_valid,json=mapValid,proto3" json:"map_valid,omitempty"`
 	AvgProlongedObstructionDurationS float32                `protobuf:"fixed32,6,opt,name=avg_prolonged_obstruction_duration_s,json=avgProlongedObstructionDurationS,proto3" json:"avg_prolonged_obstruction_duration_s,omitempty"`
 	AvgProlongedObstructionIntervalS float32                `protobuf:"fixed32,7,opt,name=avg_prolonged_obstruction_interval_s,json=avgProlongedObstructionIntervalS,proto3" json:"avg_prolonged_obstruction_interval_s,omitempty"`
 	AvgProlongedObstructionValid     bool                   `protobuf:"varint,8,opt,name=avg_prolonged_obstruction_valid,json=avgProlongedObstructionValid,proto3" json:"avg_prolonged_obstruction_valid,omitempty"`
@@ -3008,6 +3017,13 @@ func (x *DishObstructionStats) GetPatchesValid() uint32 {
 		return x.PatchesValid
 	}
 	return 0
+}
+
+func (x *DishObstructionStats) GetMapValid() bool {
+	if x != nil {
+		return x.MapValid
+	}
+	return false
 }
 
 func (x *DishObstructionStats) GetAvgProlongedObstructionDurationS() float32 {
@@ -3372,10 +3388,10 @@ func (x *DishBatteryStats) GetTemperatureC() float32 {
 }
 
 type PowerSourceStats struct {
-	state         protoimpl.MessageState          `protogen:"open.v1"`
-	PowerSources  []dish_power_source.PowerSource `protobuf:"varint,1,rep,packed,name=power_sources,json=powerSources,proto3,enum=SpaceX.API.Device.PowerSource" json:"power_sources,omitempty"`
-	BatteryStats  *DishBatteryStats               `protobuf:"bytes,2,opt,name=battery_stats,json=batteryStats,proto3" json:"battery_stats,omitempty"`
-	UsbcStats     *DishUsbcStats                  `protobuf:"bytes,3,opt,name=usbc_stats,json=usbcStats,proto3" json:"usbc_stats,omitempty"`
+	state         protoimpl.MessageState                     `protogen:"open.v1"`
+	PowerSource   user_power_source.UserPowerSource_AutoEnum `protobuf:"varint,4,opt,name=power_source,json=powerSource,proto3,enum=SpaceX.API.Telemetron.Public.Integrations.UserPowerSource_AutoEnum" json:"power_source,omitempty"`
+	BatteryStats  *DishBatteryStats                          `protobuf:"bytes,2,opt,name=battery_stats,json=batteryStats,proto3" json:"battery_stats,omitempty"`
+	UsbcStats     *DishUsbcStats                             `protobuf:"bytes,3,opt,name=usbc_stats,json=usbcStats,proto3" json:"usbc_stats,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3410,11 +3426,11 @@ func (*PowerSourceStats) Descriptor() ([]byte, []int) {
 	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{25}
 }
 
-func (x *PowerSourceStats) GetPowerSources() []dish_power_source.PowerSource {
+func (x *PowerSourceStats) GetPowerSource() user_power_source.UserPowerSource_AutoEnum {
 	if x != nil {
-		return x.PowerSources
+		return x.PowerSource
 	}
-	return nil
+	return user_power_source.UserPowerSource_AutoEnum(0)
 }
 
 func (x *PowerSourceStats) GetBatteryStats() *DishBatteryStats {
@@ -4027,6 +4043,142 @@ func (x *DishGetConfigResponse) GetDishConfig() *DishConfig {
 	return nil
 }
 
+type DishSetAutoOffRequest struct {
+	state                               protoimpl.MessageState `protogen:"open.v1"`
+	LossOfExtPowerAutoOffEnabled        bool                   `protobuf:"varint,1,opt,name=loss_of_ext_power_auto_off_enabled,json=lossOfExtPowerAutoOffEnabled,proto3" json:"loss_of_ext_power_auto_off_enabled,omitempty"`
+	LossOfExtPowerAutoOffTimeoutSeconds uint32                 `protobuf:"varint,2,opt,name=loss_of_ext_power_auto_off_timeout_seconds,json=lossOfExtPowerAutoOffTimeoutSeconds,proto3" json:"loss_of_ext_power_auto_off_timeout_seconds,omitempty"`
+	NoBurstAutoOffEnabled               bool                   `protobuf:"varint,3,opt,name=no_burst_auto_off_enabled,json=noBurstAutoOffEnabled,proto3" json:"no_burst_auto_off_enabled,omitempty"`
+	NoBurstAutoOffTimeoutSeconds        uint32                 `protobuf:"varint,4,opt,name=no_burst_auto_off_timeout_seconds,json=noBurstAutoOffTimeoutSeconds,proto3" json:"no_burst_auto_off_timeout_seconds,omitempty"`
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
+}
+
+func (x *DishSetAutoOffRequest) Reset() {
+	*x = DishSetAutoOffRequest{}
+	mi := &file_spacex_api_device_dish_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DishSetAutoOffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DishSetAutoOffRequest) ProtoMessage() {}
+
+func (x *DishSetAutoOffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spacex_api_device_dish_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DishSetAutoOffRequest.ProtoReflect.Descriptor instead.
+func (*DishSetAutoOffRequest) Descriptor() ([]byte, []int) {
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *DishSetAutoOffRequest) GetLossOfExtPowerAutoOffEnabled() bool {
+	if x != nil {
+		return x.LossOfExtPowerAutoOffEnabled
+	}
+	return false
+}
+
+func (x *DishSetAutoOffRequest) GetLossOfExtPowerAutoOffTimeoutSeconds() uint32 {
+	if x != nil {
+		return x.LossOfExtPowerAutoOffTimeoutSeconds
+	}
+	return 0
+}
+
+func (x *DishSetAutoOffRequest) GetNoBurstAutoOffEnabled() bool {
+	if x != nil {
+		return x.NoBurstAutoOffEnabled
+	}
+	return false
+}
+
+func (x *DishSetAutoOffRequest) GetNoBurstAutoOffTimeoutSeconds() uint32 {
+	if x != nil {
+		return x.NoBurstAutoOffTimeoutSeconds
+	}
+	return 0
+}
+
+type DishSetAutoOffResponse struct {
+	state                               protoimpl.MessageState `protogen:"open.v1"`
+	LossOfExtPowerAutoOffEnabled        bool                   `protobuf:"varint,1,opt,name=loss_of_ext_power_auto_off_enabled,json=lossOfExtPowerAutoOffEnabled,proto3" json:"loss_of_ext_power_auto_off_enabled,omitempty"`
+	LossOfExtPowerAutoOffTimeoutSeconds uint32                 `protobuf:"varint,2,opt,name=loss_of_ext_power_auto_off_timeout_seconds,json=lossOfExtPowerAutoOffTimeoutSeconds,proto3" json:"loss_of_ext_power_auto_off_timeout_seconds,omitempty"`
+	NoBurstAutoOffEnabled               bool                   `protobuf:"varint,3,opt,name=no_burst_auto_off_enabled,json=noBurstAutoOffEnabled,proto3" json:"no_burst_auto_off_enabled,omitempty"`
+	NoBurstAutoOffTimeoutSeconds        uint32                 `protobuf:"varint,4,opt,name=no_burst_auto_off_timeout_seconds,json=noBurstAutoOffTimeoutSeconds,proto3" json:"no_burst_auto_off_timeout_seconds,omitempty"`
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
+}
+
+func (x *DishSetAutoOffResponse) Reset() {
+	*x = DishSetAutoOffResponse{}
+	mi := &file_spacex_api_device_dish_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DishSetAutoOffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DishSetAutoOffResponse) ProtoMessage() {}
+
+func (x *DishSetAutoOffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spacex_api_device_dish_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DishSetAutoOffResponse.ProtoReflect.Descriptor instead.
+func (*DishSetAutoOffResponse) Descriptor() ([]byte, []int) {
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *DishSetAutoOffResponse) GetLossOfExtPowerAutoOffEnabled() bool {
+	if x != nil {
+		return x.LossOfExtPowerAutoOffEnabled
+	}
+	return false
+}
+
+func (x *DishSetAutoOffResponse) GetLossOfExtPowerAutoOffTimeoutSeconds() uint32 {
+	if x != nil {
+		return x.LossOfExtPowerAutoOffTimeoutSeconds
+	}
+	return 0
+}
+
+func (x *DishSetAutoOffResponse) GetNoBurstAutoOffEnabled() bool {
+	if x != nil {
+		return x.NoBurstAutoOffEnabled
+	}
+	return false
+}
+
+func (x *DishSetAutoOffResponse) GetNoBurstAutoOffTimeoutSeconds() uint32 {
+	if x != nil {
+		return x.NoBurstAutoOffTimeoutSeconds
+	}
+	return 0
+}
+
 type DishInhibitRfRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	InhibitRf     bool                   `protobuf:"varint,1,opt,name=inhibit_rf,json=inhibitRf,proto3" json:"inhibit_rf,omitempty"`
@@ -4036,7 +4188,7 @@ type DishInhibitRfRequest struct {
 
 func (x *DishInhibitRfRequest) Reset() {
 	*x = DishInhibitRfRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[37]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4048,7 +4200,7 @@ func (x *DishInhibitRfRequest) String() string {
 func (*DishInhibitRfRequest) ProtoMessage() {}
 
 func (x *DishInhibitRfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[37]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4061,7 +4213,7 @@ func (x *DishInhibitRfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishInhibitRfRequest.ProtoReflect.Descriptor instead.
 func (*DishInhibitRfRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{37}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *DishInhibitRfRequest) GetInhibitRf() bool {
@@ -4080,7 +4232,7 @@ type DishInhibitRfResponse struct {
 
 func (x *DishInhibitRfResponse) Reset() {
 	*x = DishInhibitRfResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[38]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4092,7 +4244,7 @@ func (x *DishInhibitRfResponse) String() string {
 func (*DishInhibitRfResponse) ProtoMessage() {}
 
 func (x *DishInhibitRfResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[38]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4105,7 +4257,7 @@ func (x *DishInhibitRfResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishInhibitRfResponse.ProtoReflect.Descriptor instead.
 func (*DishInhibitRfResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{38}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DishInhibitRfResponse) GetInhibitRf() bool {
@@ -4124,7 +4276,7 @@ type DishInhibitGpsRequest struct {
 
 func (x *DishInhibitGpsRequest) Reset() {
 	*x = DishInhibitGpsRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[39]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4136,7 +4288,7 @@ func (x *DishInhibitGpsRequest) String() string {
 func (*DishInhibitGpsRequest) ProtoMessage() {}
 
 func (x *DishInhibitGpsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[39]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4149,7 +4301,7 @@ func (x *DishInhibitGpsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishInhibitGpsRequest.ProtoReflect.Descriptor instead.
 func (*DishInhibitGpsRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{39}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *DishInhibitGpsRequest) GetInhibitGps() bool {
@@ -4168,7 +4320,7 @@ type DishInhibitGpsResponse struct {
 
 func (x *DishInhibitGpsResponse) Reset() {
 	*x = DishInhibitGpsResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[40]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4180,7 +4332,7 @@ func (x *DishInhibitGpsResponse) String() string {
 func (*DishInhibitGpsResponse) ProtoMessage() {}
 
 func (x *DishInhibitGpsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[40]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4193,7 +4345,7 @@ func (x *DishInhibitGpsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishInhibitGpsResponse.ProtoReflect.Descriptor instead.
 func (*DishInhibitGpsResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{40}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DishInhibitGpsResponse) GetInhibitGps() bool {
@@ -4212,7 +4364,7 @@ type DishGetDataRequest struct {
 
 func (x *DishGetDataRequest) Reset() {
 	*x = DishGetDataRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[41]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4224,7 +4376,7 @@ func (x *DishGetDataRequest) String() string {
 func (*DishGetDataRequest) ProtoMessage() {}
 
 func (x *DishGetDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[41]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4237,7 +4389,7 @@ func (x *DishGetDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishGetDataRequest.ProtoReflect.Descriptor instead.
 func (*DishGetDataRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{41}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DishGetDataRequest) GetId() uint32 {
@@ -4255,7 +4407,7 @@ type DishClearObstructionMapRequest struct {
 
 func (x *DishClearObstructionMapRequest) Reset() {
 	*x = DishClearObstructionMapRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[42]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4267,7 +4419,7 @@ func (x *DishClearObstructionMapRequest) String() string {
 func (*DishClearObstructionMapRequest) ProtoMessage() {}
 
 func (x *DishClearObstructionMapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[42]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4280,7 +4432,7 @@ func (x *DishClearObstructionMapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishClearObstructionMapRequest.ProtoReflect.Descriptor instead.
 func (*DishClearObstructionMapRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{42}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{44}
 }
 
 type DishClearObstructionMapResponse struct {
@@ -4291,7 +4443,7 @@ type DishClearObstructionMapResponse struct {
 
 func (x *DishClearObstructionMapResponse) Reset() {
 	*x = DishClearObstructionMapResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[43]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4303,7 +4455,7 @@ func (x *DishClearObstructionMapResponse) String() string {
 func (*DishClearObstructionMapResponse) ProtoMessage() {}
 
 func (x *DishClearObstructionMapResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[43]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4316,7 +4468,7 @@ func (x *DishClearObstructionMapResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishClearObstructionMapResponse.ProtoReflect.Descriptor instead.
 func (*DishClearObstructionMapResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{43}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{45}
 }
 
 type DishActivateRssiScanRequest struct {
@@ -4328,7 +4480,7 @@ type DishActivateRssiScanRequest struct {
 
 func (x *DishActivateRssiScanRequest) Reset() {
 	*x = DishActivateRssiScanRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[44]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4340,7 +4492,7 @@ func (x *DishActivateRssiScanRequest) String() string {
 func (*DishActivateRssiScanRequest) ProtoMessage() {}
 
 func (x *DishActivateRssiScanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[44]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4353,7 +4505,7 @@ func (x *DishActivateRssiScanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishActivateRssiScanRequest.ProtoReflect.Descriptor instead.
 func (*DishActivateRssiScanRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{44}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *DishActivateRssiScanRequest) GetScanQuery() *DishActivateRssiScan {
@@ -4372,7 +4524,7 @@ type DishActivateRssiScanResponse struct {
 
 func (x *DishActivateRssiScanResponse) Reset() {
 	*x = DishActivateRssiScanResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[45]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4384,7 +4536,7 @@ func (x *DishActivateRssiScanResponse) String() string {
 func (*DishActivateRssiScanResponse) ProtoMessage() {}
 
 func (x *DishActivateRssiScanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[45]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4397,7 +4549,7 @@ func (x *DishActivateRssiScanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishActivateRssiScanResponse.ProtoReflect.Descriptor instead.
 func (*DishActivateRssiScanResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{45}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *DishActivateRssiScanResponse) GetSuccess() bool {
@@ -4415,7 +4567,7 @@ type DishGetRssiScanResultRequest struct {
 
 func (x *DishGetRssiScanResultRequest) Reset() {
 	*x = DishGetRssiScanResultRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[46]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4427,7 +4579,7 @@ func (x *DishGetRssiScanResultRequest) String() string {
 func (*DishGetRssiScanResultRequest) ProtoMessage() {}
 
 func (x *DishGetRssiScanResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[46]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4440,7 +4592,7 @@ func (x *DishGetRssiScanResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishGetRssiScanResultRequest.ProtoReflect.Descriptor instead.
 func (*DishGetRssiScanResultRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{46}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{48}
 }
 
 type DishGetRssiScanResultResponse struct {
@@ -4452,7 +4604,7 @@ type DishGetRssiScanResultResponse struct {
 
 func (x *DishGetRssiScanResultResponse) Reset() {
 	*x = DishGetRssiScanResultResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[47]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4464,7 +4616,7 @@ func (x *DishGetRssiScanResultResponse) String() string {
 func (*DishGetRssiScanResultResponse) ProtoMessage() {}
 
 func (x *DishGetRssiScanResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[47]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4477,7 +4629,7 @@ func (x *DishGetRssiScanResultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishGetRssiScanResultResponse.ProtoReflect.Descriptor instead.
 func (*DishGetRssiScanResultResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{47}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *DishGetRssiScanResultResponse) GetResult() *DishGetRssiScanResult {
@@ -4496,7 +4648,7 @@ type DishFactoryResetRequest struct {
 
 func (x *DishFactoryResetRequest) Reset() {
 	*x = DishFactoryResetRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[48]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4508,7 +4660,7 @@ func (x *DishFactoryResetRequest) String() string {
 func (*DishFactoryResetRequest) ProtoMessage() {}
 
 func (x *DishFactoryResetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[48]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4521,7 +4673,7 @@ func (x *DishFactoryResetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishFactoryResetRequest.ProtoReflect.Descriptor instead.
 func (*DishFactoryResetRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{48}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *DishFactoryResetRequest) GetAppReset() bool {
@@ -4539,7 +4691,7 @@ type DishFactoryResetResponse struct {
 
 func (x *DishFactoryResetResponse) Reset() {
 	*x = DishFactoryResetResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[49]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4551,7 +4703,7 @@ func (x *DishFactoryResetResponse) String() string {
 func (*DishFactoryResetResponse) ProtoMessage() {}
 
 func (x *DishFactoryResetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[49]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4564,7 +4716,7 @@ func (x *DishFactoryResetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishFactoryResetResponse.ProtoReflect.Descriptor instead.
 func (*DishFactoryResetResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{49}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{51}
 }
 
 type ResetButtonRequest struct {
@@ -4576,7 +4728,7 @@ type ResetButtonRequest struct {
 
 func (x *ResetButtonRequest) Reset() {
 	*x = ResetButtonRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[50]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4588,7 +4740,7 @@ func (x *ResetButtonRequest) String() string {
 func (*ResetButtonRequest) ProtoMessage() {}
 
 func (x *ResetButtonRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[50]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4601,7 +4753,7 @@ func (x *ResetButtonRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetButtonRequest.ProtoReflect.Descriptor instead.
 func (*ResetButtonRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{50}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ResetButtonRequest) GetPressed() bool {
@@ -4619,7 +4771,7 @@ type ResetButtonResponse struct {
 
 func (x *ResetButtonResponse) Reset() {
 	*x = ResetButtonResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[51]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4631,7 +4783,7 @@ func (x *ResetButtonResponse) String() string {
 func (*ResetButtonResponse) ProtoMessage() {}
 
 func (x *ResetButtonResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[51]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4644,7 +4796,7 @@ func (x *ResetButtonResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetButtonResponse.ProtoReflect.Descriptor instead.
 func (*ResetButtonResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{51}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{53}
 }
 
 type DishStartTestModeServerRequest struct {
@@ -4657,7 +4809,7 @@ type DishStartTestModeServerRequest struct {
 
 func (x *DishStartTestModeServerRequest) Reset() {
 	*x = DishStartTestModeServerRequest{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[52]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4669,7 +4821,7 @@ func (x *DishStartTestModeServerRequest) String() string {
 func (*DishStartTestModeServerRequest) ProtoMessage() {}
 
 func (x *DishStartTestModeServerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[52]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4682,7 +4834,7 @@ func (x *DishStartTestModeServerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishStartTestModeServerRequest.ProtoReflect.Descriptor instead.
 func (*DishStartTestModeServerRequest) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{52}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *DishStartTestModeServerRequest) GetSetEnabled() bool {
@@ -4707,7 +4859,7 @@ type DishStartTestModeServerResponse struct {
 
 func (x *DishStartTestModeServerResponse) Reset() {
 	*x = DishStartTestModeServerResponse{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[53]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4719,7 +4871,7 @@ func (x *DishStartTestModeServerResponse) String() string {
 func (*DishStartTestModeServerResponse) ProtoMessage() {}
 
 func (x *DishStartTestModeServerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[53]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4732,7 +4884,7 @@ func (x *DishStartTestModeServerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DishStartTestModeServerResponse.ProtoReflect.Descriptor instead.
 func (*DishStartTestModeServerResponse) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{53}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{55}
 }
 
 type PLCStats struct {
@@ -4756,7 +4908,7 @@ type PLCStats struct {
 
 func (x *PLCStats) Reset() {
 	*x = PLCStats{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[54]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4768,7 +4920,7 @@ func (x *PLCStats) String() string {
 func (*PLCStats) ProtoMessage() {}
 
 func (x *PLCStats) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[54]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4781,7 +4933,7 @@ func (x *PLCStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PLCStats.ProtoReflect.Descriptor instead.
 func (*PLCStats) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{54}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *PLCStats) GetReceivingPlc() bool {
@@ -4885,7 +5037,7 @@ type PLCPortStats struct {
 
 func (x *PLCPortStats) Reset() {
 	*x = PLCPortStats{}
-	mi := &file_spacex_api_device_dish_proto_msgTypes[55]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4897,7 +5049,7 @@ func (x *PLCPortStats) String() string {
 func (*PLCPortStats) ProtoMessage() {}
 
 func (x *PLCPortStats) ProtoReflect() protoreflect.Message {
-	mi := &file_spacex_api_device_dish_proto_msgTypes[55]
+	mi := &file_spacex_api_device_dish_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4910,7 +5062,7 @@ func (x *PLCPortStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PLCPortStats.ProtoReflect.Descriptor instead.
 func (*PLCPortStats) Descriptor() ([]byte, []int) {
-	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{55}
+	return file_spacex_api_device_dish_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *PLCPortStats) GetPower() uint32 {
@@ -4931,7 +5083,7 @@ var File_spacex_api_device_dish_proto protoreflect.FileDescriptor
 
 const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\n" +
-	"\x1cspacex_api/device/dish.proto\x12\x11SpaceX.API.Device\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%spacex_api/device/account_shard.proto\x1a\x1espacex_api/device/common.proto\x1a)spacex_api/device/dish_power_source.proto\x1a#spacex_api/device/dish_config.proto\x1a!spacex_api/device/rssi_scan.proto\x1a8spacex_api/satellites/network/ut_disablement_codes.proto\x1aAspacex_api/telemetron/public/integrations/rate_limit_reason.proto\")\n" +
+	"\x1cspacex_api/device/dish.proto\x12\x11SpaceX.API.Device\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%spacex_api/device/account_shard.proto\x1a\x1espacex_api/device/common.proto\x1a#spacex_api/device/dish_config.proto\x1a!spacex_api/device/rssi_scan.proto\x1a8spacex_api/satellites/network/ut_disablement_codes.proto\x1aGspacex_api/telemetron/public/integrations/enums/user_power_source.proto\x1aAspacex_api/telemetron/public/integrations/rate_limit_reason.proto\")\n" +
 	"\x0fDishStowRequest\x12\x16\n" +
 	"\x06unstow\x18\x01 \x01(\bR\x06unstow\"\x12\n" +
 	"\x10DishStowResponse\"\xc6\x03\n" +
@@ -5024,7 +5176,7 @@ const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\n" +
 	"RouterInfo\x121\n" +
 	"\x04role\x18\x01 \x01(\x0e2\x1d.SpaceX.API.Device.RouterRoleR\x04role\x12\x1b\n" +
-	"\tlast_seen\x18\x02 \x01(\x03R\blastSeen\"\x87\x1c\n" +
+	"\tlast_seen\x18\x02 \x01(\x03R\blastSeen\"\xe6\x1c\n" +
 	"\x15DishGetStatusResponse\x12>\n" +
 	"\vdevice_info\x18\x01 \x01(\v2\x1d.SpaceX.API.Device.DeviceInfoR\n" +
 	"deviceInfo\x12A\n" +
@@ -5077,7 +5229,8 @@ const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\x10treat_as_metered\x18\xa0\b \x01(\bR\x0etreatAsMetered\x12&\n" +
 	"\x0esignal_quality\x18\xa1\b \x01(\x02R\rsignalQuality\x12R\n" +
 	"\x12power_source_stats\x18\xa3\b \x01(\v2#.SpaceX.API.Device.PowerSourceStatsR\x10powerSourceStats\x12K\n" +
-	"#battery_ut_power_off_rf_idle_active\x18\xa4\b \x01(\bR\x1dbatteryUtPowerOffRfIdleActive\x1ac\n" +
+	"#battery_ut_power_off_rf_idle_active\x18\xa4\b \x01(\bR\x1dbatteryUtPowerOffRfIdleActive\x12]\n" +
+	",battery_ut_insufficient_power_rf_idle_active\x18\xa5\b \x01(\bR&batteryUtInsufficientPowerRfIdleActive\x1ac\n" +
 	"\x16DownstreamRoutersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x123\n" +
 	"\x05value\x18\x02 \x01(\v2\x1d.SpaceX.API.Device.RouterInfoR\x05value:\x028\x01J\x06\b\xe9\a\x10\xea\aJ\x06\b\xee\a\x10\xef\aJ\x06\b\xf5\a\x10\xf6\aJ\x06\b\x96\b\x10\x97\bJ\x06\b\x97\b\x10\x98\bJ\x06\b\x9e\b\x10\x9f\bJ\x06\b\xa2\b\x10\xa3\bR\x13phy_rx_beam_snr_avgR\bt_centerR\rbattery_statsR\n" +
@@ -5141,14 +5294,15 @@ const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\x1ddesired_boresight_azimuth_deg\x18\b \x01(\x02R\x1adesiredBoresightAzimuthDeg\x12E\n" +
 	"\x1fdesired_boresight_elevation_deg\x18\t \x01(\x02R\x1cdesiredBoresightElevationDeg\x12f\n" +
 	"\x19attitude_estimation_state\x18\x06 \x01(\x0e2*.SpaceX.API.Device.AttitudeEstimationStateR\x17attitudeEstimationState\x128\n" +
-	"\x18attitude_uncertainty_deg\x18\a \x01(\x02R\x16attitudeUncertaintyDeg\"\x96\x04\n" +
+	"\x18attitude_uncertainty_deg\x18\a \x01(\x02R\x16attitudeUncertaintyDeg\"\xb3\x04\n" +
 	"\x14DishObstructionStats\x121\n" +
 	"\x14currently_obstructed\x18\x05 \x01(\bR\x13currentlyObstructed\x12/\n" +
 	"\x13fraction_obstructed\x18\x01 \x01(\x02R\x12fractionObstructed\x12'\n" +
 	"\x0ftime_obstructed\x18\t \x01(\x02R\x0etimeObstructed\x12\x17\n" +
 	"\avalid_s\x18\x04 \x01(\x02R\x06validS\x12#\n" +
 	"\rpatches_valid\x18\n" +
-	" \x01(\rR\fpatchesValid\x12N\n" +
+	" \x01(\rR\fpatchesValid\x12\x1b\n" +
+	"\tmap_valid\x18\v \x01(\bR\bmapValid\x12N\n" +
 	"$avg_prolonged_obstruction_duration_s\x18\x06 \x01(\x02R avgProlongedObstructionDurationS\x12N\n" +
 	"$avg_prolonged_obstruction_interval_s\x18\a \x01(\x02R avgProlongedObstructionIntervalS\x12E\n" +
 	"\x1favg_prolonged_obstruction_valid\x18\b \x01(\bR\x1cavgProlongedObstructionValidJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x06\b\xee\a\x10\xef\aR\x19wedge_fraction_obstructedR\x1dwedge_abs_fraction_obstructed\"\x9b\x04\n" +
@@ -5191,12 +5345,12 @@ const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\apower_w\x18\x05 \x01(\x02R\x06powerW\x123\n" +
 	"\x16time_to_charge_minutes\x18\x06 \x01(\rR\x13timeToChargeMinutes\x121\n" +
 	"\x15time_to_empty_minutes\x18\a \x01(\rR\x12timeToEmptyMinutes\x12#\n" +
-	"\rtemperature_c\x18\b \x01(\x02R\ftemperatureCJ\x04\b\x03\x10\x04R\fpower_source\"\xe2\x01\n" +
-	"\x10PowerSourceStats\x12C\n" +
-	"\rpower_sources\x18\x01 \x03(\x0e2\x1e.SpaceX.API.Device.PowerSourceR\fpowerSources\x12H\n" +
+	"\rtemperature_c\x18\b \x01(\x02R\ftemperatureCJ\x04\b\x03\x10\x04R\fpower_source\"\x9a\x02\n" +
+	"\x10PowerSourceStats\x12f\n" +
+	"\fpower_source\x18\x04 \x01(\x0e2C.SpaceX.API.Telemetron.Public.Integrations.UserPowerSource.AutoEnumR\vpowerSource\x12H\n" +
 	"\rbattery_stats\x18\x02 \x01(\v2#.SpaceX.API.Device.DishBatteryStatsR\fbatteryStats\x12?\n" +
 	"\n" +
-	"usbc_stats\x18\x03 \x01(\v2 .SpaceX.API.Device.DishUsbcStatsR\tusbcStats\"\x96\x01\n" +
+	"usbc_stats\x18\x03 \x01(\v2 .SpaceX.API.Device.DishUsbcStatsR\tusbcStatsJ\x04\b\x01\x10\x02R\rpower_sources\"\x96\x01\n" +
 	"\rDishUsbcStats\x12\x17\n" +
 	"\apower_w\x18\x01 \x01(\x02R\x06powerW\x12\x1e\n" +
 	"\vmax_power_w\x18\x02 \x01(\x02R\tmaxPowerW\x12'\n" +
@@ -5242,7 +5396,17 @@ const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\x14DishGetConfigRequest\"W\n" +
 	"\x15DishGetConfigResponse\x12>\n" +
 	"\vdish_config\x18\x01 \x01(\v2\x1d.SpaceX.API.Device.DishConfigR\n" +
-	"dishConfig\"5\n" +
+	"dishConfig\"\xbd\x02\n" +
+	"\x15DishSetAutoOffRequest\x12H\n" +
+	"\"loss_of_ext_power_auto_off_enabled\x18\x01 \x01(\bR\x1clossOfExtPowerAutoOffEnabled\x12W\n" +
+	"*loss_of_ext_power_auto_off_timeout_seconds\x18\x02 \x01(\rR#lossOfExtPowerAutoOffTimeoutSeconds\x128\n" +
+	"\x19no_burst_auto_off_enabled\x18\x03 \x01(\bR\x15noBurstAutoOffEnabled\x12G\n" +
+	"!no_burst_auto_off_timeout_seconds\x18\x04 \x01(\rR\x1cnoBurstAutoOffTimeoutSeconds\"\xbe\x02\n" +
+	"\x16DishSetAutoOffResponse\x12H\n" +
+	"\"loss_of_ext_power_auto_off_enabled\x18\x01 \x01(\bR\x1clossOfExtPowerAutoOffEnabled\x12W\n" +
+	"*loss_of_ext_power_auto_off_timeout_seconds\x18\x02 \x01(\rR#lossOfExtPowerAutoOffTimeoutSeconds\x128\n" +
+	"\x19no_burst_auto_off_enabled\x18\x03 \x01(\bR\x15noBurstAutoOffEnabled\x12G\n" +
+	"!no_burst_auto_off_timeout_seconds\x18\x04 \x01(\rR\x1cnoBurstAutoOffTimeoutSeconds\"5\n" +
 	"\x14DishInhibitRfRequest\x12\x1d\n" +
 	"\n" +
 	"inhibit_rf\x18\x01 \x01(\bR\tinhibitRf\"6\n" +
@@ -5419,108 +5583,110 @@ func file_spacex_api_device_dish_proto_rawDescGZIP() []byte {
 }
 
 var file_spacex_api_device_dish_proto_enumTypes = make([]protoimpl.EnumInfo, 16)
-var file_spacex_api_device_dish_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
+var file_spacex_api_device_dish_proto_msgTypes = make([]protoimpl.MessageInfo, 59)
 var file_spacex_api_device_dish_proto_goTypes = []any{
-	(UserMobilityClass)(0),                      // 0: SpaceX.API.Device.UserMobilityClass
-	(ObstructionMapReferenceFrame)(0),           // 1: SpaceX.API.Device.ObstructionMapReferenceFrame
-	(SoftwareUpdateState)(0),                    // 2: SpaceX.API.Device.SoftwareUpdateState
-	(UserClassOfService)(0),                     // 3: SpaceX.API.Device.UserClassOfService
-	(HasActuators)(0),                           // 4: SpaceX.API.Device.HasActuators
-	(ActuatorState)(0),                          // 5: SpaceX.API.Device.ActuatorState
-	(AttitudeEstimationState)(0),                // 6: SpaceX.API.Device.AttitudeEstimationState
-	(RebootReason)(0),                           // 7: SpaceX.API.Device.RebootReason
-	(RouterRole)(0),                             // 8: SpaceX.API.Device.RouterRole
-	(NatFlag)(0),                                // 9: SpaceX.API.Device.NatFlag
-	(DishState)(0),                              // 10: SpaceX.API.Device.DishState
-	(DishAviationTestRequest_EthSpeed)(0),       // 11: SpaceX.API.Device.DishAviationTestRequest.EthSpeed
-	(DishOutage_Cause)(0),                       // 12: SpaceX.API.Device.DishOutage.Cause
-	(SetTestModeRequest_RfMode)(0),              // 13: SpaceX.API.Device.SetTestModeRequest.RfMode
-	(PLCStats_ProtocolRevision)(0),              // 14: SpaceX.API.Device.PLCStats.ProtocolRevision
-	(PLCPortStats_PortStatus)(0),                // 15: SpaceX.API.Device.PLCPortStats.PortStatus
-	(*DishStowRequest)(nil),                     // 16: SpaceX.API.Device.DishStowRequest
-	(*DishStowResponse)(nil),                    // 17: SpaceX.API.Device.DishStowResponse
-	(*DishAviationTestRequest)(nil),             // 18: SpaceX.API.Device.DishAviationTestRequest
-	(*DishAviationTestResponse)(nil),            // 19: SpaceX.API.Device.DishAviationTestResponse
-	(*ZtlmQueryRequest)(nil),                    // 20: SpaceX.API.Device.ZtlmQueryRequest
-	(*ZtlmQueryResponse)(nil),                   // 21: SpaceX.API.Device.ZtlmQueryResponse
-	(*UserReportedIssueRequest)(nil),            // 22: SpaceX.API.Device.UserReportedIssueRequest
-	(*UserReportedIssueResponse)(nil),           // 23: SpaceX.API.Device.UserReportedIssueResponse
-	(*DishGetContextRequest)(nil),               // 24: SpaceX.API.Device.DishGetContextRequest
-	(*DishGetContextResponse)(nil),              // 25: SpaceX.API.Device.DishGetContextResponse
-	(*DishOutage)(nil),                          // 26: SpaceX.API.Device.DishOutage
-	(*DishGetHistoryResponse)(nil),              // 27: SpaceX.API.Device.DishGetHistoryResponse
-	(*RouterInfo)(nil),                          // 28: SpaceX.API.Device.RouterInfo
-	(*DishGetStatusResponse)(nil),               // 29: SpaceX.API.Device.DishGetStatusResponse
-	(*DishGetObstructionMapRequest)(nil),        // 30: SpaceX.API.Device.DishGetObstructionMapRequest
-	(*DishGetObstructionMapResponse)(nil),       // 31: SpaceX.API.Device.DishGetObstructionMapResponse
-	(*DishAlerts)(nil),                          // 32: SpaceX.API.Device.DishAlerts
-	(*DishReadyStates)(nil),                     // 33: SpaceX.API.Device.DishReadyStates
-	(*DishGpsStats)(nil),                        // 34: SpaceX.API.Device.DishGpsStats
-	(*SoftwareUpdateStats)(nil),                 // 35: SpaceX.API.Device.SoftwareUpdateStats
-	(*AlignmentStats)(nil),                      // 36: SpaceX.API.Device.AlignmentStats
-	(*DishObstructionStats)(nil),                // 37: SpaceX.API.Device.DishObstructionStats
-	(*DishUpsuStats)(nil),                       // 38: SpaceX.API.Device.DishUpsuStats
-	(*DishApsStats)(nil),                        // 39: SpaceX.API.Device.DishApsStats
-	(*DishBatteryStats)(nil),                    // 40: SpaceX.API.Device.DishBatteryStats
-	(*PowerSourceStats)(nil),                    // 41: SpaceX.API.Device.PowerSourceStats
-	(*DishUsbcStats)(nil),                       // 42: SpaceX.API.Device.DishUsbcStats
-	(*InitializationDurationSeconds)(nil),       // 43: SpaceX.API.Device.InitializationDurationSeconds
-	(*DishAuthenticateResponse)(nil),            // 44: SpaceX.API.Device.DishAuthenticateResponse
-	(*SelfTestRequest)(nil),                     // 45: SpaceX.API.Device.SelfTestRequest
-	(*SelfTestResponse)(nil),                    // 46: SpaceX.API.Device.SelfTestResponse
-	(*SetTestModeRequest)(nil),                  // 47: SpaceX.API.Device.SetTestModeRequest
-	(*SetTestModeResponse)(nil),                 // 48: SpaceX.API.Device.SetTestModeResponse
-	(*DishSetConfigRequest)(nil),                // 49: SpaceX.API.Device.DishSetConfigRequest
-	(*DishSetConfigResponse)(nil),               // 50: SpaceX.API.Device.DishSetConfigResponse
-	(*DishGetConfigRequest)(nil),                // 51: SpaceX.API.Device.DishGetConfigRequest
-	(*DishGetConfigResponse)(nil),               // 52: SpaceX.API.Device.DishGetConfigResponse
-	(*DishInhibitRfRequest)(nil),                // 53: SpaceX.API.Device.DishInhibitRfRequest
-	(*DishInhibitRfResponse)(nil),               // 54: SpaceX.API.Device.DishInhibitRfResponse
-	(*DishInhibitGpsRequest)(nil),               // 55: SpaceX.API.Device.DishInhibitGpsRequest
-	(*DishInhibitGpsResponse)(nil),              // 56: SpaceX.API.Device.DishInhibitGpsResponse
-	(*DishGetDataRequest)(nil),                  // 57: SpaceX.API.Device.DishGetDataRequest
-	(*DishClearObstructionMapRequest)(nil),      // 58: SpaceX.API.Device.DishClearObstructionMapRequest
-	(*DishClearObstructionMapResponse)(nil),     // 59: SpaceX.API.Device.DishClearObstructionMapResponse
-	(*DishActivateRssiScanRequest)(nil),         // 60: SpaceX.API.Device.DishActivateRssiScanRequest
-	(*DishActivateRssiScanResponse)(nil),        // 61: SpaceX.API.Device.DishActivateRssiScanResponse
-	(*DishGetRssiScanResultRequest)(nil),        // 62: SpaceX.API.Device.DishGetRssiScanResultRequest
-	(*DishGetRssiScanResultResponse)(nil),       // 63: SpaceX.API.Device.DishGetRssiScanResultResponse
-	(*DishFactoryResetRequest)(nil),             // 64: SpaceX.API.Device.DishFactoryResetRequest
-	(*DishFactoryResetResponse)(nil),            // 65: SpaceX.API.Device.DishFactoryResetResponse
-	(*ResetButtonRequest)(nil),                  // 66: SpaceX.API.Device.ResetButtonRequest
-	(*ResetButtonResponse)(nil),                 // 67: SpaceX.API.Device.ResetButtonResponse
-	(*DishStartTestModeServerRequest)(nil),      // 68: SpaceX.API.Device.DishStartTestModeServerRequest
-	(*DishStartTestModeServerResponse)(nil),     // 69: SpaceX.API.Device.DishStartTestModeServerResponse
-	(*PLCStats)(nil),                            // 70: SpaceX.API.Device.PLCStats
-	(*PLCPortStats)(nil),                        // 71: SpaceX.API.Device.PLCPortStats
-	nil,                                         // 72: SpaceX.API.Device.DishGetStatusResponse.DownstreamRoutersEntry
-	(*timestamppb.Timestamp)(nil),               // 73: google.protobuf.Timestamp
-	(*DeviceInfo)(nil),                          // 74: SpaceX.API.Device.DeviceInfo
-	(*DeviceState)(nil),                         // 75: SpaceX.API.Device.DeviceState
-	(ut_disablement_codes.UtDisablementCode)(0), // 76: SpaceX.API.Satellites.Network.UtDisablementCode
-	(*EventLog)(nil),                            // 77: SpaceX.API.Device.EventLog
-	(ratelimitreason.RateLimitReason)(0),        // 78: SpaceX.API.Telemetron.Public.Integrations.RateLimitReason
-	(*DishConfig)(nil),                          // 79: SpaceX.API.Device.DishConfig
-	(*Quaternion)(nil),                          // 80: SpaceX.API.Device.Quaternion
-	(account_shard.AccountShard)(0),             // 81: SpaceX.API.Device.AccountShard
-	(dish_power_source.PowerSource)(0),          // 82: SpaceX.API.Device.PowerSource
-	(*ChallengeResponse)(nil),                   // 83: SpaceX.API.Device.ChallengeResponse
-	(*DishActivateRssiScan)(nil),                // 84: SpaceX.API.Device.DishActivateRssiScan
-	(*DishGetRssiScanResult)(nil),               // 85: SpaceX.API.Device.DishGetRssiScanResult
+	(UserMobilityClass)(0),                          // 0: SpaceX.API.Device.UserMobilityClass
+	(ObstructionMapReferenceFrame)(0),               // 1: SpaceX.API.Device.ObstructionMapReferenceFrame
+	(SoftwareUpdateState)(0),                        // 2: SpaceX.API.Device.SoftwareUpdateState
+	(UserClassOfService)(0),                         // 3: SpaceX.API.Device.UserClassOfService
+	(HasActuators)(0),                               // 4: SpaceX.API.Device.HasActuators
+	(ActuatorState)(0),                              // 5: SpaceX.API.Device.ActuatorState
+	(AttitudeEstimationState)(0),                    // 6: SpaceX.API.Device.AttitudeEstimationState
+	(RebootReason)(0),                               // 7: SpaceX.API.Device.RebootReason
+	(RouterRole)(0),                                 // 8: SpaceX.API.Device.RouterRole
+	(NatFlag)(0),                                    // 9: SpaceX.API.Device.NatFlag
+	(DishState)(0),                                  // 10: SpaceX.API.Device.DishState
+	(DishAviationTestRequest_EthSpeed)(0),           // 11: SpaceX.API.Device.DishAviationTestRequest.EthSpeed
+	(DishOutage_Cause)(0),                           // 12: SpaceX.API.Device.DishOutage.Cause
+	(SetTestModeRequest_RfMode)(0),                  // 13: SpaceX.API.Device.SetTestModeRequest.RfMode
+	(PLCStats_ProtocolRevision)(0),                  // 14: SpaceX.API.Device.PLCStats.ProtocolRevision
+	(PLCPortStats_PortStatus)(0),                    // 15: SpaceX.API.Device.PLCPortStats.PortStatus
+	(*DishStowRequest)(nil),                         // 16: SpaceX.API.Device.DishStowRequest
+	(*DishStowResponse)(nil),                        // 17: SpaceX.API.Device.DishStowResponse
+	(*DishAviationTestRequest)(nil),                 // 18: SpaceX.API.Device.DishAviationTestRequest
+	(*DishAviationTestResponse)(nil),                // 19: SpaceX.API.Device.DishAviationTestResponse
+	(*ZtlmQueryRequest)(nil),                        // 20: SpaceX.API.Device.ZtlmQueryRequest
+	(*ZtlmQueryResponse)(nil),                       // 21: SpaceX.API.Device.ZtlmQueryResponse
+	(*UserReportedIssueRequest)(nil),                // 22: SpaceX.API.Device.UserReportedIssueRequest
+	(*UserReportedIssueResponse)(nil),               // 23: SpaceX.API.Device.UserReportedIssueResponse
+	(*DishGetContextRequest)(nil),                   // 24: SpaceX.API.Device.DishGetContextRequest
+	(*DishGetContextResponse)(nil),                  // 25: SpaceX.API.Device.DishGetContextResponse
+	(*DishOutage)(nil),                              // 26: SpaceX.API.Device.DishOutage
+	(*DishGetHistoryResponse)(nil),                  // 27: SpaceX.API.Device.DishGetHistoryResponse
+	(*RouterInfo)(nil),                              // 28: SpaceX.API.Device.RouterInfo
+	(*DishGetStatusResponse)(nil),                   // 29: SpaceX.API.Device.DishGetStatusResponse
+	(*DishGetObstructionMapRequest)(nil),            // 30: SpaceX.API.Device.DishGetObstructionMapRequest
+	(*DishGetObstructionMapResponse)(nil),           // 31: SpaceX.API.Device.DishGetObstructionMapResponse
+	(*DishAlerts)(nil),                              // 32: SpaceX.API.Device.DishAlerts
+	(*DishReadyStates)(nil),                         // 33: SpaceX.API.Device.DishReadyStates
+	(*DishGpsStats)(nil),                            // 34: SpaceX.API.Device.DishGpsStats
+	(*SoftwareUpdateStats)(nil),                     // 35: SpaceX.API.Device.SoftwareUpdateStats
+	(*AlignmentStats)(nil),                          // 36: SpaceX.API.Device.AlignmentStats
+	(*DishObstructionStats)(nil),                    // 37: SpaceX.API.Device.DishObstructionStats
+	(*DishUpsuStats)(nil),                           // 38: SpaceX.API.Device.DishUpsuStats
+	(*DishApsStats)(nil),                            // 39: SpaceX.API.Device.DishApsStats
+	(*DishBatteryStats)(nil),                        // 40: SpaceX.API.Device.DishBatteryStats
+	(*PowerSourceStats)(nil),                        // 41: SpaceX.API.Device.PowerSourceStats
+	(*DishUsbcStats)(nil),                           // 42: SpaceX.API.Device.DishUsbcStats
+	(*InitializationDurationSeconds)(nil),           // 43: SpaceX.API.Device.InitializationDurationSeconds
+	(*DishAuthenticateResponse)(nil),                // 44: SpaceX.API.Device.DishAuthenticateResponse
+	(*SelfTestRequest)(nil),                         // 45: SpaceX.API.Device.SelfTestRequest
+	(*SelfTestResponse)(nil),                        // 46: SpaceX.API.Device.SelfTestResponse
+	(*SetTestModeRequest)(nil),                      // 47: SpaceX.API.Device.SetTestModeRequest
+	(*SetTestModeResponse)(nil),                     // 48: SpaceX.API.Device.SetTestModeResponse
+	(*DishSetConfigRequest)(nil),                    // 49: SpaceX.API.Device.DishSetConfigRequest
+	(*DishSetConfigResponse)(nil),                   // 50: SpaceX.API.Device.DishSetConfigResponse
+	(*DishGetConfigRequest)(nil),                    // 51: SpaceX.API.Device.DishGetConfigRequest
+	(*DishGetConfigResponse)(nil),                   // 52: SpaceX.API.Device.DishGetConfigResponse
+	(*DishSetAutoOffRequest)(nil),                   // 53: SpaceX.API.Device.DishSetAutoOffRequest
+	(*DishSetAutoOffResponse)(nil),                  // 54: SpaceX.API.Device.DishSetAutoOffResponse
+	(*DishInhibitRfRequest)(nil),                    // 55: SpaceX.API.Device.DishInhibitRfRequest
+	(*DishInhibitRfResponse)(nil),                   // 56: SpaceX.API.Device.DishInhibitRfResponse
+	(*DishInhibitGpsRequest)(nil),                   // 57: SpaceX.API.Device.DishInhibitGpsRequest
+	(*DishInhibitGpsResponse)(nil),                  // 58: SpaceX.API.Device.DishInhibitGpsResponse
+	(*DishGetDataRequest)(nil),                      // 59: SpaceX.API.Device.DishGetDataRequest
+	(*DishClearObstructionMapRequest)(nil),          // 60: SpaceX.API.Device.DishClearObstructionMapRequest
+	(*DishClearObstructionMapResponse)(nil),         // 61: SpaceX.API.Device.DishClearObstructionMapResponse
+	(*DishActivateRssiScanRequest)(nil),             // 62: SpaceX.API.Device.DishActivateRssiScanRequest
+	(*DishActivateRssiScanResponse)(nil),            // 63: SpaceX.API.Device.DishActivateRssiScanResponse
+	(*DishGetRssiScanResultRequest)(nil),            // 64: SpaceX.API.Device.DishGetRssiScanResultRequest
+	(*DishGetRssiScanResultResponse)(nil),           // 65: SpaceX.API.Device.DishGetRssiScanResultResponse
+	(*DishFactoryResetRequest)(nil),                 // 66: SpaceX.API.Device.DishFactoryResetRequest
+	(*DishFactoryResetResponse)(nil),                // 67: SpaceX.API.Device.DishFactoryResetResponse
+	(*ResetButtonRequest)(nil),                      // 68: SpaceX.API.Device.ResetButtonRequest
+	(*ResetButtonResponse)(nil),                     // 69: SpaceX.API.Device.ResetButtonResponse
+	(*DishStartTestModeServerRequest)(nil),          // 70: SpaceX.API.Device.DishStartTestModeServerRequest
+	(*DishStartTestModeServerResponse)(nil),         // 71: SpaceX.API.Device.DishStartTestModeServerResponse
+	(*PLCStats)(nil),                                // 72: SpaceX.API.Device.PLCStats
+	(*PLCPortStats)(nil),                            // 73: SpaceX.API.Device.PLCPortStats
+	nil,                                             // 74: SpaceX.API.Device.DishGetStatusResponse.DownstreamRoutersEntry
+	(*timestamppb.Timestamp)(nil),                   // 75: google.protobuf.Timestamp
+	(*DeviceInfo)(nil),                              // 76: SpaceX.API.Device.DeviceInfo
+	(*DeviceState)(nil),                             // 77: SpaceX.API.Device.DeviceState
+	(ut_disablement_codes.UtDisablementCode)(0),     // 78: SpaceX.API.Satellites.Network.UtDisablementCode
+	(*EventLog)(nil),                                // 79: SpaceX.API.Device.EventLog
+	(ratelimitreason.RateLimitReason)(0),            // 80: SpaceX.API.Telemetron.Public.Integrations.RateLimitReason
+	(*DishConfig)(nil),                              // 81: SpaceX.API.Device.DishConfig
+	(*Quaternion)(nil),                              // 82: SpaceX.API.Device.Quaternion
+	(account_shard.AccountShard)(0),                 // 83: SpaceX.API.Device.AccountShard
+	(user_power_source.UserPowerSource_AutoEnum)(0), // 84: SpaceX.API.Telemetron.Public.Integrations.UserPowerSource.AutoEnum
+	(*ChallengeResponse)(nil),                       // 85: SpaceX.API.Device.ChallengeResponse
+	(*DishActivateRssiScan)(nil),                    // 86: SpaceX.API.Device.DishActivateRssiScan
+	(*DishGetRssiScanResult)(nil),                   // 87: SpaceX.API.Device.DishGetRssiScanResult
 }
 var file_spacex_api_device_dish_proto_depIdxs = []int32{
 	11, // 0: SpaceX.API.Device.DishAviationTestRequest.eth_speed:type_name -> SpaceX.API.Device.DishAviationTestRequest.EthSpeed
-	73, // 1: SpaceX.API.Device.ZtlmQueryRequest.query_start_time:type_name -> google.protobuf.Timestamp
-	73, // 2: SpaceX.API.Device.ZtlmQueryRequest.query_end_time:type_name -> google.protobuf.Timestamp
-	74, // 3: SpaceX.API.Device.DishGetContextResponse.device_info:type_name -> SpaceX.API.Device.DeviceInfo
-	75, // 4: SpaceX.API.Device.DishGetContextResponse.device_state:type_name -> SpaceX.API.Device.DeviceState
-	76, // 5: SpaceX.API.Device.DishGetContextResponse.disablement_code:type_name -> SpaceX.API.Satellites.Network.UtDisablementCode
+	75, // 1: SpaceX.API.Device.ZtlmQueryRequest.query_start_time:type_name -> google.protobuf.Timestamp
+	75, // 2: SpaceX.API.Device.ZtlmQueryRequest.query_end_time:type_name -> google.protobuf.Timestamp
+	76, // 3: SpaceX.API.Device.DishGetContextResponse.device_info:type_name -> SpaceX.API.Device.DeviceInfo
+	77, // 4: SpaceX.API.Device.DishGetContextResponse.device_state:type_name -> SpaceX.API.Device.DeviceState
+	78, // 5: SpaceX.API.Device.DishGetContextResponse.disablement_code:type_name -> SpaceX.API.Satellites.Network.UtDisablementCode
 	12, // 6: SpaceX.API.Device.DishOutage.cause:type_name -> SpaceX.API.Device.DishOutage.Cause
 	26, // 7: SpaceX.API.Device.DishGetHistoryResponse.outages:type_name -> SpaceX.API.Device.DishOutage
-	77, // 8: SpaceX.API.Device.DishGetHistoryResponse.event_log:type_name -> SpaceX.API.Device.EventLog
+	79, // 8: SpaceX.API.Device.DishGetHistoryResponse.event_log:type_name -> SpaceX.API.Device.EventLog
 	8,  // 9: SpaceX.API.Device.RouterInfo.role:type_name -> SpaceX.API.Device.RouterRole
-	74, // 10: SpaceX.API.Device.DishGetStatusResponse.device_info:type_name -> SpaceX.API.Device.DeviceInfo
-	75, // 11: SpaceX.API.Device.DishGetStatusResponse.device_state:type_name -> SpaceX.API.Device.DeviceState
+	76, // 10: SpaceX.API.Device.DishGetStatusResponse.device_info:type_name -> SpaceX.API.Device.DeviceInfo
+	77, // 11: SpaceX.API.Device.DishGetStatusResponse.device_state:type_name -> SpaceX.API.Device.DeviceState
 	32, // 12: SpaceX.API.Device.DishGetStatusResponse.alerts:type_name -> SpaceX.API.Device.DishAlerts
 	26, // 13: SpaceX.API.Device.DishGetStatusResponse.outage:type_name -> SpaceX.API.Device.DishOutage
 	34, // 14: SpaceX.API.Device.DishGetStatusResponse.gps_stats:type_name -> SpaceX.API.Device.DishGpsStats
@@ -5533,17 +5699,17 @@ var file_spacex_api_device_dish_proto_depIdxs = []int32{
 	35, // 21: SpaceX.API.Device.DishGetStatusResponse.software_update_stats:type_name -> SpaceX.API.Device.SoftwareUpdateStats
 	36, // 22: SpaceX.API.Device.DishGetStatusResponse.alignment_stats:type_name -> SpaceX.API.Device.AlignmentStats
 	4,  // 23: SpaceX.API.Device.DishGetStatusResponse.has_actuators:type_name -> SpaceX.API.Device.HasActuators
-	76, // 24: SpaceX.API.Device.DishGetStatusResponse.disablement_code:type_name -> SpaceX.API.Satellites.Network.UtDisablementCode
-	78, // 25: SpaceX.API.Device.DishGetStatusResponse.dl_bandwidth_restricted_reason:type_name -> SpaceX.API.Telemetron.Public.Integrations.RateLimitReason
-	78, // 26: SpaceX.API.Device.DishGetStatusResponse.ul_bandwidth_restricted_reason:type_name -> SpaceX.API.Telemetron.Public.Integrations.RateLimitReason
-	79, // 27: SpaceX.API.Device.DishGetStatusResponse.config:type_name -> SpaceX.API.Device.DishConfig
+	78, // 24: SpaceX.API.Device.DishGetStatusResponse.disablement_code:type_name -> SpaceX.API.Satellites.Network.UtDisablementCode
+	80, // 25: SpaceX.API.Device.DishGetStatusResponse.dl_bandwidth_restricted_reason:type_name -> SpaceX.API.Telemetron.Public.Integrations.RateLimitReason
+	80, // 26: SpaceX.API.Device.DishGetStatusResponse.ul_bandwidth_restricted_reason:type_name -> SpaceX.API.Telemetron.Public.Integrations.RateLimitReason
+	81, // 27: SpaceX.API.Device.DishGetStatusResponse.config:type_name -> SpaceX.API.Device.DishConfig
 	43, // 28: SpaceX.API.Device.DishGetStatusResponse.initialization_duration_seconds:type_name -> SpaceX.API.Device.InitializationDurationSeconds
-	70, // 29: SpaceX.API.Device.DishGetStatusResponse.plc_stats:type_name -> SpaceX.API.Device.PLCStats
+	72, // 29: SpaceX.API.Device.DishGetStatusResponse.plc_stats:type_name -> SpaceX.API.Device.PLCStats
 	38, // 30: SpaceX.API.Device.DishGetStatusResponse.upsu_stats:type_name -> SpaceX.API.Device.DishUpsuStats
 	39, // 31: SpaceX.API.Device.DishGetStatusResponse.aps_stats:type_name -> SpaceX.API.Device.DishApsStats
-	80, // 32: SpaceX.API.Device.DishGetStatusResponse.ned2dish_quaternion:type_name -> SpaceX.API.Device.Quaternion
-	72, // 33: SpaceX.API.Device.DishGetStatusResponse.downstream_routers:type_name -> SpaceX.API.Device.DishGetStatusResponse.DownstreamRoutersEntry
-	81, // 34: SpaceX.API.Device.DishGetStatusResponse.account_shard:type_name -> SpaceX.API.Device.AccountShard
+	82, // 32: SpaceX.API.Device.DishGetStatusResponse.ned2dish_quaternion:type_name -> SpaceX.API.Device.Quaternion
+	74, // 33: SpaceX.API.Device.DishGetStatusResponse.downstream_routers:type_name -> SpaceX.API.Device.DishGetStatusResponse.DownstreamRoutersEntry
+	83, // 34: SpaceX.API.Device.DishGetStatusResponse.account_shard:type_name -> SpaceX.API.Device.AccountShard
 	9,  // 35: SpaceX.API.Device.DishGetStatusResponse.nat_flag:type_name -> SpaceX.API.Device.NatFlag
 	41, // 36: SpaceX.API.Device.DishGetStatusResponse.power_source_stats:type_name -> SpaceX.API.Device.PowerSourceStats
 	1,  // 37: SpaceX.API.Device.DishGetObstructionMapResponse.map_reference_frame:type_name -> SpaceX.API.Device.ObstructionMapReferenceFrame
@@ -5552,19 +5718,19 @@ var file_spacex_api_device_dish_proto_depIdxs = []int32{
 	4,  // 40: SpaceX.API.Device.AlignmentStats.has_actuators:type_name -> SpaceX.API.Device.HasActuators
 	5,  // 41: SpaceX.API.Device.AlignmentStats.actuator_state:type_name -> SpaceX.API.Device.ActuatorState
 	6,  // 42: SpaceX.API.Device.AlignmentStats.attitude_estimation_state:type_name -> SpaceX.API.Device.AttitudeEstimationState
-	82, // 43: SpaceX.API.Device.PowerSourceStats.power_sources:type_name -> SpaceX.API.Device.PowerSource
+	84, // 43: SpaceX.API.Device.PowerSourceStats.power_source:type_name -> SpaceX.API.Telemetron.Public.Integrations.UserPowerSource.AutoEnum
 	40, // 44: SpaceX.API.Device.PowerSourceStats.battery_stats:type_name -> SpaceX.API.Device.DishBatteryStats
 	42, // 45: SpaceX.API.Device.PowerSourceStats.usbc_stats:type_name -> SpaceX.API.Device.DishUsbcStats
-	83, // 46: SpaceX.API.Device.DishAuthenticateResponse.dish:type_name -> SpaceX.API.Device.ChallengeResponse
+	85, // 46: SpaceX.API.Device.DishAuthenticateResponse.dish:type_name -> SpaceX.API.Device.ChallengeResponse
 	13, // 47: SpaceX.API.Device.SetTestModeRequest.rf_mode:type_name -> SpaceX.API.Device.SetTestModeRequest.RfMode
-	79, // 48: SpaceX.API.Device.DishSetConfigRequest.dish_config:type_name -> SpaceX.API.Device.DishConfig
-	79, // 49: SpaceX.API.Device.DishSetConfigResponse.updated_dish_config:type_name -> SpaceX.API.Device.DishConfig
-	79, // 50: SpaceX.API.Device.DishGetConfigResponse.dish_config:type_name -> SpaceX.API.Device.DishConfig
-	84, // 51: SpaceX.API.Device.DishActivateRssiScanRequest.scan_query:type_name -> SpaceX.API.Device.DishActivateRssiScan
-	85, // 52: SpaceX.API.Device.DishGetRssiScanResultResponse.result:type_name -> SpaceX.API.Device.DishGetRssiScanResult
-	71, // 53: SpaceX.API.Device.PLCStats.port_1_stats:type_name -> SpaceX.API.Device.PLCPortStats
-	71, // 54: SpaceX.API.Device.PLCStats.port_2_stats:type_name -> SpaceX.API.Device.PLCPortStats
-	71, // 55: SpaceX.API.Device.PLCStats.port_3_stats:type_name -> SpaceX.API.Device.PLCPortStats
+	81, // 48: SpaceX.API.Device.DishSetConfigRequest.dish_config:type_name -> SpaceX.API.Device.DishConfig
+	81, // 49: SpaceX.API.Device.DishSetConfigResponse.updated_dish_config:type_name -> SpaceX.API.Device.DishConfig
+	81, // 50: SpaceX.API.Device.DishGetConfigResponse.dish_config:type_name -> SpaceX.API.Device.DishConfig
+	86, // 51: SpaceX.API.Device.DishActivateRssiScanRequest.scan_query:type_name -> SpaceX.API.Device.DishActivateRssiScan
+	87, // 52: SpaceX.API.Device.DishGetRssiScanResultResponse.result:type_name -> SpaceX.API.Device.DishGetRssiScanResult
+	73, // 53: SpaceX.API.Device.PLCStats.port_1_stats:type_name -> SpaceX.API.Device.PLCPortStats
+	73, // 54: SpaceX.API.Device.PLCStats.port_2_stats:type_name -> SpaceX.API.Device.PLCPortStats
+	73, // 55: SpaceX.API.Device.PLCStats.port_3_stats:type_name -> SpaceX.API.Device.PLCPortStats
 	14, // 56: SpaceX.API.Device.PLCStats.plc_revision:type_name -> SpaceX.API.Device.PLCStats.ProtocolRevision
 	15, // 57: SpaceX.API.Device.PLCPortStats.status:type_name -> SpaceX.API.Device.PLCPortStats.PortStatus
 	28, // 58: SpaceX.API.Device.DishGetStatusResponse.DownstreamRoutersEntry.value:type_name -> SpaceX.API.Device.RouterInfo
@@ -5589,7 +5755,7 @@ func file_spacex_api_device_dish_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spacex_api_device_dish_proto_rawDesc), len(file_spacex_api_device_dish_proto_rawDesc)),
 			NumEnums:      16,
-			NumMessages:   57,
+			NumMessages:   59,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

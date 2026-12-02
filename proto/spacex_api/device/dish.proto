@@ -7,10 +7,10 @@ option go_package = "spacex.com/api/device";
 import "google/protobuf/timestamp.proto";
 import "spacex_api/device/account_shard.proto";
 import "spacex_api/device/common.proto";
-import "spacex_api/device/dish_power_source.proto";
 import "spacex_api/device/dish_config.proto";
 import "spacex_api/device/rssi_scan.proto";
 import "spacex_api/satellites/network/ut_disablement_codes.proto";
+import "spacex_api/telemetron/public/integrations/enums/user_power_source.proto";
 import "spacex_api/telemetron/public/integrations/rate_limit_reason.proto";
 
 message DishStowRequest {
@@ -194,6 +194,7 @@ message DishGetStatusResponse {
   float signal_quality = 1057;
   .SpaceX.API.Device.PowerSourceStats power_source_stats = 1059;
   bool battery_ut_power_off_rf_idle_active = 1060;
+  bool battery_ut_insufficient_power_rf_idle_active = 1061;
 }
 
 message DishGetObstructionMapRequest {
@@ -285,6 +286,7 @@ message DishObstructionStats {
   float time_obstructed = 9;
   float valid_s = 4;
   uint32 patches_valid = 10;
+  bool map_valid = 11;
   float avg_prolonged_obstruction_duration_s = 6;
   float avg_prolonged_obstruction_interval_s = 7;
   bool avg_prolonged_obstruction_valid = 8;
@@ -331,7 +333,9 @@ message DishBatteryStats {
 }
 
 message PowerSourceStats {
-  repeated .SpaceX.API.Device.PowerSource power_sources = 1;
+  reserved "power_sources";
+  reserved 1;
+  .SpaceX.API.Telemetron.Public.Integrations.UserPowerSource.AutoEnum power_source = 4;
   .SpaceX.API.Device.DishBatteryStats battery_stats = 2;
   .SpaceX.API.Device.DishUsbcStats usbc_stats = 3;
 }
@@ -401,6 +405,20 @@ message DishGetConfigRequest {
 
 message DishGetConfigResponse {
   .SpaceX.API.Device.DishConfig dish_config = 1;
+}
+
+message DishSetAutoOffRequest {
+  bool loss_of_ext_power_auto_off_enabled = 1;
+  uint32 loss_of_ext_power_auto_off_timeout_seconds = 2;
+  bool no_burst_auto_off_enabled = 3;
+  uint32 no_burst_auto_off_timeout_seconds = 4;
+}
+
+message DishSetAutoOffResponse {
+  bool loss_of_ext_power_auto_off_enabled = 1;
+  uint32 loss_of_ext_power_auto_off_timeout_seconds = 2;
+  bool no_burst_auto_off_enabled = 3;
+  uint32 no_burst_auto_off_timeout_seconds = 4;
 }
 
 message DishInhibitRfRequest {
