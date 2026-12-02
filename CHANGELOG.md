@@ -1,5 +1,81 @@
 # CHANGELOG
 
++ 2026.11.18.mr91617.1
+
+[Dish] New event reason related to the battery powered mini dish
+
+```
+		"EVENT_REASON_UT_ALERT_USBC_ATTACHED_MOISTURE_FAULT":   57,
+		"EVENT_REASON_UT_ALERT_USBC_UNATTACHED_MOISTURE_FAULT": 58,
+```
+
+[Dish] `Request_RestartControl` is removed.
+
+[Dish] New `Request_DishSetAutoOff`, likely related to the battery powered mini dish.
+
+[Dish] `dish_power_source` replaced by `user_power_source`.
+
+```
+enum AutoEnum {
+    unknown = 0;
+    usbc = 1;
+    battery = 2;
+    usbc_and_battery = 3;
+  }
+```
+
+[Dish] New `BatteryUtInsufficientPowerRfIdleActive`.
+
+
+[Dish] New `MapValid` in `get_status`. It is true when the obstruction map is fully converged. False when obstruction map is (manually) cleared.
+
+```
+    "obstructionStats": {
+      "validS": 70894,
+      "avgProlongedObstructionIntervalS": "NaN",
+      "patchesValid": 4971,
+      "mapValid": true
+    },
+```
+
+vs (with `-emit-defaults` in grpcurl)
+
+```
+    "obstructionStats": {
+      "fractionObstructed": 0,
+      "validS": 25,
+      "currentlyObstructed": false,
+      "avgProlongedObstructionDurationS": 0,
+      "avgProlongedObstructionIntervalS": "NaN",
+      "avgProlongedObstructionValid": false,
+      "timeObstructed": 0,
+      "patchesValid": 22,
+      "mapValid": false
+    },
+```
+
+[Dish] Auto poweroff feature for the battery powered mini dish.
+
+```
+type DishSetAutoOffRequest struct {
+	state                               protoimpl.MessageState `protogen:"open.v1"`
+	LossOfExtPowerAutoOffEnabled        bool                   `protobuf:"varint,1,opt,name=loss_of_ext_power_auto_off_enabled,json=lossOfExtPowerAutoOffEnabled,proto3" json:"loss_of_ext_power_auto_off_enabled,omitempty"`
+	LossOfExtPowerAutoOffTimeoutSeconds uint32                 `protobuf:"varint,2,opt,name=loss_of_ext_power_auto_off_timeout_seconds,json=lossOfExtPowerAutoOffTimeoutSeconds,proto3" json:"loss_of_ext_power_auto_off_timeout_seconds,omitempty"`
+	NoBurstAutoOffEnabled               bool                   `protobuf:"varint,3,opt,name=no_burst_auto_off_enabled,json=noBurstAutoOffEnabled,proto3" json:"no_burst_auto_off_enabled,omitempty"`
+	NoBurstAutoOffTimeoutSeconds        uint32                 `protobuf:"varint,4,opt,name=no_burst_auto_off_timeout_seconds,json=noBurstAutoOffTimeoutSeconds,proto3" json:"no_burst_auto_off_timeout_seconds,omitempty"`
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
+}
+```
+
+[Wi-Fi] 2.4 GHz vs 5 GHz channel steering related?
+
+```
+    SteerSuccessRate                    *wrapperspb.FloatValue  `protobuf:"bytes,216,opt,name=steer_success_rate,json=steerSuccessRate,proto3" json:"steer_success_rate,omitempty"`
+	SteerFailAndDissocRate              *wrapperspb.FloatValue  `protobuf:"bytes,217,opt,name=steer_fail_and_dissoc_rate,json=steerFailAndDissocRate,proto3" json:"steer_fail_and_dissoc_rate,omitempty"`
+	SteerFailNoDissocRate               *wrapperspb.FloatValue  `protobuf:"bytes,218,opt,name=steer_fail_no_dissoc_rate,json=steerFailNoDissocRate,proto3" json:"steer_fail_no_dissoc_rate,omitempty"`
+```
+
 + 2026.10.29.mr90217.1
 
 [Dish] A lot of update related to the new Mini 2 dish with built-in battery.
