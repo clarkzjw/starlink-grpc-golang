@@ -1,5 +1,104 @@
 # CHANGELOG
 
++ 2026.11.23.mr91993
+
+[Dish] New dish and battery LED status for the new mini dish
+
+```
+EVENT_REASON_UT_ALERT_BATTERY_POWER_UNDER_PERCENT
+EVENT_REASON_UT_ALERT_BATTERY_FULLY_CHARGED
+EVENT_REASON_UT_ALERT_BATTERY_LOSS_OF_EXT_POWER_AUTO_OFF
+```
+
+`GetDishBattery`
+
+```go
+type DishBatteryResponse struct {
+	state                  protoimpl.MessageState                                        `protogen:"open.v1"`
+	BatteryPresent         bool                                                          `protobuf:"varint,1,opt,name=battery_present,json=batteryPresent,proto3" json:"battery_present,omitempty"`
+	BringupState           mini2_battery_bringup_state.Mini2BatteryBringupState_AutoEnum `protobuf:"varint,2,opt,name=bringup_state,json=bringupState,proto3,enum=SpaceX.API.Telemetron.Public.Integrations.Mini2BatteryBringupState_AutoEnum" json:"bringup_state,omitempty"`
+	OvervoltageFault       bool                                                          `protobuf:"varint,3,opt,name=overvoltage_fault,json=overvoltageFault,proto3" json:"overvoltage_fault,omitempty"`
+	PackGroundShort        bool                                                          `protobuf:"varint,4,opt,name=pack_ground_short,json=packGroundShort,proto3" json:"pack_ground_short,omitempty"`
+	Batfet                 int32                                                         `protobuf:"varint,5,opt,name=batfet,proto3" json:"batfet,omitempty"`
+	SafetyAlert            uint32                                                        `protobuf:"varint,6,opt,name=safety_alert,json=safetyAlert,proto3" json:"safety_alert,omitempty"`
+	SafetyStatus           uint32                                                        `protobuf:"varint,7,opt,name=safety_status,json=safetyStatus,proto3" json:"safety_status,omitempty"`
+	PermanentFailureAlert  uint32                                                        `protobuf:"varint,8,opt,name=permanent_failure_alert,json=permanentFailureAlert,proto3" json:"permanent_failure_alert,omitempty"`
+	PermanentFailureStatus uint32                                                        `protobuf:"varint,9,opt,name=permanent_failure_status,json=permanentFailureStatus,proto3" json:"permanent_failure_status,omitempty"`
+	I2CErrors              int32                                                         `protobuf:"varint,10,opt,name=i2c_errors,json=i2cErrors,proto3" json:"i2c_errors,omitempty"`
+	PackVoltageV           float64                                                       `protobuf:"fixed64,11,opt,name=pack_voltage_v,json=packVoltageV,proto3" json:"pack_voltage_v,omitempty"`
+	StateOfCharge          uint32                                                        `protobuf:"varint,12,opt,name=state_of_charge,json=stateOfCharge,proto3" json:"state_of_charge,omitempty"`
+	IsCharging             bool                                                          `protobuf:"varint,13,opt,name=is_charging,json=isCharging,proto3" json:"is_charging,omitempty"`
+	ChargeCurrentA         float64                                                       `protobuf:"fixed64,14,opt,name=charge_current_a,json=chargeCurrentA,proto3" json:"charge_current_a,omitempty"`
+	BatteryTemperatureC    float64                                                       `protobuf:"fixed64,15,opt,name=battery_temperature_c,json=batteryTemperatureC,proto3" json:"battery_temperature_c,omitempty"`
+	SerialHigh             uint64                                                        `protobuf:"varint,16,opt,name=serial_high,json=serialHigh,proto3" json:"serial_high,omitempty"`
+	SerialLow              uint64                                                        `protobuf:"varint,17,opt,name=serial_low,json=serialLow,proto3" json:"serial_low,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+```
+
+Battery bringup state
+
+```go
+const (
+	Mini2BatteryBringupState_mini2_battery_bringup_idle              Mini2BatteryBringupState_AutoEnum = 0
+	Mini2BatteryBringupState_mini2_battery_bringup_conn_fault_check  Mini2BatteryBringupState_AutoEnum = 1
+	Mini2BatteryBringupState_mini2_battery_bringup_wakeup            Mini2BatteryBringupState_AutoEnum = 2
+	Mini2BatteryBringupState_mini2_battery_bringup_enable_output_fet Mini2BatteryBringupState_AutoEnum = 3
+	Mini2BatteryBringupState_mini2_battery_bringup_health_check      Mini2BatteryBringupState_AutoEnum = 4
+	Mini2BatteryBringupState_mini2_battery_bringup_running           Mini2BatteryBringupState_AutoEnum = 5
+	Mini2BatteryBringupState_mini2_battery_bringup_shutting_down     Mini2BatteryBringupState_AutoEnum = 6
+	Mini2BatteryBringupState_mini2_battery_bringup_shutdown          Mini2BatteryBringupState_AutoEnum = 7
+	Mini2BatteryBringupState_mini2_battery_bringup_faulted           Mini2BatteryBringupState_AutoEnum = 8
+	Mini2BatteryBringupState_mini2_battery_bringup_connector_faulted Mini2BatteryBringupState_AutoEnum = 9
+)
+```
+
+Battery LED state
+
+```go
+const (
+	Mini2BatteryLedState_unknown          Mini2BatteryLedState_AutoEnum = 0
+	Mini2BatteryLedState_off              Mini2BatteryLedState_AutoEnum = 1
+	Mini2BatteryLedState_soc_1            Mini2BatteryLedState_AutoEnum = 2
+	Mini2BatteryLedState_soc_2            Mini2BatteryLedState_AutoEnum = 3
+	Mini2BatteryLedState_soc_3            Mini2BatteryLedState_AutoEnum = 4
+	Mini2BatteryLedState_soc_4            Mini2BatteryLedState_AutoEnum = 5
+	Mini2BatteryLedState_soc_5            Mini2BatteryLedState_AutoEnum = 6
+	Mini2BatteryLedState_charging_1       Mini2BatteryLedState_AutoEnum = 7
+	Mini2BatteryLedState_charging_2       Mini2BatteryLedState_AutoEnum = 8
+	Mini2BatteryLedState_charging_3       Mini2BatteryLedState_AutoEnum = 9
+	Mini2BatteryLedState_charging_4       Mini2BatteryLedState_AutoEnum = 10
+	Mini2BatteryLedState_charging_5       Mini2BatteryLedState_AutoEnum = 11
+	Mini2BatteryLedState_error_solid      Mini2BatteryLedState_AutoEnum = 12
+	Mini2BatteryLedState_error_flashing   Mini2BatteryLedState_AutoEnum = 13
+	Mini2BatteryLedState_solid_white      Mini2BatteryLedState_AutoEnum = 14
+	Mini2BatteryLedState_boot_pingpong    Mini2BatteryLedState_AutoEnum = 15
+	Mini2BatteryLedState_low_soc_flashing Mini2BatteryLedState_AutoEnum = 16
+)
+```
+
+Dish LED state
+
+```go
+const (
+	Mini2DishLedState_unknown         Mini2DishLedState_AutoEnum = 0
+	Mini2DishLedState_off             Mini2DishLedState_AutoEnum = 1
+	Mini2DishLedState_solid_white     Mini2DishLedState_AutoEnum = 2
+	Mini2DishLedState_breathing_white Mini2DishLedState_AutoEnum = 3
+	Mini2DishLedState_flashing_white  Mini2DishLedState_AutoEnum = 4
+	Mini2DishLedState_solid_red       Mini2DishLedState_AutoEnum = 5
+	Mini2DishLedState_flashing_red    Mini2DishLedState_AutoEnum = 6
+	Mini2DishLedState_violet          Mini2DishLedState_AutoEnum = 7
+	Mini2DishLedState_boot            Mini2DishLedState_AutoEnum = 8
+	Mini2DishLedState_count           Mini2DishLedState_AutoEnum = 9
+)
+```
+
+
+[Wi-Fi] `Hotspot20Domain`
+
+
 + 2026.11.18.mr91617.1
 
 [Dish] New event reason related to the battery powered mini dish
@@ -299,7 +398,7 @@ const (
 )
 ```
 
-But it seems it returns permission denied 
+But it seems it returns permission denied
 
 ```
 $ grpcurl -plaintext -d "{\"wifi_start_traceroute\":{\"target\": \"1.1.1.1\"}}" 192.168.1.1:9000 SpaceX.API.Device.Device/Handle
@@ -323,7 +422,7 @@ ERROR:
   .google.protobuf.UInt32Value rx_wmm_video_bytes_failed = 189;
   .google.protobuf.UInt32Value rx_wmm_best_effort_bytes_failed = 190;
   .google.protobuf.UInt32Value rx_wmm_background_bytes_failed = 191;
- 
+
  ...
 
   .google.protobuf.UInt32Value link_2ghz_tx_wmm_voice_bytes = 192;
