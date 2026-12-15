@@ -90,7 +90,7 @@ const file_spacex_api_telemetron_public_integrations_rate_limit_reason_proto_raw
 	"\fPOLICY_LIMIT\x10\x02\x12\x15\n" +
 	"\x11USER_CUSTOM_LIMIT\x10\x03\x12\x11\n" +
 	"\rOVERAGE_LIMIT\x10\x05\x12\x1a\n" +
-	"\x16LOW_SPEED_POLICY_LIMIT\x10\x06\"\x04\b\x04\x10\x04*\x15HIGH_HOURLY_AVG_LIMITB?Z=github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/ratelimitreasonb\x06proto3"
+	"\x16LOW_SPEED_POLICY_LIMIT\x10\x06\"\x04\b\x04\x10\x04*\x15HIGH_HOURLY_AVG_LIMITB?Z=spacex.com/api/telemetron/public/integrations/ratelimitreasonb\x06proto3"
 
 var (
 	file_spacex_api_telemetron_public_integrations_rate_limit_reason_proto_rawDescOnce sync.Once

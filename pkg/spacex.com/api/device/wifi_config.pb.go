@@ -4005,7 +4005,7 @@ const file_spacex_api_device_wifi_config_proto_rawDesc = "" +
 	"\tDIFFSERV4\x10\x01\x12\x0e\n" +
 	"\n" +
 	"PRECEDENCE\x10\x02\x12\x0f\n" +
-	"\vBEST_EFFORT\x10\x03B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\vBEST_EFFORT\x10\x03B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_wifi_config_proto_rawDescOnce sync.Once

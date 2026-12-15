@@ -3317,7 +3317,7 @@ const file_spacex_api_device_common_proto_rawDesc = "" +
 	"\x10ROUTER_BLOCK_4P1\x10\x88\b\x12\x12\n" +
 	"\rROUTER_MINI_1\x10\x90\b\x12\x1b\n" +
 	"\x16ROUTER_MINI_COHOUSED_2\x10\x91\b\x12\x11\n" +
-	"\fROUTER_GEN_4\x10\x9a\bB\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\fROUTER_GEN_4\x10\x9a\bB\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_common_proto_rawDescOnce sync.Once

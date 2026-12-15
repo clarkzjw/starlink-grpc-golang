@@ -9935,7 +9935,7 @@ const file_spacex_api_device_device_proto_rawDesc = "" +
 	"\x17SPEEDTEST_ERROR_OFFLINE\x10\x052\x95\x01\n" +
 	"\x06Device\x12H\n" +
 	"\x06Stream\x12\x1b.SpaceX.API.Device.ToDevice\x1a\x1d.SpaceX.API.Device.FromDevice(\x010\x01\x12A\n" +
-	"\x06Handle\x12\x1a.SpaceX.API.Device.Request\x1a\x1b.SpaceX.API.Device.ResponseB\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\x06Handle\x12\x1a.SpaceX.API.Device.Request\x1a\x1b.SpaceX.API.Device.ResponseB\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_device_proto_rawDescOnce sync.Once

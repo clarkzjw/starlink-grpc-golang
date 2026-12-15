@@ -5895,7 +5895,7 @@ const file_spacex_api_device_dish_proto_rawDesc = "" +
 	"\aUNKNOWN\x10\x00\x12\r\n" +
 	"\tCONNECTED\x10\x01\x12\r\n" +
 	"\tSEARCHING\x10\x02\x12\v\n" +
-	"\aBOOTING\x10\x03B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\aBOOTING\x10\x03B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_dish_proto_rawDescOnce sync.Once

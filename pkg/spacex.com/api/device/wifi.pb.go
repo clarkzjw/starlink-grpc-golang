@@ -14403,7 +14403,7 @@ const file_spacex_api_device_wifi_proto_rawDesc = "" +
 	"!WIFI_TRACEROUTE_STATE_INTERRUPTED\x10\b2\\\n" +
 	"\x04Mesh\x12T\n" +
 	"\n" +
-	"MeshStream\x12\x1f.SpaceX.API.Device.ToController\x1a!.SpaceX.API.Device.FromController(\x010\x01B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"MeshStream\x12\x1f.SpaceX.API.Device.ToController\x1a!.SpaceX.API.Device.FromController(\x010\x01B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_wifi_proto_rawDescOnce sync.Once

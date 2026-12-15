@@ -82,7 +82,7 @@ const file_spacex_api_device_account_shard_proto_rawDesc = "" +
 	"\x15ACCOUNT_SHARD_UNKNOWN\x10\x00\x12\x19\n" +
 	"\x15ACCOUNT_SHARD_DEFAULT\x10\x01\x12\x17\n" +
 	"\x13ACCOUNT_SHARD_INDIA\x10\x02\x12\x1c\n" +
-	"\x18ACCOUNT_SHARD_STARSHIELD\x10\x03B%Z#github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/device/account_shardb\x06proto3"
+	"\x18ACCOUNT_SHARD_STARSHIELD\x10\x03B%Z#spacex.com/api/device/account_shardb\x06proto3"
 
 var (
 	file_spacex_api_device_account_shard_proto_rawDescOnce sync.Once

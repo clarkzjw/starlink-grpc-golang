@@ -1530,7 +1530,7 @@ const file_spacex_api_device_wifi_util_proto_rawDesc = "" +
 	".CALIBRATION_PARTITIONS_STATE_ABSENT_BOTH_SIDES\x10\x01\x12/\n" +
 	"+CALIBRATION_PARTITIONS_STATE_CONTENTS_EQUAL\x10\x02\x123\n" +
 	"/CALIBRATION_PARTITIONS_STATE_CONTENTS_NOT_EQUAL\x10\x03\x122\n" +
-	".CALIBRATION_PARTITIONS_STATE_COMPARISON_FAILED\x10\x04B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	".CALIBRATION_PARTITIONS_STATE_COMPARISON_FAILED\x10\x04B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_wifi_util_proto_rawDescOnce sync.Once

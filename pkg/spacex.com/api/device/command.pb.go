@@ -281,7 +281,7 @@ const file_spacex_api_device_command_proto_rawDesc = "" +
 	"\tGUEST_LAN\x10\x06\x12\x18\n" +
 	"\x14SENSITIVE_COMMANDING\x10\a\x12\v\n" +
 	"\aLAN_TLS\x10\b\x12\x13\n" +
-	"\vCLOUD_INDIA\x10\t\x1a\x02\b\x01B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\vCLOUD_INDIA\x10\t\x1a\x02\b\x01B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_command_proto_rawDescOnce sync.Once

@@ -80,7 +80,7 @@ const file_spacex_api_common_status_status_proto_rawDesc = "" +
 	"%spacex_api/common/status/status.proto\x12\x11SpaceX.API.Status\"6\n" +
 	"\x06Status\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessageB\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/statusb\x06proto3"
+	"\amessage\x18\x02 \x01(\tR\amessageB\x17Z\x15spacex.com/api/statusb\x06proto3"
 
 var (
 	file_spacex_api_common_status_status_proto_rawDescOnce sync.Once

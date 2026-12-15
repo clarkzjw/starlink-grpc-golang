@@ -558,7 +558,7 @@ const file_spacex_api_device_gnss_proto_rawDesc = "" +
 	"\x04ITRF\x10\x00\x12\b\n" +
 	"\x04ECEF\x10\x01\x12\b\n" +
 	"\x04GTRF\x10\x02\x12\b\n" +
-	"\x04PZ90\x10\x03B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\x04PZ90\x10\x03B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_gnss_proto_rawDescOnce sync.Once

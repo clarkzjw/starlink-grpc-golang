@@ -227,7 +227,7 @@ const file_spacex_api_device_rssi_scan_proto_rawDesc = "" +
 	"\achannel\x18\x02 \x01(\rR\achannel\x12+\n" +
 	"\x11request_timestamp\x18\x03 \x01(\x04R\x10requestTimestamp\x12%\n" +
 	"\x0enumber_samples\x18\x04 \x01(\rR\rnumberSamples\x12F\n" +
-	"\x10rssi_scan_points\x18\x05 \x03(\v2\x1c.SpaceX.API.Device.RssiEntryR\x0erssiScanPointsB\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\x10rssi_scan_points\x18\x05 \x03(\v2\x1c.SpaceX.API.Device.RssiEntryR\x0erssiScanPointsB\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_rssi_scan_proto_rawDescOnce sync.Once

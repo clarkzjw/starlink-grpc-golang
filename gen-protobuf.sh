@@ -132,9 +132,8 @@ protoc --go_out=./pkg/  --go-grpc_out=./pkg/ \
        --go-grpc_opt=Mspacex_api/telemetron/public/integrations/enums/mini2_dish_led_state.proto=spacex.com/api/telemetron/public/integrations/enums/mini2_dish_led_state \
        --descriptor_set_in="$protoset_file" spacex_api/telemetron/public/integrations/enums/mini2_dish_led_state.proto
 
-# find ./pkg/spacex.com -name "*.go" -print0 | xargs -0 sed -i 's|spacex.com/api|github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api|g'
+# Only rewrite imports. The same paths occur in length-prefixed raw descriptors.
+find ./pkg/spacex.com -type f -name "*.pb.go" -exec sed -i.bak \
+  '/^import ($/,/^)/s|"spacex\.com/api/|"github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/|' {} +
 
-find ./pkg/spacex.com -type f -name "*.go" -print0 |
-  xargs -0 sed -i.bak 's|spacex.com/api|github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api|g'
-
-find ./pkg/spacex.com -name "*.go.bak" -delete
+find ./pkg/spacex.com -name "*.pb.go.bak" -delete

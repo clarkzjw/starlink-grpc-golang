@@ -451,7 +451,7 @@ const file_spacex_api_device_dish_config_proto_rawDesc = "" +
 	"\x05LOCAL\x10\x01\"6\n" +
 	"\rLevelDishMode\x12\x14\n" +
 	"\x10TILT_LIKE_NORMAL\x10\x00\x12\x0f\n" +
-	"\vFORCE_LEVEL\x10\x01B\x17Z\x15github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/deviceb\x06proto3"
+	"\vFORCE_LEVEL\x10\x01B\x17Z\x15spacex.com/api/deviceb\x06proto3"
 
 var (
 	file_spacex_api_device_dish_config_proto_rawDescOnce sync.Once
