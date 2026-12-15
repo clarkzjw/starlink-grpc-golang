@@ -10,6 +10,9 @@ import "spacex_api/device/common.proto";
 import "spacex_api/device/dish_config.proto";
 import "spacex_api/device/rssi_scan.proto";
 import "spacex_api/satellites/network/ut_disablement_codes.proto";
+import "spacex_api/telemetron/public/integrations/enums/mini2_battery_bringup_state.proto";
+import "spacex_api/telemetron/public/integrations/enums/mini2_battery_led_state.proto";
+import "spacex_api/telemetron/public/integrations/enums/mini2_dish_led_state.proto";
 import "spacex_api/telemetron/public/integrations/enums/user_power_source.proto";
 import "spacex_api/telemetron/public/integrations/rate_limit_reason.proto";
 
@@ -514,6 +517,37 @@ message PLCPortStats {
 
   uint32 power = 1;
   .SpaceX.API.Device.PLCPortStats.PortStatus status = 2;
+}
+
+message DishLedRequest {
+  .SpaceX.API.Telemetron.Public.Integrations.Mini2DishLedState.AutoEnum dish = 1;
+  .SpaceX.API.Telemetron.Public.Integrations.Mini2BatteryLedState.AutoEnum battery = 2;
+}
+
+message DishLedResponse {
+}
+
+message DishBatteryRequest {
+}
+
+message DishBatteryResponse {
+  bool battery_present = 1;
+  .SpaceX.API.Telemetron.Public.Integrations.Mini2BatteryBringupState.AutoEnum bringup_state = 2;
+  bool overvoltage_fault = 3;
+  bool pack_ground_short = 4;
+  int32 batfet = 5;
+  uint32 safety_alert = 6;
+  uint32 safety_status = 7;
+  uint32 permanent_failure_alert = 8;
+  uint32 permanent_failure_status = 9;
+  int32 i2c_errors = 10;
+  double pack_voltage_v = 11;
+  uint32 state_of_charge = 12;
+  bool is_charging = 13;
+  double charge_current_a = 14;
+  double battery_temperature_c = 15;
+  uint64 serial_high = 16;
+  uint64 serial_low = 17;
 }
 
 enum UserMobilityClass {

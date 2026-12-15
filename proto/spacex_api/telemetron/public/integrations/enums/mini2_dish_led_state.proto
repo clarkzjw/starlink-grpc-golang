@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package SpaceX.API.Telemetron.Public.Integrations;
+
+message Mini2DishLedState {
+  enum AutoEnum {
+    unknown = 0;
+    off = 1;
+    solid_white = 2;
+    breathing_white = 3;
+    flashing_white = 4;
+    solid_red = 5;
+    flashing_red = 6;
+    violet = 7;
+    boot = 8;
+    count = 9;
+  }
+
+}
+

@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package SpaceX.API.Telemetron.Public.Integrations;
+
+message Mini2BatteryBringupState {
+  enum AutoEnum {
+    mini2_battery_bringup_idle = 0;
+    mini2_battery_bringup_conn_fault_check = 1;
+    mini2_battery_bringup_wakeup = 2;
+    mini2_battery_bringup_enable_output_fet = 3;
+    mini2_battery_bringup_health_check = 4;
+    mini2_battery_bringup_running = 5;
+    mini2_battery_bringup_shutting_down = 6;
+    mini2_battery_bringup_shutdown = 7;
+    mini2_battery_bringup_faulted = 8;
+    mini2_battery_bringup_connector_faulted = 9;
+  }
+
+}
+

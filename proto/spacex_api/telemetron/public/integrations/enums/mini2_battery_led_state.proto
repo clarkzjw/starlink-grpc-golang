@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package SpaceX.API.Telemetron.Public.Integrations;
+
+message Mini2BatteryLedState {
+  enum AutoEnum {
+    unknown = 0;
+    off = 1;
+    soc_1 = 2;
+    soc_2 = 3;
+    soc_3 = 4;
+    soc_4 = 5;
+    soc_5 = 6;
+    charging_1 = 7;
+    charging_2 = 8;
+    charging_3 = 9;
+    charging_4 = 10;
+    charging_5 = 11;
+    error_solid = 12;
+    error_flashing = 13;
+    solid_white = 14;
+    boot_pingpong = 15;
+    low_soc_flashing = 16;
+  }
+
+}
+

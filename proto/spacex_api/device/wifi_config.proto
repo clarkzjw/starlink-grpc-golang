@@ -221,6 +221,7 @@ message WifiConfig {
     .SpaceX.API.Device.TlsConfig onboard_radius_tls_config = 1033;
     bool get_lease_dhcp = 1035;
     bool default_route_disabled = 1036;
+    string hotspot20_domain = 1037;
   }
 
   message UnbridgedEthPort {

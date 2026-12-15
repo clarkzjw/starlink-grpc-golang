@@ -121,6 +121,8 @@ message Request {
     .SpaceX.API.Device.DishStartTestModeServerRequest dish_start_test_mode_server = 2028;
     .SpaceX.API.Device.UserReportedIssueRequest user_reported_issue = 2029;
     .SpaceX.API.Device.DishSetAutoOffRequest dish_set_auto_off = 2030;
+    .SpaceX.API.Device.DishLedRequest dish_led = 2031;
+    .SpaceX.API.Device.DishBatteryRequest dish_battery = 2032;
     .SpaceX.API.Device.WifiGetClientsRequest wifi_get_clients = 3002;
     .SpaceX.API.Device.WifiGetPingMetricsRequest wifi_get_ping_metrics = 3007;
     .SpaceX.API.Device.WifiSetConfigRequest wifi_set_config = 3001;
@@ -231,6 +233,8 @@ message Response {
     .SpaceX.API.Device.DishStartTestModeServerResponse dish_start_test_mode_server = 2028;
     .SpaceX.API.Device.UserReportedIssueResponse user_reported_issue = 2029;
     .SpaceX.API.Device.DishSetAutoOffResponse dish_set_auto_off = 2030;
+    .SpaceX.API.Device.DishLedResponse dish_led = 2031;
+    .SpaceX.API.Device.DishBatteryResponse dish_battery = 2032;
     .SpaceX.API.Device.WifiAuthenticateResponse wifi_authenticate = 3005;
     .SpaceX.API.Device.WifiGetClientsResponse wifi_get_clients = 3002;
     .SpaceX.API.Device.WifiGetHistoryResponse wifi_get_history = 3006;
