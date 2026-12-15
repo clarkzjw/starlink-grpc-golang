@@ -17,15 +17,26 @@ Install [grpcurl](https://github.com/fullstorydev/grpcurl) from https://github.c
 On Debian-based systems, you can install the required dependencies with:
 
 ```bash
-sudo apt install -y protobuf-compiler
+sudo apt install -y protobuf-compiler jq
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 go install github.com/arkadiyt/protodump/cmd/protodump@latest
 ```
 
-Run [`get-protoset.sh`](./get-protoset.sh) to download the latest dish protoset.
+## Capture and generate
 
-Run [`gen-protobuf.sh`](./gen-protobuf.sh) to auto-generate the gRPC code for Golang. Note that the auto-generated code has not been tested.
+Check the dish endpoint in [`get-protoset.sh`](./get-protoset.sh) and run the following commands with Go and the installed tools on your `PATH`.
+
+```bash
+./get-protoset.sh
+./gen-protobuf.sh
+```
+
+## Compare firmware versions
+
+```bash
+go run ./cmd/protoset diff 2026.11.18.mr91617.1 2026.11.23.mr91993
+```
 
 ## Useful `grpcurl` commands
 

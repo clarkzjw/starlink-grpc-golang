@@ -7,10 +7,6 @@
 package device
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
-	reflect "reflect"
 	account_shard "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/device/account_shard"
 	ut_disablement_codes "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/satellites/network/ut_disablement_codes"
 	mini2_battery_bringup_state "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/enums/mini2_battery_bringup_state"
@@ -18,6 +14,10 @@ import (
 	mini2_dish_led_state "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/enums/mini2_dish_led_state"
 	user_power_source "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/enums/user_power_source"
 	ratelimitreason "github.com/clarkzjw/starlink-grpc-golang/pkg/spacex.com/api/telemetron/public/integrations/ratelimitreason"
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
 )
